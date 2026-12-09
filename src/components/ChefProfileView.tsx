@@ -436,6 +436,11 @@ const ChefProfileView: React.FC<ChefProfileViewProps> = ({
   const [activeTab, setActiveTab] = useState<"experience" | "dish" | "daily">(
     "experience",
   );
+  useEffect(() => {
+    const has = (t: "experience" | "dish" | "daily") =>
+      menus.some((m) => (t === "daily" ? m.is_meal_prep : m.type === t && !m.is_meal_prep));
+    setActiveTab((cur) => (has(cur) ? cur : (["experience", "dish", "daily"] as const).find(has) || cur));
+  }, [menus]);
   const [reviewsSortBy, setReviewsSortBy] = useState<string>("date_desc");
   const [showHelpTooltip, setShowHelpTooltip] = useState(false);
   const [tipPercentage, setTipPercentage] = useState<number | "custom">(0);
@@ -1478,7 +1483,7 @@ const ChefProfileView: React.FC<ChefProfileViewProps> = ({
                 {/* Guest Profiler Section */}
                 <div className="space-y-2 border-t border-white/5 pt-3">
                   <span className="text-[11px] font-black text-orange-500 uppercase tracking-widest block">
-                    Perfis de Convidados & Alergias
+                    {tr("Perfis de Convidados & Alergias")}
                   </span>
                   <div className="max-h-40 overflow-y-auto space-y-2.5 pr-1 scrollbar-hide">
                     {guests.map((g, idx) => (
@@ -1519,7 +1524,7 @@ const ChefProfileView: React.FC<ChefProfileViewProps> = ({
                                     : "bg-white/5 text-white/40 border-white/5 hover:border-white/10"
                                 }`}
                               >
-                                {allergy}
+                                {tr(allergy)}
                               </button>
                             );
                           })}
@@ -1760,7 +1765,7 @@ const ChefProfileView: React.FC<ChefProfileViewProps> = ({
                         const tip = tipPercentage === "custom"
                           ? (parseFloat(customTipValue) || 0)
                           : (base * (tipPercentage / 100));
-                        return tip > 0 ? `+ ${formatPrice(tip)}` : "Sem gorjeta";
+                        return tip > 0 ? `+ ${formatPrice(tip)}` : tr("Sem gorjeta");
                       })()}
                     </span>
                   </div>
