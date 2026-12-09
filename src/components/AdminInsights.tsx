@@ -28,7 +28,7 @@ interface AdminInsightsProps {
 type ActivePanelTab = "general" | "charts" | "campaigns";
 
 const COLORS = [
-  "#f97316", // orange-500
+  "#FF5500", // orange-500
   "#6366f1", // indigo-500
   "#10b981", // emerald-500
   "#f59e0b", // amber-500
@@ -679,8 +679,8 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                 >
                   <defs>
                     <linearGradient id="colorFaturacao" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#f97316" stopOpacity={0.25}/>
-                      <stop offset="95%" stopColor="#f97316" stopOpacity={0}/>
+                      <stop offset="5%" stopColor="#FF5500" stopOpacity={0.25}/>
+                      <stop offset="95%" stopColor="#FF5500" stopOpacity={0}/>
                     </linearGradient>
                     <linearGradient id="colorReservas" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="5%" stopColor="#6366f1" stopOpacity={0.25}/>
@@ -698,7 +698,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                   />
                   <YAxis
                     yAxisId="left"
-                    stroke="#f97316"
+                    stroke="#FF5500"
                     fontSize={11}
                     fontWeight="bold"
                     axisLine={false}
@@ -725,13 +725,13 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                       fontFamily: "monospace",
                       boxShadow: "0 10px 15px -3px rgba(0,0,0,0.1)",
                     }}
-                    labelStyle={{ fontWeight: "bold", color: "#f97316", marginBottom: "4px" }}
+                    labelStyle={{ fontWeight: "bold", color: "#FF5500", marginBottom: "4px" }}
                   />
                   <Area
                     yAxisId="left"
                     type="monotone"
                     dataKey="Faturação (EUR)"
-                    stroke="#f97316"
+                    stroke="#FF5500"
                     strokeWidth={3}
                     fillOpacity={1}
                     fill="url(#colorFaturacao)"
@@ -798,7 +798,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                         fontSize: "11px"
                       }}
                     />
-                    <Bar dataKey="value" name="Reservas" fill="#f97316" radius={[6, 6, 0, 0]}>
+                    <Bar dataKey="value" name="Reservas" fill="#FF5500" radius={[6, 6, 0, 0]}>
                       {cuisineDistributionData.map((entry, index) => (
                         <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                       ))}

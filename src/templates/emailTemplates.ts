@@ -19,7 +19,7 @@ const APP_BASE_URL =
 const COOKR_BRAND_HEADER = `
   <div style="text-align: center; padding: 28px 20px; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border-radius: 16px 16px 0 0;">
     <img src="${APP_BASE_URL}/icon-192.png" width="56" height="56" alt="Cookr" style="display: block; margin: 0 auto 12px auto; border-radius: 50%; border: 0;" />
-    <h1 style="color: #ea580c; margin: 0; font-size: 28px; font-weight: 900; letter-spacing: -0.05em; font-family: 'Montserrat', sans-serif;">
+    <h1 style="color: #E04B00; margin: 0; font-size: 28px; font-weight: 900; letter-spacing: -0.05em; font-family: 'Montserrat', sans-serif;">
       COOK<span style="color: #ffffff;">R</span>
     </h1>
     <p style="color: #94a3b8; font-size: 11px; margin: 6px 0 0 0; text-transform: uppercase; letter-spacing: 0.15em; font-weight: 700;">
@@ -31,7 +31,7 @@ const COOKR_BRAND_HEADER = `
 const COOKR_BRAND_FOOTER = `
   <div style="text-align: center; padding: 24px 20px; background-color: #f8fafc; border-radius: 0 0 16px 16px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b;">
     <p style="margin: 0 0 8px 0; font-weight: 600; color: #334155;">Cookr Portugal — Chefs Privados ao Seu Dispor</p>
-    <p style="margin: 0 0 12px 0;">Dúvidas ou suporte? Contacte-nos através de <a href="mailto:geral@cookr.pt" style="color: #ea580c; text-decoration: none; font-weight: 600;">geral@cookr.pt</a></p>
+    <p style="margin: 0 0 12px 0;">Dúvidas ou suporte? Contacte-nos através de <a href="mailto:geral@cookr.pt" style="color: #E04B00; text-decoration: none; font-weight: 600;">geral@cookr.pt</a></p>
     <div style="font-size: 11px; color: #94a3b8;">
       © ${new Date().getFullYear()} Cookr. Todos os direitos reservados.
     </div>
@@ -92,7 +92,7 @@ export function getBookingConfirmationTemplate(data: BookingEmailData): string {
           </tr>
           <tr>
             <td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; color: #64748b;">Chef Responsável</td>
-            <td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-weight: 700; color: #ea580c;">${cookName}</td>
+            <td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-weight: 700; color: #E04B00;">${cookName}</td>
           </tr>
           <tr>
             <td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; color: #64748b;">Data & Hora</td>
@@ -118,7 +118,7 @@ export function getBookingConfirmationTemplate(data: BookingEmailData): string {
         <span style="display: block; font-size: 11px; text-transform: uppercase; color: #c2410c; font-weight: 800; letter-spacing: 0.1em; margin-bottom: 6px;">
           PIN Secreto do Serviço
         </span>
-        <div style="font-family: monospace; font-size: 28px; font-weight: 900; color: #ea580c; letter-spacing: 0.25em;">
+        <div style="font-family: monospace; font-size: 28px; font-weight: 900; color: #E04B00; letter-spacing: 0.25em;">
           ${pin}
         </div>
         <p style="margin: 8px 0 0 0; font-size: 12px; color: #9a3412;">
@@ -128,7 +128,7 @@ export function getBookingConfirmationTemplate(data: BookingEmailData): string {
 
       <!-- Botão CTA -->
       <div style="text-align: center; margin-bottom: 20px;">
-        <a href="${actionUrl}" style="display: inline-block; padding: 14px 32px; background-color: #ea580c; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 14px; border-radius: 10px;">
+        <a href="${actionUrl}" style="display: inline-block; padding: 14px 32px; background-color: #E04B00; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 14px; border-radius: 10px;">
           Ver Detalhes da Reserva
         </a>
       </div>
@@ -255,7 +255,7 @@ export function getBookingReminderTemplate(data: BookingEmailData): string {
         <table style="width: 100%; border-collapse: collapse; font-size: 14px; color: #334155;">
           <tr>
             <td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; color: #64748b; width: 35%;">Data & Hora</td>
-            <td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-weight: 800; color: #ea580c;">${date} ${time ? `às ${time}` : ''}</td>
+            <td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-weight: 800; color: #E04B00;">${date} ${time ? `às ${time}` : ''}</td>
           </tr>
           <tr>
             <td style="padding: 8px 0; border-bottom: 1px solid #f1f5f9; color: #64748b;">Chef</td>
@@ -284,7 +284,7 @@ export function getBookingReminderTemplate(data: BookingEmailData): string {
 
       <!-- Botão CTA -->
       <div style="text-align: center; margin-bottom: 20px;">
-        <a href="${actionUrl}" style="display: inline-block; padding: 14px 32px; background-color: #ea580c; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 14px; border-radius: 10px;">
+        <a href="${actionUrl}" style="display: inline-block; padding: 14px 32px; background-color: #E04B00; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 14px; border-radius: 10px;">
           Gerir Reserva no App
         </a>
       </div>

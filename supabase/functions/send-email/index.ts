@@ -160,7 +160,7 @@ serve(async (req: Request) => {
       chef_registration: "Candidatura de Chef Recebida — Cookr",
       booking_created_client: `Pedido de Reserva Registado — ${data.experienceName || 'Cookr'}`,
       booking_created_chef: `Novo Pedido de Reserva — ${data.clientName || 'Cliente'}`,
-      booking_confirmed_client: `Reserva Confirmada! Preparação Gourmet com o Chef ${data.cookName || 'Privado'} 🍽️`,
+      booking_confirmed_client: `Reserva Confirmada! Preparação Gourmet com o Chef ${data.cookName || 'Privado'}`,
       booking_confirmed_chef: `Reserva Agendada no seu Calendário — ${data.clientName || 'Cliente'}`,
       payment_confirmed_client: `Pagamento Confirmado — Cookr`,
       booking_cancelled_client: `Atualização de Reserva: Cancelada (${data.experienceName || 'Cookr'})`,
