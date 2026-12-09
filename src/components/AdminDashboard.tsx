@@ -1822,9 +1822,9 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           yAxisId="left"
                           type="monotone"
                           dataKey="completed"
-                          stroke="#f97316"
+                          stroke="#FF5500"
                           strokeWidth={3}
-                          dot={{ fill: "#f97316", strokeWidth: 2, r: 4 }}
+                          dot={{ fill: "#FF5500", strokeWidth: 2, r: 4 }}
                           activeDot={{ r: 6, strokeWidth: 0, fill: "#ffedd5" }}
                         />
                         <Line
@@ -4205,7 +4205,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
             </div>
 
             <div className="bg-white p-8 border border-slate-200 rounded-3xl space-y-4 text-left shadow-sm">
-              <label className="text-[11px] font-black uppercase tracking-widest text-[#FF6B00]">Mensagem a Transmitir</label>
+              <label className="text-[11px] font-black uppercase tracking-widest text-[#FF5500]">Mensagem a Transmitir</label>
               <textarea
                 value={broadcastMsg}
                 onChange={(e) => setBroadcastMsg(e.target.value)}

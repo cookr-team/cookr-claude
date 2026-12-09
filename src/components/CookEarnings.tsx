@@ -169,7 +169,7 @@ const CookEarnings: React.FC<CookEarningsProps> = ({ bookings }) => {
       head: [["Metrica", "Valor"]],
       body: statsData,
       theme: "striped",
-      headStyles: { fillColor: [249, 115, 22] }, // orange-500 (#F97316)
+      headStyles: { fillColor: [249, 115, 22] }, // orange-500 (#FF5500)
     });
 
     // Transactions Table
@@ -400,10 +400,10 @@ const CookEarnings: React.FC<CookEarningsProps> = ({ bookings }) => {
                 type="monotone"
                 dataKey="bruto"
                 name="bruto"
-                stroke="#f97316"
+                stroke="#FF5500"
                 strokeWidth={2.5}
                 dot={{ r: 3, strokeWidth: 1, fill: "#fff" }}
-                activeDot={{ r: 5, strokeWidth: 0, fill: "#f97316" }}
+                activeDot={{ r: 5, strokeWidth: 0, fill: "#FF5500" }}
               />
               <Line
                 type="monotone"

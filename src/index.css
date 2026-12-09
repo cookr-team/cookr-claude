@@ -5,6 +5,10 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Cormorant Garamond", serif;
+
+  /* Laranja da marca: uma unica fonte de verdade */
+  --color-orange-500: #FF5500;
+  --color-orange-600: #E04B00;
   
   --animate-bounce-slow: bounce-slow 4s ease-in-out infinite;
   --animate-spin-slow: spin-slow 12s linear infinite;

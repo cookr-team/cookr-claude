@@ -152,8 +152,8 @@ const LandingPage: React.FC<LandingPageProps> = ({
           {/* Left Content */}
           <div className="space-y-3 md:space-y-5 text-left animate-in slide-in-from-left-10 duration-1000">
             <div className="inline-flex items-center gap-2 bg-[#FFF5EE] px-4 py-1 md:px-5 md:py-1.5 rounded-full border border-[#FFE4D1]">
-              <ICONS.Star className="text-[#FF6B00] fill-[#FF6B00]" size={11} />
-              <span className="text-[11px] md:text-[11px] font-black text-[#FF6B00] uppercase tracking-widest">
+              <ICONS.Star className="text-[#FF5500] fill-[#FF5500]" size={11} />
+              <span className="text-[11px] md:text-[11px] font-black text-[#FF5500] uppercase tracking-widest">
                 {tx("elite")}
               </span>
             </div>
@@ -162,28 +162,28 @@ const LandingPage: React.FC<LandingPageProps> = ({
               {language === "pt" ? (
                 <h1 className="text-3xl md:text-5xl lg:text-6xl font-black text-slate-950 tracking-tighter leading-[1.05] uppercase">
                   {tr("Sua Casa,")} <br />
-                  <span className="text-[#FF6B00]">
+                  <span className="text-[#FF5500]">
                     {tr("O Melhor")} <br /> {tr("Restaurante.")}
                   </span>
                 </h1>
               ) : language === "en" ? (
                 <h1 className="text-3xl md:text-5xl lg:text-6xl font-black text-slate-950 tracking-tighter leading-[1.05] uppercase">
                   {tr("Your Home,")} <br />
-                  <span className="text-[#FF6B00]">
+                  <span className="text-[#FF5500]">
                     {tr("The Best")} <br /> {tr("Restaurant.")}
                   </span>
                 </h1>
               ) : language === "es" ? (
                 <h1 className="text-3xl md:text-5xl lg:text-6xl font-black text-slate-950 tracking-tighter leading-[1.05] uppercase">
                   {tr("Tu Hogar,")} <br />
-                  <span className="text-[#FF6B00]">
+                  <span className="text-[#FF5500]">
                     {tr("El Mejor")} <br /> {tr("Restaurante.")}
                   </span>
                 </h1>
               ) : (
                 <h1 className="text-3xl md:text-5xl lg:text-6xl font-black text-slate-950 tracking-tighter leading-[1.05] uppercase">
                   {tr("Votre Maison,")} <br />
-                  <span className="text-[#FF6B00]">
+                  <span className="text-[#FF5500]">
                     {tr("Le Meilleur")} <br /> {tr("Restaurante.")}
                   </span>
                 </h1>

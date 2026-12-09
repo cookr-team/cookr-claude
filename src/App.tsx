@@ -628,7 +628,7 @@ const App: React.FC = () => {
         duration: 10000,
         position: "top-center",
         style: {
-          background: "#f97316",
+          background: "#FF5500",
           color: "#fff",
           fontWeight: "900",
           fontSize: "14px",

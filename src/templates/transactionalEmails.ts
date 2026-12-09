@@ -8,7 +8,7 @@ interface RenderedEmail {
   html: string;
 }
 
-const BRAND_ORANGE = '#ea580c';
+const BRAND_ORANGE = '#E04B00';
 const BRAND_DARK = '#0f172a';
 const BRAND_BG = '#f8fafc';
 const BRAND_CARD = '#ffffff';
