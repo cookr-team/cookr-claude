@@ -134,7 +134,7 @@ const HelpView: React.FC<HelpViewProps> = ({ currentUser, onOpenChat, onBack }) 
             <div className="w-10 h-10 rounded-full border border-slate-100 flex items-center justify-center group-hover:bg-slate-950 group-hover:text-white transition-all duration-500">
               <ICONS.ArrowLeft size={18} />
             </div>
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] font-sans">
+            <span className="text-[11px] font-black uppercase tracking-[0.2em] font-sans">
               {getLangText(language, { pt: "Voltar", es: "Volver", en: "Back", fr: "Retour" })}
             </span>
           </button>
@@ -228,7 +228,7 @@ const HelpView: React.FC<HelpViewProps> = ({ currentUser, onOpenChat, onBack }) 
                 {getLangText(language, { pt: "Ainda tem", es: "¿Aún tiene", en: "Still have", fr: "Vous avez encore des" })}{" "}
                 <span className="italic">{getLangText(language, { pt: "dúvidas?", es: "dudas?", en: "questions?", fr: "doutes?" })}</span>
               </h3>
-              <p className="text-slate-400 font-sans uppercase text-[10px] tracking-[0.3em]">
+              <p className="text-slate-400 font-sans uppercase text-[11px] tracking-[0.3em]">
                 {getLangText(language, {
                   pt: "O nosso Concierge está disponível 24/7",
                   es: "Nuestro Concierge está disponible 24/7",
@@ -247,7 +247,7 @@ const HelpView: React.FC<HelpViewProps> = ({ currentUser, onOpenChat, onBack }) 
                   size={20}
                   className="text-orange-500 group-hover:text-orange-600"
                 />
-                <span className="font-sans font-black uppercase text-[10px] tracking-widest">
+                <span className="font-sans font-black uppercase text-[11px] tracking-widest">
                   {tr("suporte@cookr.app")}
                 </span>
               </a>
@@ -269,7 +269,7 @@ const HelpView: React.FC<HelpViewProps> = ({ currentUser, onOpenChat, onBack }) 
                 className="flex items-center gap-4 px-10 py-5 bg-orange-500 rounded-2xl text-white hover:bg-orange-600 transition-all duration-500 shadow-xl shadow-orange-500/20 cursor-pointer"
               >
                 <ICONS.MessageSquare size={20} />
-                <span className="font-sans font-black uppercase text-[10px] tracking-widest">
+                <span className="font-sans font-black uppercase text-[11px] tracking-widest">
                   {getLangText(language, {
                     pt: "Chat em Tempo Real",
                     es: "Chat en Tiempo Real",
@@ -287,7 +287,7 @@ const HelpView: React.FC<HelpViewProps> = ({ currentUser, onOpenChat, onBack }) 
               <div className="w-12 h-12 bg-slate-950 text-white rounded-2xl flex items-center justify-center mb-4">
                 <ICONS.ChefHat size={24} />
               </div>
-              <p className="text-[10px] font-black uppercase tracking-[0.5em] text-slate-950">
+              <p className="text-[11px] font-black uppercase tracking-[0.5em] text-slate-950">
                 {tr("Luxury Cookr")}
               </p>
               <p className="text-xs text-slate-400 uppercase tracking-widest">
@@ -299,7 +299,7 @@ const HelpView: React.FC<HelpViewProps> = ({ currentUser, onOpenChat, onBack }) 
                 })}
               </p>
             </div>
-            <p className="text-[10px] text-slate-300 uppercase tracking-widest">
+            <p className="text-[11px] text-slate-300 uppercase tracking-widest">
               {tr("© 2026 LUXURY COOKR ·")} {getLangText(language, {
                 pt: "Todos os direitos reservados",
                 es: "Todos los derechos reservados",

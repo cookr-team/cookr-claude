@@ -352,7 +352,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                 Strategic <span className="text-orange-500">Insights AI.</span>
               </h2>
             </div>
-            <p className="text-[10px] md:text-xs font-semibold text-slate-400 italic leading-none mt-1">
+            <p className="text-[11px] md:text-xs font-semibold text-slate-400 italic leading-none mt-1">
               Painel de diagnóstico de dados, tendências Recharts e inteligência preditiva.
             </p>
           </div>
@@ -361,7 +361,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
         {/* Live operational indicator */}
         <div className="flex items-center gap-2 px-3 py-1 bg-slate-50 border border-slate-100 rounded-lg self-start">
           <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.7)]" />
-          <span className="text-[8px] font-black text-slate-500 uppercase tracking-widest">
+          <span className="text-[11px] font-black text-slate-500 uppercase tracking-widest">
             Audit Live Feed
           </span>
         </div>
@@ -371,7 +371,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
       <div className="flex border-b border-slate-100 gap-1 overflow-x-auto pb-1">
         <button
           onClick={() => setActiveTab("general")}
-          className={`px-4 py-2.5 rounded-lg text-[10px] md:text-xs font-black uppercase tracking-wider transition-all duration-300 flex items-center gap-2 shrink-0 ${
+          className={`px-4 py-2.5 rounded-lg text-[11px] md:text-xs font-black uppercase tracking-wider transition-all duration-300 flex items-center gap-2 shrink-0 ${
             activeTab === "general"
               ? "bg-slate-950 text-white shadow-md shadow-slate-950/20"
               : "bg-white text-slate-500 border border-slate-100 hover:bg-slate-50"
@@ -385,7 +385,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
             setActiveTab("charts");
             // Regenerate/resize safety check
           }}
-          className={`px-4 py-2.5 rounded-lg text-[10px] md:text-xs font-black uppercase tracking-wider transition-all duration-300 flex items-center gap-2 shrink-0 ${
+          className={`px-4 py-2.5 rounded-lg text-[11px] md:text-xs font-black uppercase tracking-wider transition-all duration-300 flex items-center gap-2 shrink-0 ${
             activeTab === "charts"
               ? "bg-slate-950 text-white shadow-md shadow-slate-950/20"
               : "bg-white text-slate-500 border border-slate-100 hover:bg-slate-50"
@@ -393,13 +393,13 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
         >
           <ICONS.TrendingUp size={14} className="text-orange-500" />
           Tendências & Gráficos
-          <span className="px-1.5 py-0.5 bg-orange-100 text-orange-600 rounded text-[8px] font-black uppercase tracking-widest">
+          <span className="px-1.5 py-0.5 bg-orange-100 text-orange-600 rounded text-[11px] font-black uppercase tracking-widest">
             Live
           </span>
         </button>
         <button
           onClick={() => setActiveTab("campaigns")}
-          className={`px-4 py-2.5 rounded-lg text-[10px] md:text-xs font-black uppercase tracking-wider transition-all duration-300 flex items-center gap-2 shrink-0 ${
+          className={`px-4 py-2.5 rounded-lg text-[11px] md:text-xs font-black uppercase tracking-wider transition-all duration-300 flex items-center gap-2 shrink-0 ${
             activeTab === "campaigns"
               ? "bg-slate-950 text-white shadow-md shadow-slate-950/20"
               : "bg-white text-slate-500 border border-slate-100 hover:bg-slate-50"
@@ -420,10 +420,10 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
             </div>
             <div className="flex-1 space-y-1">
               <div className="flex flex-wrap items-center gap-1.5 md:gap-2">
-                <span className="px-2.5 py-0.5 bg-red-600 text-white text-[8px] font-black uppercase tracking-widest rounded-md">
+                <span className="px-2.5 py-0.5 bg-red-600 text-white text-[11px] font-black uppercase tracking-widest rounded-md">
                   Alerta Crítico
                 </span>
-                <span className="text-[8px] font-bold text-red-500 uppercase tracking-widest bg-red-100 px-2 py-0.5 rounded-md">
+                <span className="text-[11px] font-bold text-red-500 uppercase tracking-widest bg-red-100 px-2 py-0.5 rounded-md">
                   Integridade dos Dados
                 </span>
               </div>
@@ -440,7 +440,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
               hasSupplyWarning ? "border-orange-500 ring-2 ring-orange-500/10" : "border-slate-100 hover:border-slate-200"
             }`}>
               {hasSupplyWarning && (
-                <div className="absolute top-3 right-3 px-2 py-0.5 bg-orange-500 text-white text-[7px] font-black uppercase tracking-widest rounded-full shadow-md animate-pulse">
+                <div className="absolute top-3 right-3 px-2 py-0.5 bg-orange-500 text-white text-[11px] font-black uppercase tracking-widest rounded-full shadow-md animate-pulse">
                   Atividade 0%
                 </div>
               )}
@@ -449,22 +449,22 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                   <div className="w-8 h-8 rounded-lg bg-orange-50 text-orange-500 flex items-center justify-center">
                     <ICONS.ChefHat size={16} />
                   </div>
-                  <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">
+                  <span className="text-[11px] font-black text-slate-400 uppercase tracking-widest">
                     Catálogo & Supply
                   </span>
                 </div>
                 <div>
-                  <p className="text-[9px] font-bold text-slate-400 capitalize tracking-tight leading-none">Total Disponível</p>
+                  <p className="text-[11px] font-bold text-slate-400 capitalize tracking-tight leading-none">Total Disponível</p>
                   <h3 className="text-3xl font-black italic tracking-tighter text-slate-900 mt-1 block">
                     {menuCount} Menus
                   </h3>
-                  <p className="text-[10px] font-black text-orange-500 uppercase mt-0.5">
+                  <p className="text-[11px] font-black text-orange-500 uppercase mt-0.5">
                     {totalChefs} Chefs Cadastrados
                   </p>
                 </div>
               </div>
               <div className="pt-3 border-t border-slate-50">
-                <p className="text-[10px] font-medium text-slate-500 leading-relaxed italic">
+                <p className="text-[11px] font-medium text-slate-500 leading-relaxed italic">
                   A oferta de catálogo está estada. Adicione novos rituais para alavancar buscas locais.
                 </p>
               </div>
@@ -475,7 +475,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
               hasBookingWarning ? "border-red-500 ring-2 ring-red-500/10" : "border-slate-100 hover:border-slate-200"
             }`}>
               {hasBookingWarning && (
-                <div className="absolute top-3 right-3 px-2 py-0.5 bg-red-600 text-white text-[7px] font-black uppercase tracking-widest rounded-full shadow-md animate-pulse">
+                <div className="absolute top-3 right-3 px-2 py-0.5 bg-red-600 text-white text-[11px] font-black uppercase tracking-widest rounded-full shadow-md animate-pulse">
                   Aviso de Queda
                 </div>
               )}
@@ -484,22 +484,22 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                   <div className="w-8 h-8 rounded-lg bg-red-50 text-red-600 flex items-center justify-center">
                     <ICONS.TrendingUp size={16} />
                   </div>
-                  <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">
+                  <span className="text-[11px] font-black text-slate-400 uppercase tracking-widest">
                     Funil de Reservas
                   </span>
                 </div>
                 <div>
-                  <p className="text-[9px] font-bold text-slate-400 capitalize tracking-tight leading-none">Taxa de Conversão</p>
+                  <p className="text-[11px] font-bold text-slate-400 capitalize tracking-tight leading-none">Taxa de Conversão</p>
                   <h3 className="text-3xl font-black italic tracking-tighter text-slate-900 mt-1 block">
                     {conversionRate}%
                   </h3>
-                  <p className="text-[10px] font-black text-red-500 uppercase mt-0.5">
+                  <p className="text-[11px] font-black text-red-500 uppercase mt-0.5">
                     {bookingCount} Reservas Efetuadas
                   </p>
                 </div>
               </div>
               <div className="pt-3 border-t border-slate-50">
-                <p className="text-[10px] font-medium text-slate-500 leading-relaxed italic">
+                <p className="text-[11px] font-medium text-slate-500 leading-relaxed italic">
                   Monitorize o rácio de reservas aceites vs finalizadas por PIN no painel detalhado.
                 </p>
               </div>
@@ -510,7 +510,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
               hasVolumeWarning ? "border-orange-500/60 ring-2 ring-orange-500/5" : "border-slate-100 hover:border-slate-200"
             }`}>
               {hasVolumeWarning && (
-                <div className="absolute top-3 right-3 px-2 py-0.5 bg-yellow-500 text-slate-950 text-[7px] font-black uppercase tracking-widest rounded-full shadow-md">
+                <div className="absolute top-3 right-3 px-2 py-0.5 bg-yellow-500 text-slate-950 text-[11px] font-black uppercase tracking-widest rounded-full shadow-md">
                   Volume Nulo
                 </div>
               )}
@@ -519,22 +519,22 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                   <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-500 flex items-center justify-center">
                     <ICONS.CreditCard size={16} />
                   </div>
-                  <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">
+                  <span className="text-[11px] font-black text-slate-400 uppercase tracking-widest">
                     Ticket Médio & Volume
                   </span>
                 </div>
                 <div>
-                  <p className="text-[9px] font-bold text-slate-400 capitalize tracking-tight leading-none">Rendimento Previsto</p>
+                  <p className="text-[11px] font-bold text-slate-400 capitalize tracking-tight leading-none">Rendimento Previsto</p>
                   <h3 className="text-3xl font-black italic tracking-tighter text-slate-900 mt-1 block">
                     {formatPrice(ticketMedio)}
                   </h3>
-                  <p className="text-[10px] font-black text-slate-500 uppercase mt-0.5">
+                  <p className="text-[11px] font-black text-slate-500 uppercase mt-0.5">
                     Volume Total: {formatPrice(totalVolume)}
                   </p>
                 </div>
               </div>
               <div className="pt-3 border-t border-slate-50">
-                <p className="text-[10px] font-medium text-slate-500 leading-relaxed italic">
+                <p className="text-[11px] font-medium text-slate-500 leading-relaxed italic">
                   Estimativa média por ritual gastronómico contratado. Comissão da plataforma: 20%.
                 </p>
               </div>
@@ -551,11 +551,11 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                     Plano de Ação Sugerido
                   </h3>
                 </div>
-                <span className="text-[8px] font-black text-slate-400 uppercase tracking-widest bg-slate-50 border border-slate-100 px-2 py-1 rounded-md">
+                <span className="text-[11px] font-black text-slate-400 uppercase tracking-widest bg-slate-50 border border-slate-100 px-2 py-1 rounded-md">
                   {tasks.filter((t) => t.completed).length} / {tasks.length} Concluído
                 </span>
               </div>
-              <p className="text-[10px] md:text-xs font-semibold text-slate-400 italic">
+              <p className="text-[11px] md:text-xs font-semibold text-slate-400 italic">
                 Tarefas operacionais prioritárias para restabelecer a saúde do fluxo de Onboarding.
               </p>
 
@@ -585,11 +585,11 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                       }`}>
                         {task.text}
                       </p>
-                      <p className="text-[9px] font-medium text-slate-400 leading-normal italic text-slate-400">
+                      <p className="text-[11px] font-medium text-slate-400 leading-normal italic text-slate-400">
                         {task.desc}
                       </p>
                     </div>
-                    <span className="text-[7px] font-black uppercase tracking-widest text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded shrink-0 self-center">
+                    <span className="text-[11px] font-black uppercase tracking-widest text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded shrink-0 self-center">
                       {task.category}
                     </span>
                   </div>
@@ -609,7 +609,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                   <h3 className="font-black uppercase tracking-tight text-xs md:text-sm text-slate-900 leading-none">
                     Análise Estratégica Inteligente
                   </h3>
-                  <p className="text-[9px] font-semibold text-slate-400 italic mt-0.5 font-sans">
+                  <p className="text-[11px] font-semibold text-slate-400 italic mt-0.5 font-sans">
                     Diagnóstico gerado em tempo real com base no estado atual da base de dados.
                   </p>
                 </div>
@@ -617,7 +617,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
               <button
                 onClick={generateInsights}
                 disabled={isAnalyzing}
-                className="p-1 px-3 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg text-[9px] tracking-widest uppercase font-black transition-colors flex items-center gap-1.5 disabled:opacity-50"
+                className="p-1 px-3 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg text-[11px] tracking-widest uppercase font-black transition-colors flex items-center gap-1.5 disabled:opacity-50"
               >
                 <ICONS.RefreshCw size={10} className={isAnalyzing ? "animate-spin" : ""} />
                 Sincronizar
@@ -628,7 +628,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
               {isAnalyzing ? (
                 <div className="flex flex-col items-center justify-center py-10 gap-3">
                   <div className="w-8 h-8 border-2 border-orange-500 border-t-transparent rounded-full animate-spin" />
-                  <p className="text-[9px] font-black uppercase tracking-widest text-slate-400 animate-pulse">
+                  <p className="text-[11px] font-black uppercase tracking-widest text-slate-400 animate-pulse">
                     O Gemini está a ler as variáveis de rituais, comissões de faturamento e menus...
                   </p>
                 </div>
@@ -656,7 +656,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                     Histórico diário de Faturação & Atividade
                   </h3>
                 </div>
-                <p className="text-[10.5px] font-semibold text-slate-400 italic">
+                <p className="text-[11px] font-semibold text-slate-400 italic">
                   Evolução do volume total de faturamento transacionado (em Euros) vs volume de pedidos de rituais.
                 </p>
               </div>
@@ -691,7 +691,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                   <XAxis
                     dataKey="label"
                     stroke="#94a3b8"
-                    fontSize={9}
+                    fontSize={11}
                     fontWeight="bold"
                     dy={10}
                     tickLine={false}
@@ -699,7 +699,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                   <YAxis
                     yAxisId="left"
                     stroke="#f97316"
-                    fontSize={9}
+                    fontSize={11}
                     fontWeight="bold"
                     axisLine={false}
                     tickLine={false}
@@ -709,7 +709,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                     yAxisId="right"
                     orientation="right"
                     stroke="#6366f1"
-                    fontSize={9}
+                    fontSize={11}
                     fontWeight="bold"
                     axisLine={false}
                     tickLine={false}
@@ -760,7 +760,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                   <ICONS.ChefHat className="text-orange-500" size={14} />
                   Estilos de Cozinha mais Populares
                 </h4>
-                <p className="text-[10px] text-slate-400 italic">
+                <p className="text-[11px] text-slate-400 italic">
                   Detalhamento de rituais contratados subdivididos por sua especialidade culinária.
                 </p>
               </div>
@@ -775,14 +775,14 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                     <XAxis
                       dataKey="name"
                       stroke="#94a3b8"
-                      fontSize={8}
+                      fontSize={11}
                       fontWeight="black"
                       tickLine={false}
                       dy={5}
                     />
                     <YAxis
                       stroke="#94a3b8"
-                      fontSize={8}
+                      fontSize={11}
                       fontWeight="black"
                       axisLine={false}
                       tickLine={false}
@@ -795,7 +795,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                         border: "none",
                         borderRadius: "8px",
                         color: "#fff",
-                        fontSize: "10px"
+                        fontSize: "11px"
                       }}
                     />
                     <Bar dataKey="value" name="Reservas" fill="#f97316" radius={[6, 6, 0, 0]}>
@@ -815,7 +815,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                   <ICONS.TrendingUp className="text-emerald-500" size={14} />
                   Diagnóstico Operational dos Negócios
                 </h4>
-                <p className="text-[10px] text-slate-400 italic">
+                <p className="text-[11px] text-slate-400 italic">
                   Percentual de estados (pendentes, aceites, efetuados, cancelados ou expirados por data limite tempo-real).
                 </p>
               </div>
@@ -843,7 +843,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                         border: "none",
                         borderRadius: "8px",
                         color: "#fff",
-                        fontSize: "10px",
+                        fontSize: "11px",
                         fontFamily: "monospace"
                       }}
                     />
@@ -853,7 +853,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                       iconSize={8}
                       iconType="circle"
                       formatter={(value, entry: any) => (
-                        <span className="text-[8px] font-black uppercase text-slate-500 tracking-wider">
+                        <span className="text-[11px] font-black uppercase text-slate-500 tracking-wider">
                           {value} ({entry.payload.value})
                         </span>
                       )}
@@ -870,7 +870,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                   <ICONS.Utensils className="text-indigo-500" size={14} />
                   Estrutura de Receitas por Linha de Serviço
                 </h4>
-                <p className="text-[10px] text-slate-400 italic">
+                <p className="text-[11px] text-slate-400 italic">
                   Volume comparativo de vendas de Experiências Gastronómicas (Chef Privado) vs Refeições Avulsas vs Pacotes Planeamento Meal Prep semanais.
                 </p>
               </div>
@@ -883,12 +883,12 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                     margin={{ top: 10, right: 30, left: 30, bottom: 10 }}
                   >
                     <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#f1f5f9" />
-                    <XAxis type="number" stroke="#94a3b8" fontSize={8} fontWeight="bold" />
+                    <XAxis type="number" stroke="#94a3b8" fontSize={11} fontWeight="bold" />
                     <YAxis 
                       dataKey="name" 
                       type="category" 
                       stroke="#94a3b8" 
-                      fontSize={8} 
+                      fontSize={11} 
                       fontWeight="black" 
                       width={120} 
                       axisLine={false}
@@ -918,7 +918,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
           {/* Quick Platform Metrics diagnostics list */}
           <div className="bg-slate-950 p-6 rounded-[2rem] text-white flex flex-col md:flex-row md:items-center justify-between gap-6 border border-white/5 text-left shadow-lg">
             <div className="space-y-1">
-              <p className="text-[10px] font-black uppercase text-orange-500 tracking-wider">Métricas Chave de Desempenho Global</p>
+              <p className="text-[11px] font-black uppercase text-orange-500 tracking-wider">Métricas Chave de Desempenho Global</p>
               <h4 className="text-xl font-black italic tracking-tighter">Diagnóstico Operacional Recharts e IA</h4>
               <p className="text-[11px] font-medium text-white/50 leading-relaxed italic">
                 A saúde operativa do ecossistema Cookr está sob escrutínio de machine-learning e monitorização em tempo real.
@@ -926,11 +926,11 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
             </div>
             <div className="grid grid-cols-2 gap-4 shrink-0 font-mono">
               <div className="bg-white/5 border border-white/10 p-3 rounded-xl text-left min-w-[120px]">
-                <span className="text-[9px] text-white/40 block uppercase">Faturação</span>
+                <span className="text-[11px] text-white/40 block uppercase">Faturação</span>
                 <span className="text-lg font-black text-white">{formatPrice(totalVolume)}</span>
               </div>
               <div className="bg-white/5 border border-white/10 p-3 rounded-xl text-left min-w-[120px]">
-                <span className="text-[9px] text-white/40 block uppercase">Rácio Sucesso</span>
+                <span className="text-[11px] text-white/40 block uppercase">Rácio Sucesso</span>
                 <span className="text-lg font-black text-emerald-400">{conversionRate}%</span>
               </div>
             </div>
@@ -954,7 +954,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
 
             <div className="space-y-6">
               <div className="space-y-2">
-                <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">
+                <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">
                   Nome da Campanha
                 </label>
                 <input
@@ -969,7 +969,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">
+                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">
                     Público Alvo
                   </label>
                   <select
@@ -988,7 +988,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                   </select>
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">
+                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">
                     Canal Principal
                   </label>
                   <select
@@ -1006,7 +1006,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
               </div>
 
               <div className="space-y-2">
-                <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">
+                <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">
                   Mensagem / Conteúdo do Alerta
                 </label>
                 <textarea
@@ -1022,7 +1022,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
               </div>
 
               <div className="space-y-2">
-                <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">
+                <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">
                   Incentivo Re-engational (Cupão)
                 </label>
                 <div className="relative">
@@ -1047,7 +1047,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">
+                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">
                     Data de Início
                   </label>
                   <div className="relative">
@@ -1069,7 +1069,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">
+                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">
                     Duração da Oferta
                   </label>
                   <select
@@ -1099,10 +1099,10 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
               <div className="absolute top-0 right-0 w-24 h-24 bg-orange-500/10 rounded-full -mr-12 -mt-12 blur-2xl" />
 
               <div className="space-y-1">
-                <h4 className="text-[10px] font-black uppercase tracking-widest text-orange-500">
+                <h4 className="text-[11px] font-black uppercase tracking-widest text-orange-500">
                   Preview do Disparo em Tempo Real
                 </h4>
-                <p className="text-[8px] text-white/40 font-medium italic">
+                <p className="text-[11px] text-white/40 font-medium italic">
                   Notificação inteligente para o ecrã do telemóvel do utilizador final.
                 </p>
               </div>
@@ -1113,10 +1113,10 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                     <ICONS.Zap size={14} className="text-white" />
                   </div>
                   <div className="flex-1 overflow-hidden">
-                    <p className="text-[7px] font-black uppercase tracking-widest text-white/40 text-left">
+                    <p className="text-[11px] font-black uppercase tracking-widest text-white/40 text-left">
                       Notificação In-App
                     </p>
-                    <p className="text-[9px] font-black uppercase tracking-tight text-white truncate text-left">
+                    <p className="text-[11px] font-black uppercase tracking-tight text-white truncate text-left">
                       {campaignData.name}
                     </p>
                   </div>
@@ -1126,10 +1126,10 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                 </p>
                 {campaignData.incentive && (
                   <div className="pt-3 border-t border-white/5 flex items-center justify-between">
-                    <span className="text-[7px] font-black uppercase tracking-widest text-orange-500">
+                    <span className="text-[11px] font-black uppercase tracking-widest text-orange-500">
                       CÓDIGO DE CUPÃO ATIVADO
                     </span>
-                    <span className="text-[9px] font-black text-orange-300 italic">
+                    <span className="text-[11px] font-black text-orange-300 italic">
                       {campaignData.incentive}
                     </span>
                   </div>
@@ -1142,7 +1142,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                     <ICONS.Calendar size={16} />
                   </div>
                   <div>
-                    <p className="text-[8px] font-black uppercase tracking-widest text-slate-400">
+                    <p className="text-[11px] font-black uppercase tracking-widest text-slate-400">
                       Disparo Programado para
                     </p>
                     <p className="text-[11px] font-black italic">
@@ -1155,7 +1155,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                     <ICONS.Target size={16} />
                   </div>
                   <div>
-                    <p className="text-[8px] font-black uppercase tracking-widest text-slate-400">
+                    <p className="text-[11px] font-black uppercase tracking-widest text-slate-400">
                       Alcance Estimado
                     </p>
                     <p className="text-[11px] font-black italic">
@@ -1168,7 +1168,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                     <ICONS.TrendingUp size={16} />
                   </div>
                   <div>
-                    <p className="text-[8px] font-black uppercase tracking-widest text-slate-400">
+                    <p className="text-[11px] font-black uppercase tracking-widest text-slate-400">
                       Previsão Conversão
                     </p>
                     <p className="text-[11px] font-black text-emerald-400 italic">15% - 22%</p>
@@ -1180,7 +1180,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                 onClick={() => {
                   alert("Campanha agendada com sucesso!");
                 }}
-                className="w-full py-3.5 bg-orange-500 text-white rounded-xl font-black text-[10px] uppercase tracking-widest shadow-lg shadow-orange-500/20 hover:bg-orange-600 transition-all active:scale-95"
+                className="w-full py-3.5 bg-orange-500 text-white rounded-xl font-black text-[11px] uppercase tracking-widest shadow-lg shadow-orange-500/20 hover:bg-orange-600 transition-all active:scale-95"
               >
                 Disparar Lote de Alertas
               </button>

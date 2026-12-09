@@ -179,14 +179,14 @@ export const PremiumInteractiveGallery: React.FC = () => {
     <section className="space-y-8 select-none">
       {/* Title */}
       <div className="text-left space-y-1.5 px-2">
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-500/10 text-orange-600 border border-orange-500/10 text-[9px] font-black uppercase tracking-widest leading-none">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-500/10 text-orange-600 border border-orange-500/10 text-[11px] font-black uppercase tracking-widest leading-none">
           <Sparkles size={10} className="animate-pulse" />
           {tr("Galeria Viva")}
         </div>
         <h2 className="text-2xl md:text-3xl lg:text-4xl font-black text-slate-950 tracking-tighter uppercase leading-none">
           {tr("Inspiração")} <span className="text-orange-500">{tr("Visual.")}</span>
         </h2>
-        <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">
+        <p className="text-[11px] font-black uppercase tracking-widest text-slate-400">
           {tr("Momentos capturados nos nossos rituais gastronómicos reais.")}
         </p>
       </div>
@@ -218,7 +218,7 @@ export const PremiumInteractiveGallery: React.FC = () => {
           
           {/* Glassmorphic Minimal Card Details */}
           <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-2xl bg-slate-950/40 backdrop-blur-md border border-white/10 text-left opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
-            <p className="text-[8px] font-black uppercase text-orange-400 tracking-wider">
+            <p className="text-[11px] font-black uppercase text-orange-400 tracking-wider">
               {tr(GALLERY_DATA[0].label as any) as any}
             </p>
             <h4 className="text-xs font-black text-white uppercase tracking-tight mt-0.5">
@@ -256,7 +256,7 @@ export const PremiumInteractiveGallery: React.FC = () => {
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent opacity-60 group-hover:opacity-85 transition-opacity duration-300" />
             
             <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-2xl bg-slate-950/40 backdrop-blur-md border border-white/10 text-left opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
-              <p className="text-[8px] font-black uppercase text-orange-400 tracking-wider">
+              <p className="text-[11px] font-black uppercase text-orange-400 tracking-wider">
                 {tr(GALLERY_DATA[1].label as any) as any}
               </p>
               <h4 className="text-xs font-black text-white uppercase tracking-tight mt-0.5">
@@ -292,7 +292,7 @@ export const PremiumInteractiveGallery: React.FC = () => {
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent opacity-60 group-hover:opacity-85 transition-opacity duration-300" />
             
             <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-2xl bg-slate-950/40 backdrop-blur-md border border-white/10 text-left opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
-              <p className="text-[8px] font-black uppercase text-orange-400 tracking-wider">
+              <p className="text-[11px] font-black uppercase text-orange-400 tracking-wider">
                 {tr(GALLERY_DATA[2].label as any) as any}
               </p>
               <h4 className="text-xs font-black text-white uppercase tracking-tight mt-0.5">
@@ -329,7 +329,7 @@ export const PremiumInteractiveGallery: React.FC = () => {
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent opacity-60 group-hover:opacity-85 transition-opacity duration-300" />
           
           <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-2xl bg-slate-950/40 backdrop-blur-md border border-white/10 text-left opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
-            <p className="text-[8px] font-black uppercase text-orange-400 tracking-wider">
+            <p className="text-[11px] font-black uppercase text-orange-400 tracking-wider">
               {tr(GALLERY_DATA[3].label as any) as any}
             </p>
             <h4 className="text-xs font-black text-white uppercase tracking-tight mt-0.5">
@@ -367,7 +367,7 @@ export const PremiumInteractiveGallery: React.FC = () => {
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent opacity-60 group-hover:opacity-85 transition-opacity duration-300" />
             
             <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-2xl bg-slate-950/40 backdrop-blur-md border border-white/10 text-left opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
-              <p className="text-[8px] font-black uppercase text-orange-400 tracking-wider">
+              <p className="text-[11px] font-black uppercase text-orange-400 tracking-wider">
                 {tr(GALLERY_DATA[4].label as any) as any}
               </p>
               <h4 className="text-xs font-black text-white uppercase tracking-tight mt-0.5">
@@ -386,12 +386,12 @@ export const PremiumInteractiveGallery: React.FC = () => {
               <Camera size={18} className="animate-pulse" />
             </div>
             <div className="space-y-0.5 text-center">
-              <p className="text-[9px] md:text-[10.5px] font-black uppercase tracking-widest leading-tight">
+              <p className="text-[11px] md:text-[11px] font-black uppercase tracking-widest leading-tight">
                 {tr("Partilhe o Seu")}
                 <br />
                 {tr("Ritual")}
               </p>
-              <p className="text-[7.5px] font-black opacity-80 uppercase tracking-widest">
+              <p className="text-[11px] font-black opacity-80 uppercase tracking-widest">
                 {tr("@cookr_pt")}
               </p>
             </div>
@@ -464,7 +464,7 @@ export const PremiumInteractiveGallery: React.FC = () => {
                 {/* Floating Category Badge */}
                 <div className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/15 flex items-center gap-1.5 text-white">
                   <ChefHat size={12} className="text-orange-500" />
-                  <span className="text-[9px] font-black uppercase tracking-widest">
+                  <span className="text-[11px] font-black uppercase tracking-widest">
                     {tr(GALLERY_DATA[lightboxIndex].label as any) as any}
                   </span>
                 </div>

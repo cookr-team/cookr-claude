@@ -113,7 +113,7 @@ export const CategoryQuickModal: React.FC<CategoryQuickModalProps> = ({
 
           <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF5500]/20 border border-[#FF5500]/40 text-[#FF5500] text-[10px] font-black uppercase tracking-widest backdrop-blur-md">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF5500]/20 border border-[#FF5500]/40 text-[#FF5500] text-[11px] font-black uppercase tracking-widest backdrop-blur-md">
                 <Flame size={12} />
                 <span>{data.count}</span>
               </div>

@@ -201,7 +201,7 @@ export const QuoteRequestOnboarding: React.FC<QuoteRequestOnboardingProps> = ({
               <h2 className="text-2xl font-black text-white italic uppercase tracking-tighter">
                 {tr("O que procura?")}
               </h2>
-              <p className="text-white/40 text-[10px] uppercase tracking-widest font-bold">
+              <p className="text-white/40 text-[11px] uppercase tracking-widest font-bold">
                 {tr("Selecione o tipo de serviço")}
               </p>
             </div>
@@ -225,7 +225,7 @@ export const QuoteRequestOnboarding: React.FC<QuoteRequestOnboardingProps> = ({
                 <h3 className="text-lg font-black text-white italic uppercase tracking-tighter">
                   {tr("Um Prato Específico")}
                 </h3>
-                <p className="text-white/40 text-[9px] font-medium mt-1">
+                <p className="text-white/40 text-[11px] font-medium mt-1">
                   {tr("Deseja um prato que não está na ementa ou algo personalizado.")}
                 </p>
               </button>
@@ -248,7 +248,7 @@ export const QuoteRequestOnboarding: React.FC<QuoteRequestOnboardingProps> = ({
                 <h3 className="text-lg font-black text-white italic uppercase tracking-tighter">
                   {tr("Experiência Completa")}
                 </h3>
-                <p className="text-white/40 text-[9px] font-medium mt-1">
+                <p className="text-white/40 text-[11px] font-medium mt-1">
                   {tr("Um evento completo, com vários pratos e serviço personalizado.")}
                 </p>
               </button>
@@ -268,7 +268,7 @@ export const QuoteRequestOnboarding: React.FC<QuoteRequestOnboardingProps> = ({
               <h2 className="text-2xl font-black text-white italic uppercase tracking-tighter">
                 {tr("Detalhes do Pedido")}
               </h2>
-              <p className="text-white/40 text-[10px] uppercase tracking-widest font-bold">
+              <p className="text-white/40 text-[11px] uppercase tracking-widest font-bold">
                 {requestType === "dish"
                   ? tr("Escolha o prato e defina o grupo")
                   : tr("Dê um nome e defina o grupo")}
@@ -278,7 +278,7 @@ export const QuoteRequestOnboarding: React.FC<QuoteRequestOnboardingProps> = ({
             <div className="space-y-6 max-h-[40vh] overflow-y-auto pr-2 scrollbar-hide">
               {requestType === "dish" && (
                 <div className="space-y-3">
-                  <label className="text-[8px] font-black text-white/20 uppercase tracking-widest ml-4">
+                  <label className="text-[11px] font-black text-white/20 uppercase tracking-widest ml-4">
                     {tr("Escolha um Prato")}
                   </label>
                   <div className="grid grid-cols-2 gap-3">
@@ -309,7 +309,7 @@ export const QuoteRequestOnboarding: React.FC<QuoteRequestOnboardingProps> = ({
                               </div>
                             )}
                           </div>
-                          <p className="text-[10px] font-black text-white uppercase italic truncate">
+                          <p className="text-[11px] font-black text-white uppercase italic truncate">
                             {menu.nome}
                           </p>
                           {selectedDishId === menu.id && (
@@ -322,7 +322,7 @@ export const QuoteRequestOnboarding: React.FC<QuoteRequestOnboardingProps> = ({
                     {chefMenus.filter((m) => m.type === "dish").length ===
                       0 && (
                       <div className="col-span-2 py-8 text-center bg-white/5 rounded-2xl border border-dashed border-white/10">
-                        <p className="text-[10px] font-bold text-white/20 uppercase tracking-widest">
+                        <p className="text-[11px] font-bold text-white/20 uppercase tracking-widest">
                           {tr("Nenhum prato disponível")}
                         </p>
                       </div>
@@ -332,7 +332,7 @@ export const QuoteRequestOnboarding: React.FC<QuoteRequestOnboardingProps> = ({
               )}
 
               <div className="space-y-2">
-                <label className="text-[8px] font-black text-white/20 uppercase tracking-widest ml-4">
+                <label className="text-[11px] font-black text-white/20 uppercase tracking-widest ml-4">
                   {tr("Nome do Evento / Pedido")}
                 </label>
                 <input
@@ -345,7 +345,7 @@ export const QuoteRequestOnboarding: React.FC<QuoteRequestOnboardingProps> = ({
               </div>
 
               <div className="space-y-2">
-                <label className="text-[8px] font-black text-white/20 uppercase tracking-widest ml-4">
+                <label className="text-[11px] font-black text-white/20 uppercase tracking-widest ml-4">
                   {tr("Número de Pessoas")}
                 </label>
                 <div className="flex items-center gap-4">
@@ -359,7 +359,7 @@ export const QuoteRequestOnboarding: React.FC<QuoteRequestOnboardingProps> = ({
                     <span className="text-xl font-black text-white italic">
                       {numPeople}
                     </span>
-                    <span className="text-[10px] font-black text-white/20 uppercase ml-2">
+                    <span className="text-[11px] font-black text-white/20 uppercase ml-2">
                       {tr("Pax")}
                     </span>
                   </div>
@@ -405,7 +405,7 @@ export const QuoteRequestOnboarding: React.FC<QuoteRequestOnboardingProps> = ({
               <h2 className="text-2xl font-black text-white italic uppercase tracking-tighter">
                 {tr("Quando e Onde?")}
               </h2>
-              <p className="text-white/40 text-[10px] uppercase tracking-widest font-bold">
+              <p className="text-white/40 text-[11px] uppercase tracking-widest font-bold">
                 {tr("Defina a data e local pretendidos")}
               </p>
             </div>
@@ -413,7 +413,7 @@ export const QuoteRequestOnboarding: React.FC<QuoteRequestOnboardingProps> = ({
             <div className="space-y-5 max-h-[50vh] overflow-y-auto pr-2 scrollbar-hide">
               {/* Saved Addresses Suggestion */}
               <div className="space-y-3">
-                <label className="text-[8px] font-black text-white/20 uppercase tracking-widest ml-4">
+                <label className="text-[11px] font-black text-white/20 uppercase tracking-widest ml-4">
                   {tr("Moradas Guardadas")}
                 </label>
                 <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
@@ -431,11 +431,11 @@ export const QuoteRequestOnboarding: React.FC<QuoteRequestOnboardingProps> = ({
                   >
                     <div className="flex items-center gap-2 mb-1">
                       <ICONS.Plus size={12} className="text-orange-500" />
-                      <span className="text-[10px] font-black text-white uppercase truncate">
+                      <span className="text-[11px] font-black text-white uppercase truncate">
                         {tr("Nova Morada")}
                       </span>
                     </div>
-                    <p className="text-[8px] text-white/40 leading-tight">
+                    <p className="text-[11px] text-white/40 leading-tight">
                       {tr("Inserir manualmente")}
                     </p>
                   </button>
@@ -455,11 +455,11 @@ export const QuoteRequestOnboarding: React.FC<QuoteRequestOnboardingProps> = ({
                     >
                       <div className="flex items-center gap-2 mb-1">
                         <ICONS.MapPin size={12} className="text-orange-500" />
-                        <span className="text-[10px] font-black text-white uppercase truncate">
+                        <span className="text-[11px] font-black text-white uppercase truncate">
                           {addr.label || tr("Morada")}
                         </span>
                       </div>
-                      <p className="text-[8px] text-white/40 line-clamp-2 leading-tight">
+                      <p className="text-[11px] text-white/40 line-clamp-2 leading-tight">
                         {addr.address}, {addr.city}
                       </p>
                     </button>
@@ -469,7 +469,7 @@ export const QuoteRequestOnboarding: React.FC<QuoteRequestOnboardingProps> = ({
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-[8px] font-black text-white/20 uppercase tracking-widest ml-4">
+                  <label className="text-[11px] font-black text-white/20 uppercase tracking-widest ml-4">
                     {tr("Data")}
                   </label>
                   <div className="relative">
@@ -483,7 +483,7 @@ export const QuoteRequestOnboarding: React.FC<QuoteRequestOnboardingProps> = ({
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[8px] font-black text-white/20 uppercase tracking-widest ml-4">
+                  <label className="text-[11px] font-black text-white/20 uppercase tracking-widest ml-4">
                     {tr("Hora")}
                   </label>
                   <div className="relative">
@@ -498,7 +498,7 @@ export const QuoteRequestOnboarding: React.FC<QuoteRequestOnboardingProps> = ({
               </div>
 
               <div className="space-y-2">
-                <label className="text-[8px] font-black text-white/20 uppercase tracking-widest ml-4">
+                <label className="text-[11px] font-black text-white/20 uppercase tracking-widest ml-4">
                   {tr("Rua / Morada")}
                 </label>
                 <GoogleAddressAutocomplete
@@ -519,7 +519,7 @@ export const QuoteRequestOnboarding: React.FC<QuoteRequestOnboardingProps> = ({
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-[8px] font-black text-white/20 uppercase tracking-widest ml-4">
+                  <label className="text-[11px] font-black text-white/20 uppercase tracking-widest ml-4">
                     {tr("Número / Porta")}
                   </label>
                   <input
@@ -532,7 +532,7 @@ export const QuoteRequestOnboarding: React.FC<QuoteRequestOnboardingProps> = ({
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[8px] font-black text-white/20 uppercase tracking-widest ml-4">
+                  <label className="text-[11px] font-black text-white/20 uppercase tracking-widest ml-4">
                     {tr("Andar / Apart.")}
                   </label>
                   <input
@@ -548,7 +548,7 @@ export const QuoteRequestOnboarding: React.FC<QuoteRequestOnboardingProps> = ({
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-[8px] font-black text-white/20 uppercase tracking-widest ml-4">
+                  <label className="text-[11px] font-black text-white/20 uppercase tracking-widest ml-4">
                     {tr("Código Postal")}
                   </label>
                   <input
@@ -563,7 +563,7 @@ export const QuoteRequestOnboarding: React.FC<QuoteRequestOnboardingProps> = ({
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[8px] font-black text-white/20 uppercase tracking-widest ml-4">
+                  <label className="text-[11px] font-black text-white/20 uppercase tracking-widest ml-4">
                     {tr("Cidade")}
                   </label>
                   <input
@@ -613,14 +613,14 @@ export const QuoteRequestOnboarding: React.FC<QuoteRequestOnboardingProps> = ({
               <h2 className="text-2xl font-black text-white italic uppercase tracking-tighter">
                 {tr("Requisitos")}
               </h2>
-              <p className="text-white/40 text-[10px] uppercase tracking-widest font-bold">
+              <p className="text-white/40 text-[11px] uppercase tracking-widest font-bold">
                 {tr("Conte-nos mais sobre as suas preferências")}
               </p>
             </div>
 
             <div className="space-y-6">
               <div className="space-y-2">
-                <label className="text-[8px] font-black text-white/20 uppercase tracking-widest ml-4">
+                <label className="text-[11px] font-black text-white/20 uppercase tracking-widest ml-4">
                   {tr("Notas, Alergias ou Desejos")}
                 </label>
                 <textarea
@@ -661,7 +661,7 @@ export const QuoteRequestOnboarding: React.FC<QuoteRequestOnboardingProps> = ({
               <h2 className="text-2xl font-black text-white italic uppercase tracking-tighter">
                 {tr("Resumo do Pedido")}
               </h2>
-              <p className="text-white/40 text-[10px] uppercase tracking-widest font-bold">
+              <p className="text-white/40 text-[11px] uppercase tracking-widest font-bold">
                 {tr("Confirme os dados antes de enviar")}
               </p>
             </div>
@@ -670,7 +670,7 @@ export const QuoteRequestOnboarding: React.FC<QuoteRequestOnboardingProps> = ({
               <div className="p-6 space-y-4">
                 <div className="flex justify-between items-start">
                   <div>
-                    <p className="text-[8px] font-black text-white/20 uppercase tracking-widest">
+                    <p className="text-[11px] font-black text-white/20 uppercase tracking-widest">
                       {tr("Tipo de Serviço")}
                     </p>
                     <p className="text-sm font-black text-orange-500 italic uppercase tracking-tighter">
@@ -680,7 +680,7 @@ export const QuoteRequestOnboarding: React.FC<QuoteRequestOnboardingProps> = ({
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="text-[8px] font-black text-white/20 uppercase tracking-widest">
+                    <p className="text-[11px] font-black text-white/20 uppercase tracking-widest">
                       {tr("Pessoas")}
                     </p>
                     <p className="text-sm font-black text-white italic uppercase tracking-tighter">
@@ -690,7 +690,7 @@ export const QuoteRequestOnboarding: React.FC<QuoteRequestOnboardingProps> = ({
                 </div>
 
                 <div>
-                  <p className="text-[8px] font-black text-white/20 uppercase tracking-widest">
+                  <p className="text-[11px] font-black text-white/20 uppercase tracking-widest">
                     {tr("Nome do Pedido")}
                   </p>
                   <p className="text-sm font-black text-white italic uppercase tracking-tighter">
@@ -700,7 +700,7 @@ export const QuoteRequestOnboarding: React.FC<QuoteRequestOnboardingProps> = ({
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <p className="text-[8px] font-black text-white/20 uppercase tracking-widest">
+                    <p className="text-[11px] font-black text-white/20 uppercase tracking-widest">
                       {tr("Data")}
                     </p>
                     <p className="text-sm font-black text-white italic uppercase tracking-tighter">
@@ -708,7 +708,7 @@ export const QuoteRequestOnboarding: React.FC<QuoteRequestOnboardingProps> = ({
                     </p>
                   </div>
                   <div>
-                    <p className="text-[8px] font-black text-white/20 uppercase tracking-widest">
+                    <p className="text-[11px] font-black text-white/20 uppercase tracking-widest">
                       {tr("Hora")}
                     </p>
                     <p className="text-sm font-black text-white italic uppercase tracking-tighter">
@@ -718,7 +718,7 @@ export const QuoteRequestOnboarding: React.FC<QuoteRequestOnboardingProps> = ({
                 </div>
 
                 <div>
-                  <p className="text-[8px] font-black text-white/20 uppercase tracking-widest">
+                  <p className="text-[11px] font-black text-white/20 uppercase tracking-widest">
                     {tr("Localização")}
                   </p>
                   <p className="text-sm font-black text-white italic uppercase tracking-tighter">
@@ -726,7 +726,7 @@ export const QuoteRequestOnboarding: React.FC<QuoteRequestOnboardingProps> = ({
                     {doorNumber ? `, nº ${doorNumber}` : ""}
                     {floor ? `, ${floor}` : ""}
                   </p>
-                  <p className="text-[10px] font-bold text-white/40 uppercase tracking-widest">
+                  <p className="text-[11px] font-bold text-white/40 uppercase tracking-widest">
                     {zipCode} {city}
                   </p>
                 </div>

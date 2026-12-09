@@ -118,7 +118,7 @@ export const DietaryBadges: React.FC<DietaryBadgesProps> = ({
           return (
             <div
               key={idx}
-              className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md border text-[8px] font-black tracking-wider uppercase shadow-sm transition-all hover:scale-105 select-none ${config.bg}`}
+              className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md border text-[11px] font-black tracking-wider uppercase shadow-sm transition-all hover:scale-105 select-none ${config.bg}`}
               title={config.label}
             >
               <span>{config.icon}</span>
@@ -130,7 +130,7 @@ export const DietaryBadges: React.FC<DietaryBadgesProps> = ({
         return (
           <div
             key={idx}
-            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[8.5px] font-black uppercase tracking-wider shadow-sm transition-all hover:scale-105 select-none ${config.colorClass}`}
+            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[11px] font-black uppercase tracking-wider shadow-sm transition-all hover:scale-105 select-none ${config.colorClass}`}
             title={config.label}
           >
             <span>{config.icon}</span>

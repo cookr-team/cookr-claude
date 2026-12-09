@@ -340,20 +340,20 @@ export const CookrChallenges: React.FC<CookrChallengesProps> = ({
           {/* Badge 'DESAFIO DO MÊS' with Trophy icon */}
           <div
             id="challenge-badge-header"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 font-black text-[9px] md:text-[10px] tracking-widest uppercase shadow-sm"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 font-black text-[11px] md:text-[11px] tracking-widest uppercase shadow-sm"
           >
             <Trophy size={13} className="text-slate-950 shrink-0" />
             <span>{tr(activeChallenge.badge as any) as any}</span>
           </div>
 
-          <span className="text-[10px] font-bold text-amber-300/90 uppercase tracking-wider hidden sm:inline-flex items-center gap-1">
+          <span className="text-[11px] font-bold text-amber-300/90 uppercase tracking-wider hidden sm:inline-flex items-center gap-1">
             <Sparkles size={11} /> {activeChallenge.categoryTag}
           </span>
         </div>
 
         {/* Carousel controls */}
         <div className="flex items-center gap-1.5">
-          <span className="text-[10px] font-mono text-slate-400 mr-1.5">
+          <span className="text-[11px] font-mono text-slate-400 mr-1.5">
             {currentIndex + 1} / {CHALLENGES_DATA.length}
           </span>
           <button
@@ -382,10 +382,10 @@ export const CookrChallenges: React.FC<CookrChallengesProps> = ({
         {/* Title & Theme with strong visual prominence */}
         <div className="space-y-1.5">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-[9px] font-extrabold text-orange-600 bg-orange-50 px-2 py-0.5 rounded-md uppercase tracking-wider border border-orange-100">
+            <span className="text-[11px] font-extrabold text-orange-600 bg-orange-50 px-2 py-0.5 rounded-md uppercase tracking-wider border border-orange-100">
               {activeChallenge.deadlineText}
             </span>
-            <span className="text-[9px] font-semibold text-slate-500 flex items-center gap-1">
+            <span className="text-[11px] font-semibold text-slate-500 flex items-center gap-1">
               <Flame size={12} className="text-orange-500" />
               {activeChallenge.participantsCount} {tr("Chefs a concorrer")}
             </span>
@@ -419,7 +419,7 @@ export const CookrChallenges: React.FC<CookrChallengesProps> = ({
             <p className="text-xs md:text-sm font-extrabold text-slate-950 tracking-tight leading-tight">
               {activeChallenge.prize}
             </p>
-            <p className="text-[10px] md:text-[11px] text-slate-600 font-medium leading-normal mt-0.5">
+            <p className="text-[11px] md:text-[11px] text-slate-600 font-medium leading-normal mt-0.5">
               {activeChallenge.prizeDetails}
             </p>
           </div>
@@ -443,7 +443,7 @@ export const CookrChallenges: React.FC<CookrChallengesProps> = ({
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
                   <CheckCircle2 size={13} className="text-emerald-600" />
-                  <span className="text-[10px] font-black uppercase text-emerald-800 tracking-wider">
+                  <span className="text-[11px] font-black uppercase text-emerald-800 tracking-wider">
                     {tr("Candidatura Submetida")}
                   </span>
                 </div>
@@ -455,7 +455,7 @@ export const CookrChallenges: React.FC<CookrChallengesProps> = ({
             <button
               type="button"
               onClick={() => setIsModalOpen(true)}
-              className="text-[10px] font-bold text-emerald-800 uppercase tracking-wider underline hover:text-emerald-950 shrink-0 cursor-pointer"
+              className="text-[11px] font-bold text-emerald-800 uppercase tracking-wider underline hover:text-emerald-950 shrink-0 cursor-pointer"
             >
               {tr("Editar Prato")}
             </button>
@@ -474,7 +474,7 @@ export const CookrChallenges: React.FC<CookrChallengesProps> = ({
             >
               {/* Suggested Ingredients */}
               <div className="space-y-1.5">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-900 flex items-center gap-1">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-900 flex items-center gap-1">
                   <Utensils size={12} className="text-orange-500" />
                   Ingredientes & Inspirações em Destaque
                 </span>
@@ -482,7 +482,7 @@ export const CookrChallenges: React.FC<CookrChallengesProps> = ({
                   {activeChallenge.suggestedIngredients.map((item, idx) => (
                     <span
                       key={idx}
-                      className="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-md text-[10px] font-medium"
+                      className="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-md text-[11px] font-medium"
                     >
                       {item}
                     </span>
@@ -492,7 +492,7 @@ export const CookrChallenges: React.FC<CookrChallengesProps> = ({
 
               {/* Evaluation Criteria with Progress Bars */}
               <div className="space-y-2">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-900 flex items-center gap-1">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-900 flex items-center gap-1">
                   <Star size={12} className="text-amber-500" />
                   {tr("Critérios de Avaliação do Júri Cookr")}
                 </span>
@@ -503,10 +503,10 @@ export const CookrChallenges: React.FC<CookrChallengesProps> = ({
                       className="p-2.5 bg-slate-50 border border-slate-100 rounded-xl space-y-1 text-left"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-bold text-slate-800 uppercase">
+                        <span className="text-[11px] font-bold text-slate-800 uppercase">
                           {tr(c.label as any) as any}
                         </span>
-                        <span className="text-[10px] font-black text-orange-600">
+                        <span className="text-[11px] font-black text-orange-600">
                           {c.weight}%
                         </span>
                       </div>
@@ -516,7 +516,7 @@ export const CookrChallenges: React.FC<CookrChallengesProps> = ({
                           style={{ width: `${c.weight}%` }}
                         />
                       </div>
-                      <p className="text-[9px] text-slate-500 leading-tight">
+                      <p className="text-[11px] text-slate-500 leading-tight">
                         {tr(c.desc as any) as any}
                       </p>
                     </div>
@@ -526,7 +526,7 @@ export const CookrChallenges: React.FC<CookrChallengesProps> = ({
 
               {/* Rules List */}
               <div className="space-y-1.5">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-900 flex items-center gap-1">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-900 flex items-center gap-1">
                   <Info size={12} className="text-slate-500" />
                   {tr("Regras Gerais de Participação")}
                 </span>
@@ -760,7 +760,7 @@ const DishSubmissionModal: React.FC<DishSubmissionModalProps> = ({
               <h2 className="text-sm md:text-base font-black text-slate-950 uppercase tracking-tight">
                 {tr("Submeter Prato ao Desafio")}
               </h2>
-              <p className="text-[10px] text-slate-500 font-medium line-clamp-1">
+              <p className="text-[11px] text-slate-500 font-medium line-clamp-1">
                 {challenge.themeTitle}
               </p>
             </div>
@@ -826,7 +826,7 @@ const DishSubmissionModal: React.FC<DishSubmissionModalProps> = ({
                 ) : (
                   <div className="w-full h-full flex flex-col items-center justify-center text-slate-400">
                     <ImageIcon size={28} />
-                    <span className="text-[10px] mt-1 font-medium">
+                    <span className="text-[11px] mt-1 font-medium">
                       {tr("Sem imagem")}
                     </span>
                   </div>
@@ -837,7 +837,7 @@ const DishSubmissionModal: React.FC<DishSubmissionModalProps> = ({
                 <div className="flex items-center gap-2">
                   <label
                     htmlFor={fileInputId}
-                    className="px-3 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-[10px] font-bold uppercase tracking-wider cursor-pointer inline-flex items-center gap-1.5 transition-colors"
+                    className="px-3 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-[11px] font-bold uppercase tracking-wider cursor-pointer inline-flex items-center gap-1.5 transition-colors"
                   >
                     <Upload size={12} />
                     <span>{tr("Carregar do Dispositivo")}</span>
@@ -853,7 +853,7 @@ const DishSubmissionModal: React.FC<DishSubmissionModalProps> = ({
 
                 {/* Quick Presets for instant testing */}
                 <div>
-                  <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider block mb-1">
+                  <span className="text-[11px] text-slate-500 font-bold uppercase tracking-wider block mb-1">
                     {tr("Ou seleciona uma fotografia sugerida:")}
                   </span>
                   <div className="grid grid-cols-2 gap-1.5">
@@ -862,7 +862,7 @@ const DishSubmissionModal: React.FC<DishSubmissionModalProps> = ({
                         key={idx}
                         type="button"
                         onClick={() => setPhotoUrl(preset.url)}
-                        className={`text-left p-1.5 rounded-lg border text-[9.5px] truncate font-medium flex items-center gap-1.5 transition-all cursor-pointer ${
+                        className={`text-left p-1.5 rounded-lg border text-[11px] truncate font-medium flex items-center gap-1.5 transition-all cursor-pointer ${
                           photoUrl === preset.url
                             ? "border-orange-500 bg-orange-50/80 text-orange-900 font-bold"
                             : "border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700"
@@ -883,7 +883,7 @@ const DishSubmissionModal: React.FC<DishSubmissionModalProps> = ({
                   value={photoUrl}
                   onChange={(e) => setPhotoUrl(e.target.value)}
                   placeholder={tr("Ou cola o URL direto da imagem...")}
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-[10px] text-slate-700 focus:outline-none focus:border-orange-500"
+                  className="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-[11px] text-slate-700 focus:outline-none focus:border-orange-500"
                 />
               </div>
             </div>
@@ -913,7 +913,7 @@ const DishSubmissionModal: React.FC<DishSubmissionModalProps> = ({
             <div className="space-y-1">
               <label
                 htmlFor="submission-course-type"
-                className="text-[10px] font-bold text-slate-900 uppercase tracking-wider block"
+                className="text-[11px] font-bold text-slate-900 uppercase tracking-wider block"
               >
                 {tr("Tipo de Prato")}
               </label>
@@ -933,7 +933,7 @@ const DishSubmissionModal: React.FC<DishSubmissionModalProps> = ({
             <div className="space-y-1">
               <label
                 htmlFor="submission-prep-time"
-                className="text-[10px] font-bold text-slate-900 uppercase tracking-wider block flex items-center gap-1"
+                className="text-[11px] font-bold text-slate-900 uppercase tracking-wider block flex items-center gap-1"
               >
                 <Clock size={11} className="text-slate-400" />
                 {tr("Tempo de Confeção em Casa")}
@@ -951,7 +951,7 @@ const DishSubmissionModal: React.FC<DishSubmissionModalProps> = ({
 
           {/* Allergens & Dietary Tags */}
           <div className="space-y-1.5">
-            <span className="text-[10px] font-bold text-slate-900 uppercase tracking-wider block">
+            <span className="text-[11px] font-bold text-slate-900 uppercase tracking-wider block">
               Alergénios & Etiquetas Alimentares
             </span>
             <div className="flex flex-wrap gap-1.5">
@@ -962,7 +962,7 @@ const DishSubmissionModal: React.FC<DishSubmissionModalProps> = ({
                     key={item}
                     type="button"
                     onClick={() => toggleAllergen(item)}
-                    className={`px-2.5 py-1 rounded-full text-[10px] font-semibold transition-colors cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer ${
                       isSelected
                         ? "bg-orange-500 text-white"
                         : "bg-slate-100 text-slate-600 hover:bg-slate-200"
@@ -979,7 +979,7 @@ const DishSubmissionModal: React.FC<DishSubmissionModalProps> = ({
           <div className="space-y-1">
             <label
               htmlFor="submission-pairing"
-              className="text-[10px] font-bold text-slate-900 uppercase tracking-wider block"
+              className="text-[11px] font-bold text-slate-900 uppercase tracking-wider block"
             >
               {tr("Sugestão de Harmonização / Notas ao Júri (Opcional)")}
             </label>

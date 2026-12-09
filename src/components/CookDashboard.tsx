@@ -219,14 +219,14 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
           <h3 className="text-sm font-black text-white uppercase tracking-tight flex items-center gap-2">
             {tr("Segurança Alimentar (HACCP)")}
           </h3>
-          <p className="text-[10px] text-white/40 font-semibold uppercase tracking-wider">
+          <p className="text-[11px] text-white/40 font-semibold uppercase tracking-wider">
             {tr("Monitoriza a cadeia de frio, higienização de bancadas e conformidade da cozinha")}
           </p>
         </div>
         <div className="flex bg-white/5 p-1 rounded-xl border border-white/10 shadow-inner w-full md:w-auto">
           <button
             onClick={() => setActiveModule("checklist")}
-            className={`flex-1 md:flex-none px-4 py-2 rounded-lg text-[9px] font-black uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2 ${
+            className={`flex-1 md:flex-none px-4 py-2 rounded-lg text-[11px] font-black uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2 ${
               activeModule === "checklist"
                 ? "bg-orange-500 text-white shadow-md"
                 : "text-white/60 hover:text-white"
@@ -236,7 +236,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
           </button>
           <button
             onClick={() => setActiveModule("service_log")}
-            className={`flex-1 md:flex-none px-4 py-2 rounded-lg text-[9px] font-black uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2 ${
+            className={`flex-1 md:flex-none px-4 py-2 rounded-lg text-[11px] font-black uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2 ${
               activeModule === "service_log"
                 ? "bg-orange-500 text-white shadow-md"
                 : "text-white/60 hover:text-white"
@@ -253,7 +253,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
           <div className="flex bg-slate-100 p-0.5 rounded-xl border border-slate-200/60 shadow-inner w-full sm:w-auto self-start flex-row inline-flex">
             <button
               onClick={() => setHaccpTab("new")}
-              className={`px-4 py-2 rounded-lg text-[9px] font-black uppercase tracking-wider transition-all duration-200 flex items-center gap-1.5 ${
+              className={`px-4 py-2 rounded-lg text-[11px] font-black uppercase tracking-wider transition-all duration-200 flex items-center gap-1.5 ${
                 haccpTab === "new"
                   ? "bg-slate-950 text-white shadow-sm"
                   : "text-slate-500 hover:text-slate-900"
@@ -264,7 +264,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
             </button>
             <button
               onClick={() => setHaccpTab("history")}
-              className={`px-4 py-2 rounded-lg text-[9px] font-black uppercase tracking-wider transition-all duration-200 flex items-center gap-1.5 ${
+              className={`px-4 py-2 rounded-lg text-[11px] font-black uppercase tracking-wider transition-all duration-200 flex items-center gap-1.5 ${
                 haccpTab === "history"
                   ? "bg-slate-950 text-white shadow-sm"
                   : "text-slate-500 hover:text-slate-900"
@@ -281,14 +281,14 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
                 <h3 className="text-sm font-black uppercase tracking-tight text-slate-900">
                   {tr("Checklist de Transporte de Alimentos (HACCP)")}
                 </h3>
-                <p className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider mt-0.5">
+                <p className="text-[11px] text-slate-400 font-semibold uppercase tracking-wider mt-0.5">
                   {tr("Registe a temperatura e o acondicionamento dos alimentos antes de iniciar a viagem")}
                 </p>
               </div>
 
               {/* Booking Selection */}
               <div className="space-y-1">
-                <label className="text-[8px] font-black text-slate-400 uppercase tracking-widest ml-1">
+                <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">
                   {tr("Ritual / Reserva Associada")}
                 </label>
                 <select
@@ -305,7 +305,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
                   ))}
                   <option value="avulso">{tr("-- Outro Serviço (Sem reserva direta no portal) --")}</option>
                 </select>
-                <p className="text-[9px] text-slate-400 italic font-medium ml-1">
+                <p className="text-[11px] text-slate-400 italic font-medium ml-1">
                   {tr("Associa este checklist ao cliente para criar um comprovativo legal partilhável.")}
                 </p>
               </div>
@@ -321,7 +321,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-1">
-                    <label className="text-[8px] font-black text-slate-400 uppercase tracking-widest ml-1">
+                    <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">
                       {tr("Temperatura de Transporte (°C)")}
                     </label>
                     <div className="flex items-center gap-2">
@@ -341,21 +341,21 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
                       <button
                         type="button"
                         onClick={() => setTransportTemp(3.5)}
-                        className="px-2 py-1 bg-slate-100 hover:bg-blue-50 text-[8px] font-bold uppercase rounded-md text-slate-600 hover:text-blue-600 transition"
+                        className="px-2 py-1 bg-slate-100 hover:bg-blue-50 text-[11px] font-bold uppercase rounded-md text-slate-600 hover:text-blue-600 transition"
                       >
                         {tr("Fresco (3.5°C)")}
                       </button>
                       <button
                         type="button"
                         onClick={() => setTransportTemp(-18.5)}
-                        className="px-2 py-1 bg-slate-100 hover:bg-blue-50 text-[8px] font-bold uppercase rounded-md text-slate-600 hover:text-blue-600 transition"
+                        className="px-2 py-1 bg-slate-100 hover:bg-blue-50 text-[11px] font-bold uppercase rounded-md text-slate-600 hover:text-blue-600 transition"
                       >
                         {tr("Congelado (-18°C)")}
                       </button>
                       <button
                         type="button"
                         onClick={() => setTransportTemp(65.0)}
-                        className="px-2 py-1 bg-slate-100 hover:bg-orange-50 text-[8px] font-bold uppercase rounded-md text-slate-600 hover:text-orange-600 transition"
+                        className="px-2 py-1 bg-slate-100 hover:bg-orange-50 text-[11px] font-bold uppercase rounded-md text-slate-600 hover:text-orange-600 transition"
                       >
                         Quente (&gt;60°C)
                       </button>
@@ -382,10 +382,10 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
                         {transportIsothermal && <ICONS.Check size={10} className="stroke-[3]" />}
                       </div>
                       <div className="space-y-0.5 text-left">
-                        <p className="text-[10px] font-extrabold uppercase tracking-tight text-slate-900 leading-none">
+                        <p className="text-[11px] font-extrabold uppercase tracking-tight text-slate-900 leading-none">
                           {tr("Mala Isotérmica Limpa")}
                         </p>
-                        <p className="text-[9px] text-slate-400 font-semibold">
+                        <p className="text-[11px] text-slate-400 font-semibold">
                           {tr("Os ingredientes foram transportados com placas de gelo em malas adequadas.")}
                         </p>
                       </div>
@@ -474,10 +474,10 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
                         {item.state && <ICONS.Check size={10} className="stroke-[3]" />}
                       </div>
                       <div className="space-y-1">
-                        <p className="text-[10px] font-black uppercase tracking-tight text-slate-900 leading-none">
+                        <p className="text-[11px] font-black uppercase tracking-tight text-slate-900 leading-none">
                           {tr(item.title as any) as any}
                         </p>
-                        <p className="text-[8.5px] text-slate-400 font-semibold leading-relaxed">
+                        <p className="text-[11px] text-slate-400 font-semibold leading-relaxed">
                           {tr(item.desc as any) as any}
                         </p>
                       </div>
@@ -490,7 +490,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
               <div className="space-y-1 text-left pt-2">
                 <div className="flex items-center gap-1.5 mb-1.5">
                   <ICONS.Info size={13} className="text-slate-400" />
-                  <label className="text-[8px] font-black text-slate-400 uppercase tracking-widest">
+                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest">
                     {tr("Observações Adicionais / Registo de Anomalias")}
                   </label>
                 </div>
@@ -521,10 +521,10 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
                   {signatureChecked && <ICONS.Check size={12} className="stroke-[3]" />}
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[10px] font-black uppercase tracking-wide text-slate-950">
+                  <p className="text-[11px] font-black uppercase tracking-wide text-slate-950">
                     {tr("Compromisso de Honra e Responsabilidade Técnica")}
                   </p>
-                  <p className="text-[9px] text-slate-500 font-semibold leading-relaxed">
+                  <p className="text-[11px] text-slate-500 font-semibold leading-relaxed">
                     {tr("Confirmo, sob compromisso de honra, que efetuei todas as verificações de segurança alimentar acima selecionadas de acordo com as diretrizes do regulamento HACCP e o plano de segurança Cookr. Autorizo o registo destes dados como prova de salvaguarda legal da minha atividade profissional.")}
                   </p>
                 </div>
@@ -534,7 +534,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
               <button
                 type="submit"
                 disabled={isSubmitting || !signatureChecked}
-                className="w-full h-14 bg-slate-950 text-white rounded-2xl font-black uppercase text-[10px] tracking-widest shadow-2xl transition-all hover:bg-orange-500 disabled:opacity-50 disabled:bg-slate-400 disabled:hover:bg-slate-400 active:scale-97 cursor-pointer flex items-center justify-center gap-2"
+                className="w-full h-14 bg-slate-950 text-white rounded-2xl font-black uppercase text-[11px] tracking-widest shadow-2xl transition-all hover:bg-orange-500 disabled:opacity-50 disabled:bg-slate-400 disabled:hover:bg-slate-400 active:scale-97 cursor-pointer flex items-center justify-center gap-2"
               >
                 {isSubmitting ? (
                   <>
@@ -552,7 +552,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
               {isLoading ? (
                 <div className="p-12 text-center flex flex-col items-center justify-center gap-3">
                   <ICONS.RefreshCw className="animate-spin text-orange-500" size={32} />
-                  <p className="text-[10px] text-slate-400 font-black uppercase tracking-widest">
+                  <p className="text-[11px] text-slate-400 font-black uppercase tracking-widest">
                     {tr("A carregar registos HACCP...")}
                   </p>
                 </div>
@@ -565,7 +565,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
                     <h4 className="text-sm font-black text-slate-900 uppercase tracking-tight">
                       {tr("Sem Registos HACCP")}
                     </h4>
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider leading-relaxed">
+                    <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider leading-relaxed">
                       {tr("Ainda não efetuou nenhuma verificação rápida de higiene nesta conta de Chef. Grave o seu primeiro registo antes do próximo serviço!")}
                     </p>
                   </div>
@@ -604,18 +604,18 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
                               <span className="text-[11px] font-black text-slate-950 uppercase tracking-tight">
                                 {tr("Cliente:")} {log.clientName}
                               </span>
-                              <span className="text-[7.5px] font-black text-slate-400 uppercase bg-slate-100 px-2 py-0.5 rounded-md">
+                              <span className="text-[11px] font-black text-slate-400 uppercase bg-slate-100 px-2 py-0.5 rounded-md">
                                 {tr("Ref:")} {log.bookingId === "avulso" ? tr("Serviço Avulso") : log.bookingId.substring(0, 8)}
                               </span>
                             </div>
-                            <p className="text-[9px] text-slate-400 font-semibold uppercase tracking-widest">
+                            <p className="text-[11px] text-slate-400 font-semibold uppercase tracking-widest">
                               {tr("Submetido a")} {dateStr}
                             </p>
                           </div>
 
                           <div className="flex items-center gap-2">
                             {/* Temperature indicator badge */}
-                            <div className={`px-3 py-1.5 rounded-xl border text-[10px] font-black uppercase flex items-center gap-1 shadow-sm ${
+                            <div className={`px-3 py-1.5 rounded-xl border text-[11px] font-black uppercase flex items-center gap-1 shadow-sm ${
                               log.transportTemp <= 4
                                 ? "bg-blue-50 text-blue-700 border-blue-100"
                                 : log.transportTemp >= 60
@@ -627,7 +627,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
                             </div>
 
                             {/* Checks Count Badge */}
-                            <span className="px-2.5 py-1.5 bg-emerald-50 text-emerald-700 border border-emerald-100 text-[9px] font-black uppercase rounded-xl">
+                            <span className="px-2.5 py-1.5 bg-emerald-50 text-emerald-700 border border-emerald-100 text-[11px] font-black uppercase rounded-xl">
                               {checksCount}{tr("/8 Tópicos")}
                             </span>
 
@@ -645,7 +645,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
                           <div className="mt-5 pt-4 border-t border-slate-100 space-y-4 animate-in slide-in-from-top-1">
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                               <div className="space-y-2">
-                                <h5 className="text-[9px] font-black uppercase tracking-widest text-slate-400">
+                                <h5 className="text-[11px] font-black uppercase tracking-widest text-slate-400">
                                   {tr("Parâmetros Auditados")}
                                 </h5>
                                 <ul className="space-y-1.5">
@@ -665,7 +665,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
                                       ) : (
                                         <ICONS.XCircle size={12} className="text-red-400 shrink-0" />
                                       )}
-                                      <span className={`text-[10px] font-bold ${item.checked ? "text-slate-800" : "text-slate-400 font-medium"}`}>
+                                      <span className={`text-[11px] font-bold ${item.checked ? "text-slate-800" : "text-slate-400 font-medium"}`}>
                                         {tr(item.label as any) as any}
                                       </span>
                                     </li>
@@ -675,20 +675,20 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
 
                               <div className="space-y-3">
                                 <div>
-                                  <h5 className="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-1">
+                                  <h5 className="text-[11px] font-black uppercase tracking-widest text-slate-400 mb-1">
                                     {tr("Observações do Chef")}
                                   </h5>
-                                  <p className="text-[10px] font-medium text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100 italic min-h-[60px]">
+                                  <p className="text-[11px] font-medium text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100 italic min-h-[60px]">
                                     {log.observations || tr("Sem observações extra registadas.")}
                                   </p>
                                 </div>
 
                                 <div className="p-3 bg-emerald-50/50 rounded-xl border border-emerald-100 text-left">
-                                  <p className="text-[8px] font-black uppercase text-emerald-800 tracking-wide flex items-center gap-1">
+                                  <p className="text-[11px] font-black uppercase text-emerald-800 tracking-wide flex items-center gap-1">
                                     <ICONS.ShieldCheck size={11} />
                                     Autenticação & Validação de Conformidade
                                   </p>
-                                  <p className="text-[7.5px] text-slate-500 font-bold leading-relaxed mt-1">
+                                  <p className="text-[11px] text-slate-500 font-bold leading-relaxed mt-1">
                                     {tr("Verificado e autenticado eletronicamente por")} <strong>{tr("Chef")} {log.cookName}</strong> {tr("sob o código do regulamento HACCP internacional e o sistema de qualidade Cookr.")}
                                   </p>
                                 </div>
@@ -711,7 +711,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
           <div className="flex bg-slate-100 p-0.5 rounded-xl border border-slate-200/60 shadow-inner w-full sm:w-auto self-start flex-row inline-flex">
             <button
               onClick={() => setServiceLogTab("new")}
-              className={`px-4 py-2 rounded-lg text-[9px] font-black uppercase tracking-wider transition-all duration-200 flex items-center gap-1.5 ${
+              className={`px-4 py-2 rounded-lg text-[11px] font-black uppercase tracking-wider transition-all duration-200 flex items-center gap-1.5 ${
                 serviceLogTab === "new"
                   ? "bg-slate-950 text-white shadow-sm"
                   : "text-slate-500 hover:text-slate-900"
@@ -722,7 +722,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
             </button>
             <button
               onClick={() => setServiceLogTab("history")}
-              className={`px-4 py-2 rounded-lg text-[9px] font-black uppercase tracking-wider transition-all duration-200 flex items-center gap-1.5 ${
+              className={`px-4 py-2 rounded-lg text-[11px] font-black uppercase tracking-wider transition-all duration-200 flex items-center gap-1.5 ${
                 serviceLogTab === "history"
                   ? "bg-slate-950 text-white shadow-sm"
                   : "text-slate-500 hover:text-slate-900"
@@ -740,7 +740,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
                   <h3 className="text-sm font-black uppercase tracking-tight text-slate-900">
                     {tr("Registo de Higiene da Cozinha (Antes / Após Serviço)")}
                   </h3>
-                  <p className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">
+                  <p className="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">
                     {tr("Garante e atesta a conformidade das condições de segurança na cozinha do cliente")}
                   </p>
                 </div>
@@ -750,7 +750,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
                   <button
                     type="button"
                     onClick={() => setLogType("before_service")}
-                    className={`px-3 py-1.5 rounded-lg text-[8px] font-black uppercase tracking-wider transition-all duration-200 ${
+                    className={`px-3 py-1.5 rounded-lg text-[11px] font-black uppercase tracking-wider transition-all duration-200 ${
                       logType === "before_service"
                         ? "bg-emerald-500 text-white shadow-sm"
                         : "text-slate-500 hover:text-slate-950"
@@ -761,7 +761,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
                   <button
                     type="button"
                     onClick={() => setLogType("after_service")}
-                    className={`px-3 py-1.5 rounded-lg text-[8px] font-black uppercase tracking-wider transition-all duration-200 ${
+                    className={`px-3 py-1.5 rounded-lg text-[11px] font-black uppercase tracking-wider transition-all duration-200 ${
                       logType === "after_service"
                         ? "bg-blue-600 text-white shadow-sm"
                         : "text-slate-500 hover:text-slate-950"
@@ -775,7 +775,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
               {/* Grid selectors for Date & Associated Booking */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="text-[8px] font-black text-slate-400 uppercase tracking-widest ml-1">
+                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">
                     {tr("Data do Serviço")}
                   </label>
                   <input
@@ -788,7 +788,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-[8px] font-black text-slate-400 uppercase tracking-widest ml-1">
+                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">
                     {tr("Serviço / Ritual Associado")}
                   </label>
                   <select
@@ -877,15 +877,15 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
                         )}
                       </div>
                       <div className="space-y-1">
-                        <p className="text-[10px] font-black uppercase tracking-tight text-slate-900 leading-none flex items-center gap-1.5">
+                        <p className="text-[11px] font-black uppercase tracking-tight text-slate-900 leading-none flex items-center gap-1.5">
                           {tr(item.title as any) as any}
                           {!item.state && (
-                            <span className="text-[7px] font-black bg-red-100 text-red-700 px-1.5 py-0.5 rounded uppercase">
+                            <span className="text-[11px] font-black bg-red-100 text-red-700 px-1.5 py-0.5 rounded uppercase">
                               {tr("Alerta")}
                             </span>
                           )}
                         </p>
-                        <p className="text-[8.5px] text-slate-400 font-semibold leading-relaxed">
+                        <p className="text-[11px] text-slate-400 font-semibold leading-relaxed">
                           {tr(item.desc as any) as any}
                         </p>
                       </div>
@@ -898,7 +898,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
               <div className="space-y-1 text-left pt-2">
                 <div className="flex items-center gap-1.5 mb-1.5">
                   <ICONS.Info size={13} className="text-slate-400" />
-                  <label className="text-[8px] font-black text-slate-400 uppercase tracking-widest">
+                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest">
                     {tr("Observações de Higiene / Relato de Anomalias")}
                   </label>
                 </div>
@@ -929,10 +929,10 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
                   {logSignatureChecked && <ICONS.Check size={12} className="stroke-[3]" />}
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[10px] font-black uppercase tracking-wide text-slate-950">
+                  <p className="text-[11px] font-black uppercase tracking-wide text-slate-950">
                     {tr("Declaração de Conformidade Sanitária e Qualidade")}
                   </p>
-                  <p className="text-[9px] text-slate-500 font-semibold leading-relaxed">
+                  <p className="text-[11px] text-slate-500 font-semibold leading-relaxed">
                     {tr("Atesto e assino que as condições higiénico-sanitárias desta cozinha foram avaliadas e registadas sob minha inteira responsabilidade profissional de acordo com as normas HACCP vigentes em território português.")}
                   </p>
                 </div>
@@ -942,7 +942,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
               <button
                 type="submit"
                 disabled={isLogSubmitting || !logSignatureChecked}
-                className="w-full h-14 bg-slate-950 text-white rounded-2xl font-black uppercase text-[10px] tracking-widest shadow-2xl transition-all hover:bg-orange-500 disabled:opacity-50 disabled:bg-slate-400 disabled:hover:bg-slate-400 active:scale-97 cursor-pointer flex items-center justify-center gap-2"
+                className="w-full h-14 bg-slate-950 text-white rounded-2xl font-black uppercase text-[11px] tracking-widest shadow-2xl transition-all hover:bg-orange-500 disabled:opacity-50 disabled:bg-slate-400 disabled:hover:bg-slate-400 active:scale-97 cursor-pointer flex items-center justify-center gap-2"
               >
                 {isLogSubmitting ? (
                   <>
@@ -960,7 +960,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
               {isLogsLoading ? (
                 <div className="p-12 text-center flex flex-col items-center justify-center gap-3">
                   <ICONS.RefreshCw className="animate-spin text-orange-500" size={32} />
-                  <p className="text-[10px] text-slate-400 font-black uppercase tracking-widest">
+                  <p className="text-[11px] text-slate-400 font-black uppercase tracking-widest">
                     {tr("A carregar diário de higiene...")}
                   </p>
                 </div>
@@ -973,7 +973,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
                     <h4 className="text-sm font-black text-slate-900 uppercase tracking-tight">
                       {tr("Sem Diários de Higiene")}
                     </h4>
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider leading-relaxed">
+                    <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider leading-relaxed">
                       {tr("Ainda não registou diários de higiene de cozinha (antes ou após serviço) para este perfil de Chef. Comece a registar para aumentar a confiança do cliente!")}
                     </p>
                   </div>
@@ -1008,26 +1008,26 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
                           <div className="space-y-1">
                             <div className="flex items-center gap-2">
                               {log.logType === "before_service" ? (
-                                <span className="px-2 py-0.5 rounded text-[8px] font-black uppercase bg-emerald-100 text-emerald-800">
+                                <span className="px-2 py-0.5 rounded text-[11px] font-black uppercase bg-emerald-100 text-emerald-800">
                                   {tr("Pré-Serviço")}
                                 </span>
                               ) : (
-                                <span className="px-2 py-0.5 rounded text-[8px] font-black uppercase bg-blue-100 text-blue-800">
+                                <span className="px-2 py-0.5 rounded text-[11px] font-black uppercase bg-blue-100 text-blue-800">
                                   {tr("Pós-Serviço")}
                                 </span>
                               )}
-                              <span className="text-[10px] font-black text-slate-950 uppercase tracking-tight">
+                              <span className="text-[11px] font-black text-slate-950 uppercase tracking-tight">
                                 {log.clientName}
                               </span>
                             </div>
-                            <p className="text-[9px] text-slate-400 font-semibold uppercase tracking-widest">
+                            <p className="text-[11px] text-slate-400 font-semibold uppercase tracking-widest">
                               {tr("Logado a")} {dateStr}
                             </p>
                           </div>
 
                           <div className="flex items-center gap-2">
                             {/* Score indicator */}
-                            <span className={`px-2.5 py-1.5 text-[9px] font-black uppercase rounded-xl border ${
+                            <span className={`px-2.5 py-1.5 text-[11px] font-black uppercase rounded-xl border ${
                               checksCount === 6
                                 ? "bg-emerald-50 text-emerald-700 border-emerald-100"
                                 : checksCount >= 4
@@ -1051,7 +1051,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
                           <div className="mt-5 pt-4 border-t border-slate-100 space-y-4 animate-in slide-in-from-top-1">
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                               <div className="space-y-2">
-                                <h5 className="text-[9px] font-black uppercase tracking-widest text-slate-400">
+                                <h5 className="text-[11px] font-black uppercase tracking-widest text-slate-400">
                                   {tr("Parâmetros Verificados")}
                                 </h5>
                                 <ul className="space-y-1.5">
@@ -1069,7 +1069,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
                                       ) : (
                                         <ICONS.XCircle size={12} className="text-red-500 shrink-0" />
                                       )}
-                                      <span className={`text-[10px] font-bold ${item.checked ? "text-slate-800" : "text-slate-400 font-medium"}`}>
+                                      <span className={`text-[11px] font-bold ${item.checked ? "text-slate-800" : "text-slate-400 font-medium"}`}>
                                         {tr(item.label as any) as any}
                                       </span>
                                     </li>
@@ -1079,19 +1079,19 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
 
                               <div className="space-y-3">
                                 <div>
-                                  <h5 className="text-[9px] font-black uppercase tracking-widest text-slate-400 mb-1">
+                                  <h5 className="text-[11px] font-black uppercase tracking-widest text-slate-400 mb-1">
                                     {tr("Observações Higiénico-Sanitárias")}
                                   </h5>
-                                  <p className="text-[10px] font-medium text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100 italic min-h-[60px]">
+                                  <p className="text-[11px] font-medium text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100 italic min-h-[60px]">
                                     {log.observations || tr("Sem anotações extra de higiene registadas.")}
                                   </p>
                                 </div>
 
                                 <div className="p-3 bg-slate-900 text-white rounded-xl text-left border border-slate-800">
-                                  <p className="text-[8px] font-black uppercase text-orange-500 tracking-wide flex items-center gap-1">
+                                  <p className="text-[11px] font-black uppercase text-orange-500 tracking-wide flex items-center gap-1">
                                     {tr("Certificação Eletrónica Cookr HACCP")}
                                   </p>
-                                  <p className="text-[7.5px] text-white/50 font-semibold leading-relaxed mt-1">
+                                  <p className="text-[11px] text-white/50 font-semibold leading-relaxed mt-1">
                                     {tr("Atestado digitalmente sob compromisso de honra por")} <strong>{tr("Chef")} {log.cookName}</strong>{tr(". Este registo constitui prova auditável de segurança alimentar.")}
                                   </p>
                                 </div>
@@ -1207,10 +1207,10 @@ const ProductEmptyState: React.FC<ProductEmptyStateProps> = ({
         {/* Content Section */}
         <div className="flex-1 space-y-3 text-center md:text-left">
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-orange-100/70 text-orange-700 text-[9px] font-black uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-orange-100/70 text-orange-700 text-[11px] font-black uppercase tracking-wider">
               {tr(config.badge as any) as any}
             </span>
-            <span className="text-[9.5px] text-slate-400 font-bold uppercase tracking-wider">
+            <span className="text-[11px] text-slate-400 font-bold uppercase tracking-wider">
               {tr("Catálogo Vazio")}
             </span>
           </div>
@@ -1228,7 +1228,7 @@ const ProductEmptyState: React.FC<ProductEmptyStateProps> = ({
             {config.highlights.map((h, i) => (
               <span
                 key={i}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white border border-slate-200/70 text-[9.5px] font-bold text-slate-700 shadow-2xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white border border-slate-200/70 text-[11px] font-bold text-slate-700 shadow-2xs"
               >
                 <CheckCircle2 size={12} className="text-emerald-500 shrink-0" />
                 <span>{h}</span>
@@ -1392,7 +1392,7 @@ const KitchenGuideModal: React.FC<{
           {content.tips.map((tip, idx) => (
             <div key={idx} className="p-3.5 rounded-xl bg-slate-50/80 border border-slate-100 space-y-1">
               <h4 className="text-xs font-bold text-slate-900 flex items-center gap-2">
-                <span className="w-5 h-5 rounded-full bg-orange-500 text-white text-[10px] font-black flex items-center justify-center shrink-0">
+                <span className="w-5 h-5 rounded-full bg-orange-500 text-white text-[11px] font-black flex items-center justify-center shrink-0">
                   {idx + 1}
                 </span>
                 {tr(tip.title as any) as any}
@@ -1772,7 +1772,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
             <h3 className="text-xl font-black text-slate-950 text-center mb-2 italic uppercase tracking-tighter">
               {tr("Eliminar")} {itemToDelete.type}?
             </h3>
-            <p className="text-slate-500 text-center text-[10px] font-black uppercase tracking-widest mb-8">
+            <p className="text-slate-500 text-center text-[11px] font-black uppercase tracking-widest mb-8">
               {tr("Tem a certeza que deseja eliminar o")}{" "}
               {itemToDelete.type.toLowerCase()}{" "}
               <span className="text-slate-900">"{tr(itemToDelete.name as any) as any}"</span>{tr("? Esta ação não pode ser desfeita.")}
@@ -1780,13 +1780,13 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
             <div className="flex flex-col gap-3">
               <button
                 onClick={() => deleteItem(itemToDelete.id)}
-                className="w-full py-4 bg-red-500 text-white rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-red-600 transition-all shadow-lg shadow-red-200"
+                className="w-full py-4 bg-red-500 text-white rounded-2xl font-black text-[11px] uppercase tracking-widest hover:bg-red-600 transition-all shadow-lg shadow-red-200"
               >
                 {tr("Sim, eliminar permanentemente")}
               </button>
               <button
                 onClick={() => setItemToDelete(null)}
-                className="w-full py-4 bg-slate-100 text-slate-600 rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-slate-200 transition-all"
+                className="w-full py-4 bg-slate-100 text-slate-600 rounded-2xl font-black text-[11px] uppercase tracking-widest hover:bg-slate-200 transition-all"
               >
                 {tr("Cancelar")}
               </button>
@@ -1800,7 +1800,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
           <h2 className="text-base font-extrabold italic uppercase tracking-tight">
             {tr("Gestão de")} <span className="text-orange-500">{tr("Produtos.")}</span>
           </h2>
-          <p className="text-[9px] font-semibold text-slate-400 uppercase tracking-wider">
+          <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
             {tr("Rituais Gastronómicos e Packs Daily.")}
           </p>
         </div>
@@ -1810,7 +1810,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
               setActiveSubTab("experience");
               setShowAdd(false);
             }}
-            className={`flex-1 sm:flex-none px-3.5 py-1.5 rounded-md text-[9px] font-extrabold uppercase tracking-wider transition-all duration-250 flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${activeSubTab === "experience" ? "bg-orange-500 text-white shadow-sm" : "text-slate-500 hover:text-slate-900"}`}
+            className={`flex-1 sm:flex-none px-3.5 py-1.5 rounded-md text-[11px] font-extrabold uppercase tracking-wider transition-all duration-250 flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${activeSubTab === "experience" ? "bg-orange-500 text-white shadow-sm" : "text-slate-500 hover:text-slate-900"}`}
           >
             <ICONS.Sparkles size={11} className="shrink-0" />
             {tr("Rituais")}
@@ -1820,7 +1820,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
               setActiveSubTab("dish");
               setShowAdd(false);
             }}
-            className={`flex-1 sm:flex-none px-3.5 py-1.5 rounded-md text-[9px] font-extrabold uppercase tracking-wider transition-all duration-250 flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${activeSubTab === "dish" ? "bg-orange-500 text-white shadow-sm" : "text-slate-500 hover:text-slate-900"}`}
+            className={`flex-1 sm:flex-none px-3.5 py-1.5 rounded-md text-[11px] font-extrabold uppercase tracking-wider transition-all duration-250 flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${activeSubTab === "dish" ? "bg-orange-500 text-white shadow-sm" : "text-slate-500 hover:text-slate-900"}`}
           >
             <ICONS.Utensils size={11} className="shrink-0" />
             {tr("Pratos")}
@@ -1830,7 +1830,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
               setActiveSubTab("daily");
               setShowAdd(false);
             }}
-            className={`flex-1 sm:flex-none px-3.5 py-1.5 rounded-md text-[9px] font-extrabold uppercase tracking-wider transition-all duration-250 flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${activeSubTab === "daily" ? "bg-orange-600 text-white shadow-sm" : "text-slate-500 hover:text-slate-900"}`}
+            className={`flex-1 sm:flex-none px-3.5 py-1.5 rounded-md text-[11px] font-extrabold uppercase tracking-wider transition-all duration-250 flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${activeSubTab === "daily" ? "bg-orange-600 text-white shadow-sm" : "text-slate-500 hover:text-slate-900"}`}
           >
             <ICONS.Calendar size={11} className="shrink-0" />
             {tr("Daily")}
@@ -1841,7 +1841,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
               setShowAdd(false);
               setShowHaccpForm(false);
             }}
-            className={`flex-1 sm:flex-none px-3.5 py-1.5 rounded-md text-[9px] font-extrabold uppercase tracking-wider transition-all duration-250 flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${activeSubTab === "haccp" ? "bg-slate-950 text-white shadow-sm animate-pulse" : "text-slate-500 hover:text-slate-900"}`}
+            className={`flex-1 sm:flex-none px-3.5 py-1.5 rounded-md text-[11px] font-extrabold uppercase tracking-wider transition-all duration-250 flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${activeSubTab === "haccp" ? "bg-slate-950 text-white shadow-sm animate-pulse" : "text-slate-500 hover:text-slate-900"}`}
           >
             <ICONS.ShieldCheck size={11} className="shrink-0" />
             {tr("Segurança HACCP")}
@@ -1917,7 +1917,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
                 ) : (
                   <>
                     <ICONS.Camera size={24} className="text-slate-300" />
-                    <span className="text-[7px] font-black uppercase text-slate-400 mt-2">
+                    <span className="text-[11px] font-black uppercase text-slate-400 mt-2">
                       {tr("Capa Principal")}
                     </span>
                   </>
@@ -1966,7 +1966,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
             <div className="flex-1 w-full space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1 text-left">
-                  <label className="text-[8px] font-black text-slate-400 uppercase tracking-widest ml-1">
+                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">
                     {activeSubTab === "dish"
                       ? tr("Nome do Prato")
                       : activeSubTab === "daily"
@@ -1989,7 +1989,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
                   />
                 </div>
                 <div className="space-y-1 text-left">
-                  <label className="text-[8px] font-black text-slate-400 uppercase tracking-widest ml-1">
+                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">
                     {activeSubTab === "daily" ? tr("Preço do Pack (€)") : tr("Preço Total (€)")}
                   </label>
                   <input
@@ -2005,7 +2005,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1 text-left">
-                  <label className="text-[8px] font-black text-slate-400 uppercase tracking-widest ml-1">
+                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">
                     {tr("Tipo de Cozinha")}
                   </label>
                   <select
@@ -2024,7 +2024,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
                   </select>
                 </div>
                 <div className="space-y-1 text-left">
-                  <label className="text-[8px] font-black text-slate-400 uppercase tracking-widest ml-1">
+                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">
                     {tr("Categoria")}
                   </label>
                   <select
@@ -2053,7 +2053,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1 text-left">
-                  <label className="text-[8px] font-black text-slate-400 uppercase tracking-widest ml-1">
+                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">
                     {tr("Coleção / Mood")}
                   </label>
                   <select
@@ -2071,7 +2071,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
                   </select>
                 </div>
                 <div className="space-y-1 text-left">
-                  <label className="text-[8px] font-black text-slate-400 uppercase tracking-widest ml-1">
+                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">
                     {tr("Calorias (Opcional)")}
                   </label>
                   <input
@@ -2092,7 +2092,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
               </div>
 
               <div className="space-y-1 text-left">
-                <label className="text-[8px] font-black text-slate-400 uppercase tracking-widest ml-1">
+                <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">
                   {activeSubTab === "dish"
                     ? tr("Descrição do Prato")
                     : activeSubTab === "daily"
@@ -2118,12 +2118,12 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
               {activeSubTab === "experience" && (
                 <div className="space-y-4 animate-in fade-in">
                   <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                    <h4 className="text-[10px] font-black uppercase text-slate-950 italic">
+                    <h4 className="text-[11px] font-black uppercase text-slate-950 italic">
                       {tr("Fases do Ritual")}
                     </h4>
                     <button
                       onClick={addPhase}
-                      className="text-[8px] font-black uppercase text-orange-500 flex items-center gap-1 hover:text-orange-600 transition-colors"
+                      className="text-[11px] font-black uppercase text-orange-500 flex items-center gap-1 hover:text-orange-600 transition-colors"
                     >
                       <ICONS.Plus size={10} /> {tr("Adicionar Fase")}
                     </button>
@@ -2134,7 +2134,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
                         
                         {/* Course Photo Uploader */}
                         <div className="shrink-0 space-y-1 text-left w-full sm:w-auto">
-                          <label className="text-[7px] font-black text-slate-300 uppercase tracking-widest ml-1">
+                          <label className="text-[11px] font-black text-slate-300 uppercase tracking-widest ml-1">
                             {tr("Foto")}
                           </label>
                           <div className="relative">
@@ -2168,11 +2168,11 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
 
                         {/* Course Name */}
                         <div className="flex-1 space-y-1 text-left w-full">
-                          <label className="text-[7px] font-black text-slate-300 uppercase tracking-widest ml-1">
+                          <label className="text-[11px] font-black text-slate-300 uppercase tracking-widest ml-1">
                             {tr("Fase (ex: Entrada)")}
                           </label>
                           <input
-                            className="w-full h-10 px-4 bg-white border border-slate-100 focus:border-orange-200 rounded-lg text-[10px] font-bold outline-none transition-all shadow-sm"
+                            className="w-full h-10 px-4 bg-white border border-slate-100 focus:border-orange-200 rounded-lg text-[11px] font-bold outline-none transition-all shadow-sm"
                             value={c.tipo ?? ""}
                             onChange={(e) =>
                               updatePhase(i, "tipo", e.target.value)
@@ -2183,11 +2183,11 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
 
                         {/* Course Content / Description */}
                         <div className="flex-[2] space-y-1 text-left w-full">
-                          <label className="text-[7px] font-black text-slate-300 uppercase tracking-widest ml-1">
+                          <label className="text-[11px] font-black text-slate-300 uppercase tracking-widest ml-1">
                             {tr("Descrição do Prato")}
                           </label>
                           <input
-                            className="w-full h-10 px-4 bg-white border border-slate-100 focus:border-orange-200 rounded-lg text-[10px] font-bold outline-none transition-all shadow-sm"
+                            className="w-full h-10 px-4 bg-white border border-slate-100 focus:border-orange-200 rounded-lg text-[11px] font-bold outline-none transition-all shadow-sm"
                             value={c.conteudo ?? ""}
                             onChange={(e) =>
                               updatePhase(i, "conteudo", e.target.value)
@@ -2198,13 +2198,13 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
 
                         {/* Optional Surcharge for this specific dish */}
                         <div className="w-full sm:w-20 space-y-1 text-left">
-                          <label className="text-[7px] font-black text-slate-300 uppercase tracking-widest ml-1">
+                          <label className="text-[11px] font-black text-slate-300 uppercase tracking-widest ml-1">
                             {tr("Extra (€)")}
                           </label>
                           <input
                             type="number"
                             min="0"
-                            className="w-full h-10 px-3 bg-white border border-slate-100 focus:border-orange-200 rounded-lg text-[10px] font-bold outline-none transition-all shadow-sm"
+                            className="w-full h-10 px-3 bg-white border border-slate-100 focus:border-orange-200 rounded-lg text-[11px] font-bold outline-none transition-all shadow-sm"
                             value={c.preco_adicional || ""}
                             onChange={(e) =>
                               updatePhase(i, "preco_adicional", Number(e.target.value))
@@ -2230,7 +2230,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
               {activeSubTab === "daily" && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 animate-in fade-in">
                   <div className="space-y-1 text-left">
-                    <label className="text-[8px] font-black text-slate-400 uppercase tracking-widest ml-1">
+                    <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">
                       {tr("Tamanho do Pack")}
                     </label>
                     <select
@@ -2249,7 +2249,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
                     </select>
                   </div>
                   <div className="space-y-1 text-left">
-                    <label className="text-[8px] font-black text-slate-400 uppercase tracking-widest ml-1">
+                    <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">
                       {tr("Logística")}
                     </label>
                     <select
@@ -2275,7 +2275,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
           <button
             onClick={() => setShowConfirmModal(true)}
             disabled={isSaving || !newItem.nome || uploadingImage}
-            className="w-full h-14 bg-slate-950 text-white rounded-2xl font-black uppercase text-[10px] tracking-widest shadow-2xl transition-all hover:bg-orange-500 active:scale-95 cursor-pointer"
+            className="w-full h-14 bg-slate-950 text-white rounded-2xl font-black uppercase text-[11px] tracking-widest shadow-2xl transition-all hover:bg-orange-500 active:scale-95 cursor-pointer"
           >
             {isSaving
               ? tr("A PROCESSAR...")
@@ -2309,7 +2309,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
             <div className="grid grid-cols-1 gap-3 pt-4">
               <button
                 onClick={handleAddItem}
-                className="h-14 bg-slate-950 text-white rounded-2xl font-black uppercase text-[10px] tracking-widest shadow-2xl flex items-center justify-center gap-2 hover:bg-orange-500 transition-colors cursor-pointer"
+                className="h-14 bg-slate-950 text-white rounded-2xl font-black uppercase text-[11px] tracking-widest shadow-2xl flex items-center justify-center gap-2 hover:bg-orange-500 transition-colors cursor-pointer"
               >
                 {isSaving ? (
                   <ICONS.Clock className="animate-spin" size={16} />
@@ -2321,7 +2321,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
               </button>
               <button
                 onClick={() => setShowConfirmModal(false)}
-                className="h-14 bg-white border border-slate-100 text-slate-400 rounded-2xl font-black uppercase text-[10px] tracking-widest hover:text-slate-950 transition-colors cursor-pointer"
+                className="h-14 bg-white border border-slate-100 text-slate-400 rounded-2xl font-black uppercase text-[11px] tracking-widest hover:text-slate-950 transition-colors cursor-pointer"
               >
                 {tr("Rever")}
               </button>
@@ -2389,20 +2389,20 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
                 {/* Status Badge Overlays */}
                 <div className="absolute top-2 left-2 md:top-3 md:left-3 z-20 flex flex-col gap-1 items-start">
                   {item.isAvailable === true ? (
-                    <span className="px-1.5 py-0.5 md:px-2 md:py-0.5 bg-emerald-500 text-white text-[7px] md:text-[8px] font-black uppercase rounded-md tracking-wider shadow-sm">
+                    <span className="px-1.5 py-0.5 md:px-2 md:py-0.5 bg-emerald-500 text-white text-[11px] md:text-[11px] font-black uppercase rounded-md tracking-wider shadow-sm">
                       {tr("Ativo")}
                     </span>
                   ) : item.isAvailable === false && (item.adminNotes || item.admin_notes) ? (
                     <div className="flex flex-col items-start gap-0.5">
-                      <span className="px-1.5 py-0.5 md:px-2 md:py-0.5 bg-red-500 text-white text-[7px] md:text-[8px] font-black uppercase rounded-md tracking-wider shadow-sm">
+                      <span className="px-1.5 py-0.5 md:px-2 md:py-0.5 bg-red-500 text-white text-[11px] md:text-[11px] font-black uppercase rounded-md tracking-wider shadow-sm">
                         {tr("Rejeitado")}
                       </span>
-                      <span className="text-[6.5px] bg-slate-950/85 backdrop-blur-md text-red-300 px-1.5 py-0.5 rounded-md font-bold max-w-[100px] truncate" title={item.adminNotes || item.admin_notes}>
+                      <span className="text-[11px] bg-slate-950/85 backdrop-blur-md text-red-300 px-1.5 py-0.5 rounded-md font-bold max-w-[100px] truncate" title={item.adminNotes || item.admin_notes}>
                         {item.adminNotes || item.admin_notes}
                       </span>
                     </div>
                   ) : (
-                    <span className="px-1.5 py-0.5 md:px-2 md:py-0.5 bg-amber-500 text-white text-[7px] md:text-[8px] font-black uppercase rounded-md tracking-wider shadow-sm animate-pulse">
+                    <span className="px-1.5 py-0.5 md:px-2 md:py-0.5 bg-amber-500 text-white text-[11px] md:text-[11px] font-black uppercase rounded-md tracking-wider shadow-sm animate-pulse">
                       {tr("Pendente")}
                     </span>
                   )}
@@ -2473,12 +2473,12 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
                   <ICONS.XCircle size={12} />
                 </button>
                 <div className="absolute bottom-2 left-2 right-2 md:bottom-3 md:left-3 md:right-3 text-left">
-                  <span className="px-1.5 py-0.5 bg-orange-500 text-white text-[7px] md:text-[8px] font-black uppercase rounded-md tracking-wider shadow-sm">
+                  <span className="px-1.5 py-0.5 bg-orange-500 text-white text-[11px] md:text-[11px] font-black uppercase rounded-md tracking-wider shadow-sm">
                     {item.is_meal_prep
                       ? `Pack ${item.pack_size}`
                       : `#${item.tags?.[0] || "Ritual"}`}
                   </span>
-                  <h4 className="font-black text-white text-[10px] md:text-sm uppercase tracking-tight mt-0.5 md:mt-1 truncate">
+                  <h4 className="font-black text-white text-[11px] md:text-sm uppercase tracking-tight mt-0.5 md:mt-1 truncate">
                     {item.nome}
                   </h4>
                 </div>
@@ -2488,11 +2488,11 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
               {item.courses && item.courses.length > 0 && (
                 <div className="px-2.5 py-2 bg-white border-b border-slate-50 flex flex-col gap-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-[6.5px] md:text-[7.5px] font-black text-slate-400 uppercase tracking-widest">
+                    <span className="text-[11px] md:text-[11px] font-black text-slate-400 uppercase tracking-widest">
                       {tr("Fases do Menu")}
                     </span>
                     {item.dynamic_pricing?.enabled && (
-                      <span className="flex items-center gap-0.5 px-1 py-0.2 bg-orange-100 text-orange-600 rounded text-[5.5px] md:text-[6.5px] font-black uppercase tracking-wider">
+                      <span className="flex items-center gap-0.5 px-1 py-0.2 bg-orange-100 text-orange-600 rounded text-[11px] md:text-[11px] font-black uppercase tracking-wider">
                         {tr("Inteligente")}
                       </span>
                     )}
@@ -2510,16 +2510,16 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
                                 <ICONS.Utensils size={7} />
                               </div>
                             )}
-                            <span className="absolute bottom-0 right-0 bg-orange-500 text-white font-extrabold text-[4.5px] w-2.5 h-2.5 rounded-tl-md flex items-center justify-center">
+                            <span className="absolute bottom-0 right-0 bg-orange-500 text-white font-extrabold text-[11px] w-2.5 h-2.5 rounded-tl-md flex items-center justify-center">
                               {idx + 1}
                             </span>
                           </div>
                           <div className="text-left overflow-hidden min-w-[35px]">
-                            <h5 className="text-[6.5px] font-extrabold text-slate-800 uppercase truncate">
+                            <h5 className="text-[11px] font-extrabold text-slate-800 uppercase truncate">
                               {course.tipo || `Fase ${idx + 1}`}
                             </h5>
                             {Number(course.preco_adicional) > 0 && (
-                              <span className="text-[5.5px] font-black text-orange-600">
+                              <span className="text-[11px] font-black text-orange-600">
                                 +{course.preco_adicional}€
                               </span>
                             )}
@@ -2540,7 +2540,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
 
               {/* Dynamic Pricing Badges */}
               {item.dynamic_pricing?.enabled && (
-                <div className="px-2.5 py-1.5 bg-slate-50/50 border-b border-slate-100 flex flex-wrap gap-1 text-[6px] md:text-[7px] font-black uppercase tracking-wider text-slate-500">
+                <div className="px-2.5 py-1.5 bg-slate-50/50 border-b border-slate-100 flex flex-wrap gap-1 text-[11px] md:text-[11px] font-black uppercase tracking-wider text-slate-500">
                   <div className="flex items-center gap-0.5">
                     <span className="w-1 h-1 rounded-full bg-orange-500"></span>
                     {tr("Fim de semana:")} <span className="text-slate-900">+{item.dynamic_pricing.weekend_surcharge}%</span>
@@ -2554,13 +2554,13 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
                 </p>
                 <div className="flex flex-col items-end gap-0.5">
                   {item.calories && (
-                    <span className="text-[6.5px] md:text-[7.5px] font-black text-slate-400 uppercase tracking-widest">
+                    <span className="text-[11px] md:text-[11px] font-black text-slate-400 uppercase tracking-widest">
                       {item.calories} kcal
                     </span>
                   )}
                   <div className="flex items-center gap-0.5 md:gap-1">
                     <ICONS.Zap size={8} className="text-orange-500" />
-                    <span className="text-[6.5px] md:text-[7.5px] font-black uppercase text-slate-400">
+                    <span className="text-[11px] md:text-[11px] font-black uppercase text-slate-400">
                       {item.is_meal_prep
                         ? item.delivery_type
                         : `${item.courses?.length || 0} Fases`}
@@ -2686,7 +2686,7 @@ const BookingCalendarWidget: React.FC<{
         >
           <ICONS.ChevronLeft size={14} className="stroke-[2.5]" />
         </button>
-        <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-800">
+        <span className="text-[11px] font-extrabold uppercase tracking-widest text-slate-800">
           {monthNamesInPortuguese[month]} {year}
         </span>
         <button
@@ -2699,7 +2699,7 @@ const BookingCalendarWidget: React.FC<{
       </div>
 
       {/* Weekday Labels Grid */}
-      <div className="grid grid-cols-7 gap-1 text-center font-extrabold text-[8px] uppercase tracking-widest text-slate-400 py-1 mb-1">
+      <div className="grid grid-cols-7 gap-1 text-center font-extrabold text-[11px] uppercase tracking-widest text-slate-400 py-1 mb-1">
         {weekdays.map((w) => (
           <span key={w}>{w}</span>
         ))}
@@ -2761,7 +2761,7 @@ const BookingCalendarWidget: React.FC<{
                     : "bg-slate-50/40 border-transparent text-slate-700 hover:border-slate-200"
               }`}
             >
-              <span className="text-[10px] font-extrabold leading-none">
+              <span className="text-[11px] font-extrabold leading-none">
                 {day.getDate()}
               </span>
 
@@ -2799,13 +2799,13 @@ const BookingCalendarWidget: React.FC<{
         {selectedDate ? (
           <div className="space-y-2.5">
             <div className="flex items-center justify-between text-left">
-              <p className="text-[8px] font-black uppercase tracking-widest text-slate-400">
+              <p className="text-[11px] font-black uppercase tracking-widest text-slate-400">
                 {tr("Reservas (")}{selectedDate.getDate()} {monthNamesInPortuguese[month].substring(0, 3)})
               </p>
               <button
                 type="button"
                 onClick={() => setSelectedDate(null)}
-                className="text-[8px] font-black uppercase text-orange-500 border-b border-orange-500 hover:text-orange-600 transition"
+                className="text-[11px] font-black uppercase text-orange-500 border-b border-orange-500 hover:text-orange-600 transition"
               >
                 {tr("Ver Próximas")}
               </button>
@@ -2816,7 +2816,7 @@ const BookingCalendarWidget: React.FC<{
               if (matched.length === 0) {
                 return (
                   <div className="p-4 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-100 text-center">
-                    <p className="text-[8px] text-slate-400 uppercase tracking-widest font-bold italic">
+                    <p className="text-[11px] text-slate-400 uppercase tracking-widest font-bold italic">
                       {tr("Sem reservas para este dia.")}
                     </p>
                   </div>
@@ -2832,19 +2832,19 @@ const BookingCalendarWidget: React.FC<{
                     >
                       <div className="space-y-0.5 min-w-0 flex-1">
                         <div className="flex items-center gap-1.5">
-                          <span className="text-[9.5px] font-extrabold text-slate-900 uppercase truncate">
+                          <span className="text-[11px] font-extrabold text-slate-900 uppercase truncate">
                             {b.clientName}
                           </span>
-                          <span className="text-[8px] font-black text-orange-500 shrink-0">
+                          <span className="text-[11px] font-black text-orange-500 shrink-0">
                             {b.hora}
                           </span>
                         </div>
-                        <p className="text-[8.5px] font-medium text-slate-400 truncate italic">
+                        <p className="text-[11px] font-medium text-slate-400 truncate italic">
                           "{b.menu_selected}"
                         </p>
                       </div>
                       <span
-                        className={`shrink-0 px-2 py-0.5 rounded text-[7px] font-extrabold uppercase tracking-wide ${
+                        className={`shrink-0 px-2 py-0.5 rounded text-[11px] font-extrabold uppercase tracking-wide ${
                           b.status === BookingStatus.ACCEPTED
                             ? "bg-emerald-100 text-emerald-800"
                             : b.status === BookingStatus.PENDING
@@ -2864,13 +2864,13 @@ const BookingCalendarWidget: React.FC<{
           </div>
         ) : (
           <div className="space-y-2.5">
-            <p className="text-[8px] font-black uppercase tracking-widest text-slate-400 text-left">
+            <p className="text-[11px] font-black uppercase tracking-widest text-slate-400 text-left">
               {tr("Próximas Reservas")}
             </p>
 
             {sortedUpcomingBookings.length === 0 ? (
               <div className="p-4 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-100 text-center">
-                <p className="text-[8px] text-slate-400 uppercase tracking-widest font-bold italic">
+                <p className="text-[11px] text-slate-400 uppercase tracking-widest font-bold italic">
                   {tr("Sem reservas agendadas.")}
                 </p>
               </div>
@@ -2884,14 +2884,14 @@ const BookingCalendarWidget: React.FC<{
                   >
                     <div className="space-y-0.5 min-w-0 flex-1">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="text-[9.5px] font-extrabold text-slate-900 uppercase truncate">
+                        <span className="text-[11px] font-extrabold text-slate-900 uppercase truncate">
                           {b.clientName}
                         </span>
-                        <span className="text-[7.5px] font-black text-slate-400 bg-slate-50 p-0.5 px-1 rounded shrink-0">
+                        <span className="text-[11px] font-black text-slate-400 bg-slate-50 p-0.5 px-1 rounded shrink-0">
                           {b.data.substring(5).replace("-", "/")} {tr("às")} {b.hora}
                         </span>
                       </div>
-                      <p className="text-[8.5px] font-medium text-slate-450 truncate italic">
+                      <p className="text-[11px] font-medium text-slate-450 truncate italic">
                         "{b.menu_selected}"
                       </p>
                     </div>
@@ -2975,34 +2975,34 @@ const CookBookingCard: React.FC<CookBookingCardProps> = React.memo(({
                 }}
               />
             ) : (
-              <div className="w-full h-full flex items-center justify-center font-bold text-slate-300 text-[9px]">
+              <div className="w-full h-full flex items-center justify-center font-bold text-slate-300 text-[11px]">
                 {(b.clientName || "U").charAt(0)}
               </div>
             )}
           </div>
           <div className="flex flex-col">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-[10px] font-extrabold text-slate-950 uppercase italic leading-none">
+              <span className="text-[11px] font-extrabold text-slate-950 uppercase italic leading-none">
                 {b.clientName}
               </span>
               {isMealPrep && (
-                <span className="px-1.5 py-0.5 bg-orange-500 text-white text-[8px] font-bold uppercase rounded shadow-sm">
+                <span className="px-1.5 py-0.5 bg-orange-500 text-white text-[11px] font-bold uppercase rounded shadow-sm">
                   {tr("Daily")}
                 </span>
               )}
               {isPastBooking(b) && (
-                <span className="px-1.5 py-0.5 bg-red-50 text-red-600 text-[8px] font-bold uppercase rounded shadow-sm border border-red-100 animate-pulse">
+                <span className="px-1.5 py-0.5 bg-red-50 text-red-600 text-[11px] font-bold uppercase rounded shadow-sm border border-red-100 animate-pulse">
                   {tr("Decorrido")}
                 </span>
               )}
               {expiringSoon && (
-                <span className="px-1.5 py-0.5 bg-amber-100 text-amber-700 text-[8px] font-black uppercase rounded shadow-sm border border-amber-300 animate-pulse flex items-center gap-1 leading-none" title={tr("Reserva com início nas próximas 24 horas")}>
+                <span className="px-1.5 py-0.5 bg-amber-100 text-amber-700 text-[11px] font-black uppercase rounded shadow-sm border border-amber-300 animate-pulse flex items-center gap-1 leading-none" title={tr("Reserva com início nas próximas 24 horas")}>
                   <ICONS.Clock size={9} className="stroke-[3px]" />
                   Expira &lt; 24h
                 </span>
               )}
             </div>
-            <span className="text-[8.5px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">
+            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">
               {isMealPrep ? tr("Entrega em") : tr("Ritual em")}{" "}
               {b.status === BookingStatus.RESCHEDULE_REQUESTED ? (
                 <span className="text-orange-500 font-extrabold">
@@ -3015,10 +3015,10 @@ const CookBookingCard: React.FC<CookBookingCardProps> = React.memo(({
           </div>
         </div>
         <div className="pl-0.5 space-y-0.5 mt-1">
-          <p className="text-[10.5px] font-bold text-slate-700 italic leading-tight">
+          <p className="text-[11px] font-bold text-slate-700 italic leading-tight">
             "{b.menu_selected}"
           </p>
-          <p className="text-[8px] font-semibold text-slate-400 truncate max-w-[200px] md:max-w-[300px]">
+          <p className="text-[11px] font-semibold text-slate-400 truncate max-w-[200px] md:max-w-[300px]">
             {b.morada}
           </p>
         </div>
@@ -3125,10 +3125,10 @@ const CookBookingCard: React.FC<CookBookingCardProps> = React.memo(({
             {b.is_finalizing ? (
               <div className="bg-slate-950 p-4 rounded-2xl border border-white/5 shadow-xl animate-in zoom-in-95 min-w-[260px] md:min-w-[320px] space-y-4 relative overflow-hidden">
                 <div className="space-y-1 text-center relative z-10">
-                  <p className="text-[8px] font-bold text-orange-500 uppercase tracking-widest italic">
+                  <p className="text-[11px] font-bold text-orange-500 uppercase tracking-widest italic">
                     {tr("Procedimento Final")}
                   </p>
-                  <p className="text-[9px] font-semibold text-white/80 leading-relaxed px-2">
+                  <p className="text-[11px] font-semibold text-white/80 leading-relaxed px-2">
                     {tr("Solicite o PIN de 4 dígitos ao Cliente para encerrar.")}
                   </p>
                 </div>
@@ -3542,25 +3542,25 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
           <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/10 rounded-full blur-2xl pointer-events-none" />
           <div className="space-y-1 z-10 text-left">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="px-2 py-0.5 bg-orange-500/20 text-orange-400 border border-orange-500/30 rounded-full text-[8.5px] font-black uppercase tracking-widest flex items-center gap-1">
+              <span className="px-2 py-0.5 bg-orange-500/20 text-orange-400 border border-orange-500/30 rounded-full text-[11px] font-black uppercase tracking-widest flex items-center gap-1">
                 <ICONS.Sparkles size={10} />
                 {tr("Próximo Serviço Agendado")}
               </span>
-              <span className="text-[10px] font-extrabold text-slate-300">
+              <span className="text-[11px] font-extrabold text-slate-300">
                 {nextUpcomingBooking.data} {tr("às")} {nextUpcomingBooking.hora}
               </span>
             </div>
             <h3 className="text-sm md:text-base font-extrabold italic text-white">
               "{nextUpcomingBooking.menu_selected}" — <span className="not-italic text-slate-300 font-bold">{nextUpcomingBooking.clientName}</span>
             </h3>
-            <p className="text-[9px] text-slate-400 font-medium truncate max-w-md">
+            <p className="text-[11px] text-slate-400 font-medium truncate max-w-md">
               {nextUpcomingBooking.morada || tr("Morada a confirmar")}
             </p>
           </div>
           <div className="flex items-center gap-2 z-10 w-full sm:w-auto shrink-0">
             <button
               onClick={() => setViewingDetail(nextUpcomingBooking)}
-              className="flex-1 sm:flex-none h-10 px-4 bg-orange-500 hover:bg-orange-600 text-white rounded-xl font-extrabold text-[9.5px] uppercase tracking-wider transition-all shadow-md active:scale-95 cursor-pointer flex items-center justify-center gap-1.5"
+              className="flex-1 sm:flex-none h-10 px-4 bg-orange-500 hover:bg-orange-600 text-white rounded-xl font-extrabold text-[11px] uppercase tracking-wider transition-all shadow-md active:scale-95 cursor-pointer flex items-center justify-center gap-1.5"
             >
               <ICONS.Eye size={12} />
               {tr("Ver Detalhes")}
@@ -3602,7 +3602,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
 
               <div className="flex justify-between items-start w-full z-10">
                 <span
-                  className={`text-[8.5px] font-bold uppercase tracking-wider leading-none ${
+                  className={`text-[11px] font-bold uppercase tracking-wider leading-none ${
                     isActive ? "text-slate-300" : "text-slate-400"
                   }`}
                 >
@@ -3617,8 +3617,8 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
 
               <div className="text-base sm:text-lg font-extrabold mt-1 flex items-baseline gap-1.5 font-sans z-10">
                 {stat.count}
-                <span className="text-[8.5px] font-semibold uppercase tracking-wider text-slate-400">
-                  {stat.count === 1 ? "pedido" : "pedidos"}
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  {tr(stat.count === 1 ? "pedido" : "pedidos")}
                 </span>
               </div>
             </button>
@@ -3642,7 +3642,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                       <button
                         key={tab.id}
                         onClick={() => setActiveTab(tab.id as any)}
-                        className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[9px] font-bold uppercase tracking-wider transition-all shrink-0 select-none ${
+                        className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[11px] font-bold uppercase tracking-wider transition-all shrink-0 select-none ${
                           isActive
                             ? "bg-white text-slate-950 shadow-sm font-extrabold scale-[1.01]"
                             : "text-slate-500 hover:text-slate-900"
@@ -3651,7 +3651,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                         {tr(tab.label as any) as any}
                         {count > 0 && (
                           <span
-                            className={`inline-flex items-center justify-center min-w-[14px] h-3.5 px-1 rounded-full text-[8.5px] font-extrabold leading-none transition-colors ${
+                            className={`inline-flex items-center justify-center min-w-[14px] h-3.5 px-1 rounded-full text-[11px] font-extrabold leading-none transition-colors ${
                               isActive
                                 ? "bg-orange-500 text-white"
                                 : "bg-orange-100 text-orange-600"
@@ -3697,14 +3697,14 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                     <button
                       key={type}
                       onClick={() => setActiveType(type)}
-                      className={`flex-1 md:flex-none px-3 md:px-4 py-1.5 rounded-md text-[9px] font-bold uppercase tracking-wider transition-all duration-250 flex items-center justify-center gap-1.5 cursor-pointer ${
+                      className={`flex-1 md:flex-none px-3 md:px-4 py-1.5 rounded-md text-[11px] font-bold uppercase tracking-wider transition-all duration-250 flex items-center justify-center gap-1.5 cursor-pointer ${
                         isActive
                           ? "bg-orange-500 text-white shadow-sm font-extrabold"
                           : "text-slate-500 hover:text-slate-950"
                       }`}
                     >
                       {icons[type]}
-                      {labels[type]}
+                      {tr(labels[type])}
                     </button>
                   );
                 })}
@@ -3721,10 +3721,10 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                     className="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex items-center justify-between group"
                   >
                     <div className="text-left space-y-0.5">
-                      <p className="text-[10px] font-extrabold text-slate-950 uppercase italic">
+                      <p className="text-[11px] font-extrabold text-slate-950 uppercase italic">
                         {w.users?.nome}
                       </p>
-                      <p className="text-[8px] font-bold text-slate-400 uppercase tracking-widest">
+                      <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">
                         {tr("Interesse para:")} {w.preferred_date}
                       </p>
                     </div>
@@ -3738,7 +3738,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                 ))
               ) : (
                 <div className="py-12 text-center bg-slate-50/50 rounded-2xl border-2 border-dashed border-slate-100 opacity-40">
-                  <p className="text-[9px] font-bold uppercase tracking-wider italic">
+                  <p className="text-[11px] font-bold uppercase tracking-wider italic">
                     {tr("Ninguém na lista de espera.")}
                   </p>
                 </div>
@@ -3818,19 +3818,19 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                   </div>
                   
                   {/* Subtle Checked Badge */}
-                  <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-orange-500 text-white rounded-full flex items-center justify-center text-[10px] font-black shadow-lg border-2 border-white animate-bounce">
+                  <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-orange-500 text-white rounded-full flex items-center justify-center text-[11px] font-black shadow-lg border-2 border-white animate-bounce">
                     ✓
                   </div>
                 </div>
 
                 <div id="no-bookings-info-box" className="space-y-2.5 max-w-sm z-10 flex flex-col items-center">
-                  <span className="inline-block px-3 py-1 bg-slate-100 border border-slate-200 text-slate-600 text-[8.5px] font-black uppercase tracking-widest rounded-full">
+                  <span className="inline-block px-3 py-1 bg-slate-100 border border-slate-200 text-slate-600 text-[11px] font-black uppercase tracking-widest rounded-full">
                     {tr("No Bookings • Sem Reservas")}
                   </span>
                   <h4 id="no-bookings-heading" className="text-sm md:text-base font-extrabold uppercase italic tracking-tight text-slate-900 leading-none">
                     {tr("Cozinha em dia!")}
                   </h4>
-                  <p id="no-bookings-detail-desc" className="text-[10px] md:text-xs font-semibold text-slate-400 leading-relaxed italic">
+                  <p id="no-bookings-detail-desc" className="text-[11px] md:text-xs font-semibold text-slate-400 leading-relaxed italic">
                     {activeTab === BookingStatus.QUOTE_REQUESTED ? (
                       tr("Não tem pedidos de orçamento pendentes. Os rituais concluídos ou aceites estarão nas secções correspondentes.")
                     ) : activeTab === BookingStatus.PENDING ? (
@@ -3847,7 +3847,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                     <button
                       onClick={onImportDemo}
                       disabled={isImporting}
-                      className="mt-3 inline-flex items-center gap-2 h-11 px-5 bg-orange-500 hover:bg-orange-600 disabled:bg-orange-300 text-white rounded-xl font-extrabold text-[9px] uppercase tracking-wider transition-all shadow-md shadow-orange-500/10 active:scale-95 cursor-pointer"
+                      className="mt-3 inline-flex items-center gap-2 h-11 px-5 bg-orange-500 hover:bg-orange-600 disabled:bg-orange-300 text-white rounded-xl font-extrabold text-[11px] uppercase tracking-wider transition-all shadow-md shadow-orange-500/10 active:scale-95 cursor-pointer"
                     >
                       <ICONS.RefreshCw size={11} className={isImporting ? "animate-spin" : ""} />
                       {isImporting ? tr("Sincronizando...") : tr("Sincronizar dados demo")}
@@ -3877,7 +3877,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                 <h3 className="text-2xl font-black text-slate-950 italic uppercase tracking-tighter">
                   {tr("Enviar")} <span className="text-orange-500">{tr("Orçamento.")}</span>
                 </h3>
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-relaxed">
+                <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest leading-relaxed">
                   {tr("Defina o valor e confirme a data para o pedido de")}{" "}
                   {respondingToQuote.clientName}.
                 </p>
@@ -3885,7 +3885,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
 
               <div className="space-y-6">
                 <div className="space-y-2">
-                  <label className="text-[8px] font-black text-slate-400 uppercase tracking-widest ml-4">
+                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-4">
                     {tr("Valor Total (€)")}
                   </label>
                   <input
@@ -3903,7 +3903,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
 
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <label className="text-[8px] font-black text-slate-400 uppercase tracking-widest ml-4">
+                    <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-4">
                       {tr("Data Solicitada")}
                     </label>
                     <input
@@ -3915,7 +3915,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-[8px] font-black text-slate-400 uppercase tracking-widest ml-4">
+                    <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-4">
                       {tr("Hora Solicitada")}
                     </label>
                     <input
@@ -3936,7 +3936,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                     isUpdating === respondingToQuote.id ||
                     quoteResponse.price <= 0
                   }
-                  className="w-full h-16 bg-orange-500 text-white rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-orange-600 transition-all shadow-xl disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="w-full h-16 bg-orange-500 text-white rounded-2xl font-black text-[11px] uppercase tracking-widest hover:bg-orange-600 transition-all shadow-xl disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   {isUpdating === respondingToQuote.id ? (
                     <ICONS.RefreshCw className="animate-spin" size={18} />
@@ -3956,13 +3956,13 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                       );
                       setRespondingToQuote(null);
                     }}
-                    className="h-14 bg-red-50 text-red-500 rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-red-100 transition-all"
+                    className="h-14 bg-red-50 text-red-500 rounded-2xl font-black text-[11px] uppercase tracking-widest hover:bg-red-100 transition-all"
                   >
                     {tr("Recusar Pedido")}
                   </button>
                   <button
                     onClick={() => setRespondingToQuote(null)}
-                    className="h-14 bg-slate-100 text-slate-400 rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-slate-200 transition-all"
+                    className="h-14 bg-slate-100 text-slate-400 rounded-2xl font-black text-[11px] uppercase tracking-widest hover:bg-slate-200 transition-all"
                   >
                     {tr("Voltar")}
                   </button>
@@ -3985,7 +3985,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
                     <span
-                      className={`px-3 py-1 rounded-lg text-[8px] font-black uppercase tracking-widest italic ${
+                      className={`px-3 py-1 rounded-lg text-[11px] font-black uppercase tracking-widest italic ${
                         viewingDetail.status === BookingStatus.ACCEPTED
                           ? "bg-emerald-500 text-white"
                           : viewingDetail.status === BookingStatus.PENDING
@@ -3996,7 +3996,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                       {viewingDetail.status}
                     </span>
                     {viewingDetail.is_meal_prep && (
-                      <span className="px-3 py-1 bg-blue-500 text-white rounded-lg text-[8px] font-black uppercase tracking-widest italic">
+                      <span className="px-3 py-1 bg-blue-500 text-white rounded-lg text-[11px] font-black uppercase tracking-widest italic">
                         {tr("Meal Prep")}
                       </span>
                     )}
@@ -4039,7 +4039,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                       )}
                     </div>
                     <div className="text-left">
-                      <p className="text-[8px] font-black text-slate-400 uppercase tracking-widest mb-0.5 italic">
+                      <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-0.5 italic">
                         {tr("Cliente")}
                       </p>
                       <p className="text-sm font-black text-slate-950 uppercase italic">
@@ -4047,7 +4047,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                       </p>
                       <button
                         onClick={() => onOpenChat(viewingDetail.clientId)}
-                        className="text-[8px] font-black text-orange-500 uppercase tracking-widest hover:underline mt-1"
+                        className="text-[11px] font-black text-orange-500 uppercase tracking-widest hover:underline mt-1"
                       >
                         {tr("Enviar Mensagem")}
                       </button>
@@ -4061,7 +4061,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                         <ICONS.Calendar size={13} />
                       </div>
                       <div className="text-left">
-                        <p className="text-[8px] font-black text-slate-400 uppercase tracking-widest mb-0.5 italic">
+                        <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-0.5 italic">
                           {tr("Data e Hora")}
                         </p>
                         <p className="text-xs font-bold text-slate-950 leading-none">
@@ -4076,7 +4076,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                         <ICONS.MapPin size={13} />
                       </div>
                       <div className="text-left">
-                        <p className="text-[8px] font-black text-slate-400 uppercase tracking-widest mb-0.5 italic">
+                        <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-0.5 italic">
                           {tr("Morada de Entrega/Serviço")}
                         </p>
                         <p className="text-xs font-bold text-slate-700 leading-normal">
@@ -4086,7 +4086,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                           href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(viewingDetail.morada)}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[8px] font-black text-orange-500 uppercase tracking-widest hover:underline mt-1.5 inline-block"
+                          className="text-[11px] font-black text-orange-500 uppercase tracking-widest hover:underline mt-1.5 inline-block"
                         >
                           {tr("Ver no Google Maps")}
                         </a>
@@ -4098,7 +4098,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                         <ICONS.Users size={13} />
                       </div>
                       <div className="text-left">
-                        <p className="text-[8px] font-black text-slate-400 uppercase tracking-widest mb-0.5 italic">
+                        <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-0.5 italic">
                           {tr("Número de Pessoas")}
                         </p>
                         <p className="text-xs font-bold text-slate-950 leading-none">
@@ -4115,7 +4115,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                   <div className="p-6 bg-slate-950 rounded-[2.5rem] text-white space-y-4 shadow-xl relative overflow-hidden">
                     <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/10 rounded-full -mr-16 -mt-16 blur-3xl" />
                     <div className="relative z-10">
-                      <p className="text-[8px] font-black text-white/30 uppercase tracking-widest mb-2 italic">
+                      <p className="text-[11px] font-black text-white/30 uppercase tracking-widest mb-2 italic">
                         {tr("O que vais cozinhar")}
                       </p>
                       <h4 className="text-xl font-black uppercase italic tracking-tight leading-tight">
@@ -4125,13 +4125,13 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                         <div className="mt-2.5 p-3 bg-white/5 border border-white/10 rounded-2xl flex items-center gap-2">
                           <ICONS.Wine size={14} className="text-orange-500 shrink-0" />
                           <div className="text-left">
-                            <p className="text-[7px] font-black text-orange-500 uppercase tracking-widest leading-none mb-0.5">
+                            <p className="text-[11px] font-black text-orange-500 uppercase tracking-widest leading-none mb-0.5">
                               {tr("Harmonização de Vinhos Selecionada")}
                             </p>
-                            <p className="text-[10px] font-extrabold text-white leading-tight">
+                            <p className="text-[11px] font-extrabold text-white leading-tight">
                               {viewingDetail.wine_pairing.nome}
                             </p>
-                            <p className="text-[8px] text-white/50 leading-none mt-0.5">
+                            <p className="text-[11px] text-white/50 leading-none mt-0.5">
                               {viewingDetail.wine_pairing.produtor} • +{viewingDetail.wine_pairing.preco_por_pessoa}{tr("€/pax")}
                             </p>
                           </div>
@@ -4139,7 +4139,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                       )}
                       <div className="mt-4 pt-4 border-t border-white/10 flex justify-between items-end">
                         <div className="space-y-1">
-                          <p className="text-[8px] font-black text-white/30 uppercase tracking-widest italic">
+                          <p className="text-[11px] font-black text-white/30 uppercase tracking-widest italic">
                             {tr("Valor Bruto")}
                           </p>
                           <p className="text-lg font-black text-white italic">
@@ -4147,7 +4147,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                           </p>
                         </div>
                         <div className="text-right space-y-1">
-                          <p className="text-[8px] font-black text-orange-500 uppercase tracking-widest italic">
+                          <p className="text-[11px] font-black text-orange-500 uppercase tracking-widest italic">
                             {tr("O Teu Ganho (80%)")}
                           </p>
                           <p className="text-2xl font-black text-orange-500 italic">
@@ -4164,7 +4164,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                   <div className="space-y-4">
                     <div className="flex items-center gap-2">
                       <ICONS.Utensils size={14} className="text-orange-500" />
-                      <p className="text-[8px] font-black text-slate-400 uppercase tracking-widest italic">
+                      <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest italic">
                         {tr("Pratos do Ritual")}
                       </p>
                     </div>
@@ -4183,7 +4183,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                             key={idx}
                             className="p-4 bg-slate-50 border border-slate-100 rounded-2xl"
                           >
-                            <p className="text-[7px] font-black text-orange-500 uppercase tracking-widest mb-1">
+                            <p className="text-[11px] font-black text-orange-500 uppercase tracking-widest mb-1">
                               {course.tipo}
                             </p>
                             <p className="text-xs font-bold text-slate-950">
@@ -4206,7 +4206,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                   <div className="space-y-3 text-left">
                     <div className="flex items-center gap-2">
                       <ICONS.Utensils size={14} className="text-orange-500" />
-                      <p className="text-[8px] font-black text-slate-400 uppercase tracking-widest italic">
+                      <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest italic">
                         {tr("Notas e Desejos do Cliente")}
                       </p>
                     </div>
@@ -4226,13 +4226,13 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                           <ICONS.ShieldCheck size={16} />
                         </div>
                         <div className="space-y-1">
-                          <p className="text-[8px] font-black text-orange-600 uppercase tracking-widest italic leading-none">
+                          <p className="text-[11px] font-black text-orange-600 uppercase tracking-widest italic leading-none">
                             {tr("Segurança e Confirmação")}
                           </p>
-                          <h4 className="text-[10px] font-black text-slate-900 uppercase">
+                          <h4 className="text-[11px] font-black text-slate-900 uppercase">
                             {tr("Validação via PIN do Cliente")}
                           </h4>
-                          <p className="text-[9.5px] font-medium text-slate-500 leading-normal">
+                          <p className="text-[11px] font-medium text-slate-500 leading-normal">
                             {tr("Para garantir a segurança do serviço, o cliente possui um PIN exclusivo de 4 dígitos na sua agenda. Solicite este código ao cliente no final da experiência para validar e concluir o ritual na secção de Rituais Ativos.")}
                           </p>
                         </div>
@@ -4484,7 +4484,7 @@ const AvailabilityManager: React.FC<{
           </p>
         </div>
         <div className="shrink-0 flex items-center gap-2">
-          <span className="px-3 py-1.5 bg-white/10 rounded-xl text-[9px] font-bold text-slate-200 border border-white/10 backdrop-blur-sm">
+          <span className="px-3 py-1.5 bg-white/10 rounded-xl text-[11px] font-bold text-slate-200 border border-white/10 backdrop-blur-sm">
             {chef.isAvailable ? "" + t("dashboard.online_available") : "" + t("dashboard.offline_agenda_only")}
           </span>
         </div>
@@ -4497,7 +4497,7 @@ const AvailabilityManager: React.FC<{
             <h3 className="text-xs font-black uppercase text-slate-400 tracking-wider flex items-center gap-2">
               {t("agenda.title")}
               {isSaving && (
-                <span className="text-[9px] font-bold text-orange-500 flex items-center gap-1 animate-pulse">
+                <span className="text-[11px] font-bold text-orange-500 flex items-center gap-1 animate-pulse">
                   <ICONS.RefreshCw size={10} className="animate-spin" /> {t("agenda.saving_to_db")}
                 </span>
               )}
@@ -4513,7 +4513,7 @@ const AvailabilityManager: React.FC<{
               type="button"
               onClick={handleManualSave}
               disabled={isSaving || isLoadingSlots}
-              className={`h-11 px-4 rounded-xl font-bold text-[9px] uppercase tracking-wider transition-all border flex items-center gap-1.5 cursor-pointer shadow-sm active:scale-97 disabled:opacity-50 ${
+              className={`h-11 px-4 rounded-xl font-bold text-[11px] uppercase tracking-wider transition-all border flex items-center gap-1.5 cursor-pointer shadow-sm active:scale-97 disabled:opacity-50 ${
                 hasPendingChanges
                   ? "bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600 shadow-md ring-2 ring-emerald-300 animate-pulse"
                   : "bg-slate-900 hover:bg-black text-white border-slate-900"
@@ -4532,7 +4532,7 @@ const AvailabilityManager: React.FC<{
               type="button"
               onClick={handleToggleAllDay}
               disabled={isSaving || isLoadingSlots}
-              className={`h-11 px-4 rounded-xl font-bold text-[9px] uppercase tracking-wider transition-all border cursor-pointer ${
+              className={`h-11 px-4 rounded-xl font-bold text-[11px] uppercase tracking-wider transition-all border cursor-pointer ${
                 isAllSelected
                   ? "bg-orange-500 text-white border-orange-500 shadow-sm hover:bg-orange-600"
                   : "bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300 hover:text-slate-950 hover:bg-slate-100"
@@ -4558,7 +4558,7 @@ const AvailabilityManager: React.FC<{
             </div>
           </div>
 
-          <div className="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200/60 text-slate-500 text-[10px] font-bold flex items-center justify-between sm:justify-start gap-2 shrink-0">
+          <div className="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200/60 text-slate-500 text-[11px] font-bold flex items-center justify-between sm:justify-start gap-2 shrink-0">
             <span className="flex items-center gap-1.5">
               <span className={`w-2 h-2 rounded-full ${selectedSlots.length > 0 ? "bg-emerald-500" : "bg-slate-300"}`} />
               {t("common.status")}:
@@ -4574,7 +4574,7 @@ const AvailabilityManager: React.FC<{
         {/* Grelha de Slots: Skeleton enquanto carrega, ou Botões de Horários */}
         {isLoadingSlots ? (
           <div className="space-y-2 pt-2">
-            <div className="text-[10px] font-bold text-slate-400 flex items-center gap-1.5 animate-pulse">
+            <div className="text-[11px] font-bold text-slate-400 flex items-center gap-1.5 animate-pulse">
               <ICONS.RefreshCw size={11} className="animate-spin text-orange-500" />
               {t("agenda.loading_slots", { date: selectedDate })}
             </div>
@@ -4598,7 +4598,7 @@ const AvailabilityManager: React.FC<{
                   key={slot}
                   type="button"
                   onClick={() => handleToggleSlot(slot)}
-                  className={`py-2.5 rounded-xl text-[10px] sm:text-xs font-bold transition-all border cursor-pointer ${
+                  className={`py-2.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all border cursor-pointer ${
                     isSelected
                       ? "bg-orange-500 text-white border-orange-500 font-semibold shadow-sm scale-[1.01]"
                       : "bg-slate-50 text-slate-600 hover:bg-slate-100 border border-slate-100 hover:text-slate-900"
@@ -4673,7 +4673,7 @@ const CookDashboard: React.FC<CookDashboardProps> = ({
             <h1 className="text-2xl md:text-5xl font-black text-slate-950 tracking-tighter italic uppercase leading-none">
               {t("dashboard.chef_portal")}
             </h1>
-            <p className="text-[10px] text-slate-500 uppercase tracking-widest font-bold">
+            <p className="text-[11px] text-slate-500 uppercase tracking-widest font-bold">
               {t("dashboard.subtitle")}
             </p>
           </div>
@@ -4684,10 +4684,10 @@ const CookDashboard: React.FC<CookDashboardProps> = ({
               title={localIsAvailable ? t("dashboard.online_explainer") : t("dashboard.offline_explainer")}
             >
               <div className="flex flex-col text-left pr-2 border-r border-slate-200/80">
-                <span className="text-[8px] font-extrabold uppercase tracking-widest text-slate-400">
+                <span className="text-[11px] font-extrabold uppercase tracking-widest text-slate-400">
                   {t("dashboard.immediate_status")}
                 </span>
-                <span className={`text-[10px] font-black uppercase tracking-wider flex items-center gap-1 ${localIsAvailable ? "text-emerald-600" : "text-slate-500"}`}>
+                <span className={`text-[11px] font-black uppercase tracking-wider flex items-center gap-1 ${localIsAvailable ? "text-emerald-600" : "text-slate-500"}`}>
                   <span className={`w-1.5 h-1.5 rounded-full ${localIsAvailable ? "bg-emerald-500 animate-pulse" : "bg-slate-400"}`} />
                   {localIsAvailable ? t("dashboard.online_available") : t("dashboard.offline_agenda_only")}
                 </span>
@@ -4747,19 +4747,19 @@ const CookDashboard: React.FC<CookDashboardProps> = ({
         <div className="flex bg-slate-100 p-0.5 rounded-lg border border-slate-200 shadow-inner w-full md:w-auto overflow-x-auto scrollbar-hide">
           <button
             onClick={() => setView("ops")}
-            className={`flex-1 md:flex-none px-4 py-1.5 rounded-md font-bold text-[10px] uppercase tracking-wider transition-all shrink-0 ${view === "ops" ? "bg-slate-950 text-white shadow-sm font-extrabold" : "text-slate-500 hover:text-slate-900"}`}
+            className={`flex-1 md:flex-none px-4 py-1.5 rounded-md font-bold text-[11px] uppercase tracking-wider transition-all shrink-0 ${view === "ops" ? "bg-slate-950 text-white shadow-sm font-extrabold" : "text-slate-500 hover:text-slate-900"}`}
           >
             {t("dashboard.tab_ops")}
           </button>
           <button
             onClick={() => setView("kitchen")}
-            className={`flex-1 md:flex-none px-4 py-1.5 rounded-md font-bold text-[10px] uppercase tracking-wider transition-all shrink-0 ${view === "kitchen" ? "bg-slate-950 text-white shadow-sm font-extrabold" : "text-slate-500 hover:text-slate-900"}`}
+            className={`flex-1 md:flex-none px-4 py-1.5 rounded-md font-bold text-[11px] uppercase tracking-wider transition-all shrink-0 ${view === "kitchen" ? "bg-slate-950 text-white shadow-sm font-extrabold" : "text-slate-500 hover:text-slate-900"}`}
           >
             {t("dashboard.tab_kitchen")}
           </button>
           <button
             onClick={() => setView("agenda")}
-            className={`flex-1 md:flex-none px-4 py-1.5 rounded-md font-bold text-[10px] uppercase tracking-wider transition-all shrink-0 ${view === "agenda" ? "bg-slate-950 text-white shadow-sm font-extrabold" : "text-slate-400"}`}
+            className={`flex-1 md:flex-none px-4 py-1.5 rounded-md font-bold text-[11px] uppercase tracking-wider transition-all shrink-0 ${view === "agenda" ? "bg-slate-950 text-white shadow-sm font-extrabold" : "text-slate-400"}`}
           >
             {t("dashboard.tab_agenda")}
           </button>

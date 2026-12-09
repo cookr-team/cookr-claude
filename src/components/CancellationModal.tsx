@@ -214,8 +214,8 @@ export const CancellationModal: React.FC<CancellationModalProps> = ({
 
                     <div className="p-5 rounded-2xl bg-slate-50 border border-slate-100 text-xs font-bold text-slate-600 space-y-3">
                       <div className="flex justify-between items-center pb-2 border-b border-slate-200/50">
-                        <span className="uppercase text-[9px] tracking-wider text-slate-400">{tr("Estado Consequência")}</span>
-                        <span className={`px-2 py-0.5 rounded-full text-[9px] uppercase tracking-wider font-extrabold ${
+                        <span className="uppercase text-[11px] tracking-wider text-slate-400">{tr("Estado Consequência")}</span>
+                        <span className={`px-2 py-0.5 rounded-full text-[11px] uppercase tracking-wider font-extrabold ${
                           consequence.type === "free"
                             ? "bg-blue-100 text-blue-700"
                             : "bg-orange-100 text-orange-700"
@@ -225,24 +225,24 @@ export const CancellationModal: React.FC<CancellationModalProps> = ({
                       </div>
 
                       <div className="flex justify-between">
-                        <span className="uppercase text-[9px] tracking-wider text-slate-400">{tr("Reserva")}</span>
+                        <span className="uppercase text-[11px] tracking-wider text-slate-400">{tr("Reserva")}</span>
                         <span className="text-slate-950">{booking.menuNome || tr("Menu Especial")}</span>
                       </div>
 
                       <div className="flex justify-between">
-                        <span className="uppercase text-[9px] tracking-wider text-slate-400">{tr("Data Original")}</span>
+                        <span className="uppercase text-[11px] tracking-wider text-slate-400">{tr("Data Original")}</span>
                         <span className="text-slate-950">{booking.data} {tr("às")} {booking.hora}</span>
                       </div>
 
                       {isRescheduling ? (
                         <div className="flex justify-between border-t border-slate-200/50 pt-2.5 mt-2">
-                          <span className="uppercase text-[9px] tracking-wider text-orange-500 font-extrabold">{tr("Novo Horário Sugerido")}</span>
+                          <span className="uppercase text-[11px] tracking-wider text-orange-500 font-extrabold">{tr("Novo Horário Sugerido")}</span>
                           <span className="text-orange-600 font-black">{proposedDate} {tr("às")} {proposedTime}</span>
                         </div>
                       ) : (
                         reason && (
                           <div className="flex flex-col border-t border-slate-200/50 pt-2.5 mt-2 gap-1.5">
-                            <span className="uppercase text-[9px] tracking-wider text-slate-400">{tr("Motivo Especificado")}</span>
+                            <span className="uppercase text-[11px] tracking-wider text-slate-400">{tr("Motivo Especificado")}</span>
                             <span className="text-slate-800 bg-white/90 p-3 rounded-xl border border-slate-100 italic font-medium leading-relaxed">
                               "{reason}"
                             </span>
@@ -251,7 +251,7 @@ export const CancellationModal: React.FC<CancellationModalProps> = ({
                       )}
                     </div>
 
-                    <div className="p-3 bg-red-50 rounded-xl text-[10px] text-red-600 font-extrabold uppercase tracking-tight flex items-center gap-2">
+                    <div className="p-3 bg-red-50 rounded-xl text-[11px] text-red-600 font-extrabold uppercase tracking-tight flex items-center gap-2">
                       <Info size={14} className="shrink-0" />
                       <span>{tr("Esta ação é definitiva e não pode ser revertida.")}</span>
                     </div>
@@ -325,13 +325,13 @@ export const CancellationModal: React.FC<CancellationModalProps> = ({
                         <div className="flex bg-slate-50 p-1 rounded-2xl border border-slate-100">
                           <button
                             onClick={() => setIsRescheduling(false)}
-                            className={`flex-1 py-3 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all ${!isRescheduling ? "bg-white text-slate-950 shadow-sm" : "text-slate-400"}`}
+                            className={`flex-1 py-3 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all ${!isRescheduling ? "bg-white text-slate-950 shadow-sm" : "text-slate-400"}`}
                           >
                             {tr("Cancelar")}
                           </button>
                           <button
                             onClick={() => setIsRescheduling(true)}
-                            className={`flex-1 py-3 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all ${isRescheduling ? "bg-white text-slate-950 shadow-sm" : "text-slate-400"}`}
+                            className={`flex-1 py-3 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all ${isRescheduling ? "bg-white text-slate-950 shadow-sm" : "text-slate-400"}`}
                           >
                             {tr("Reagendar")}
                           </button>
@@ -341,7 +341,7 @@ export const CancellationModal: React.FC<CancellationModalProps> = ({
                       {isRescheduling ? (
                         <div className="grid grid-cols-2 gap-4 animate-in fade-in slide-in-from-top-2">
                           <div className="space-y-1">
-                            <label className="text-[8px] font-black text-slate-400 uppercase tracking-widest ml-1">
+                            <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">
                               {tr("Nova Data")}
                             </label>
                             <input
@@ -352,7 +352,7 @@ export const CancellationModal: React.FC<CancellationModalProps> = ({
                             />
                           </div>
                           <div className="space-y-1">
-                            <label className="text-[8px] font-black text-slate-400 uppercase tracking-widest ml-1">
+                            <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">
                               {tr("Nova Hora")}
                             </label>
                             <input
@@ -365,7 +365,7 @@ export const CancellationModal: React.FC<CancellationModalProps> = ({
                         </div>
                       ) : (
                         <div>
-                          <label className="block text-[8px] font-black text-slate-400 uppercase tracking-widest mb-2 ml-1">
+                          <label className="block text-[11px] font-black text-slate-400 uppercase tracking-widest mb-2 ml-1">
                             {isChef
                               ? tr("Explicação para o Cliente")
                               : tr("Motivo do Cancelamento (Opcional)")}
@@ -383,7 +383,7 @@ export const CancellationModal: React.FC<CancellationModalProps> = ({
                         </div>
                       )}
 
-                      <div className="flex items-center gap-3 text-[9px] font-black text-slate-400 bg-slate-50/50 p-4 rounded-2xl uppercase tracking-widest">
+                      <div className="flex items-center gap-3 text-[11px] font-black text-slate-400 bg-slate-50/50 p-4 rounded-2xl uppercase tracking-widest">
                         <Clock size={16} className="text-orange-500" />
                         <span>
                           {tr("Reserva original:")} {booking.data} {tr("às")} {booking.hora}

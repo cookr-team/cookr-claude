@@ -36,7 +36,7 @@ export const SushiDeAutorPage: React.FC<SushiDeAutorPageProps> = ({
         {/* Small subtle brand indicator on the right */}
         <div className="flex items-center gap-2 text-xs font-semibold text-slate-400 tracking-widest uppercase opacity-70">
           <Crown size={14} className="text-[#FF5500]" />
-          <span className="text-[10px] tracking-[0.2em] font-extrabold text-slate-300">{tr("Cookr Omakase")}</span>
+          <span className="text-[11px] tracking-[0.2em] font-extrabold text-slate-300">{tr("Cookr Omakase")}</span>
         </div>
       </header>
 
@@ -135,7 +135,7 @@ export const SushiDeAutorPage: React.FC<SushiDeAutorPageProps> = ({
             transition={{ duration: 0.6, ease: "easeOut" }}
             className="text-center space-y-3 flex flex-col items-center justify-center"
           >
-            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-[#FF5500] bg-[#FF5500]/10 border border-[#FF5500]/20 px-3.5 py-1 rounded-full">
+            <span className="text-[11px] font-black uppercase tracking-[0.3em] text-[#FF5500] bg-[#FF5500]/10 border border-[#FF5500]/20 px-3.5 py-1 rounded-full">
               Mestria & Rigor Nipo-Contemporâneo
             </span>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-white uppercase italic tracking-tight">
@@ -172,7 +172,7 @@ export const SushiDeAutorPage: React.FC<SushiDeAutorPageProps> = ({
                   referrerPolicy="no-referrer"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A0E17] via-transparent to-transparent" />
-                <div className="absolute bottom-2.5 left-3 inline-flex items-center gap-1.5 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/10 text-[10px] font-bold text-slate-200 uppercase tracking-wider">
+                <div className="absolute bottom-2.5 left-3 inline-flex items-center gap-1.5 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/10 text-[11px] font-bold text-slate-200 uppercase tracking-wider">
                   <CheckCircle2 size={12} className="text-[#FF5500]" />
                   <span>{tr("Sem Viagem • Ao Vivo")}</span>
                 </div>
@@ -221,7 +221,7 @@ export const SushiDeAutorPage: React.FC<SushiDeAutorPageProps> = ({
                   referrerPolicy="no-referrer"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A0E17] via-transparent to-transparent" />
-                <div className="absolute bottom-2.5 left-3 inline-flex items-center gap-1.5 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/10 text-[10px] font-bold text-slate-200 uppercase tracking-wider">
+                <div className="absolute bottom-2.5 left-3 inline-flex items-center gap-1.5 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/10 text-[11px] font-bold text-slate-200 uppercase tracking-wider">
                   <Crown size={12} className="text-[#FF5500]" />
                   <span>{tr("Sushiman Exclusivo")}</span>
                 </div>
@@ -270,7 +270,7 @@ export const SushiDeAutorPage: React.FC<SushiDeAutorPageProps> = ({
                   referrerPolicy="no-referrer"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A0E17] via-transparent to-transparent" />
-                <div className="absolute bottom-2.5 left-3 inline-flex items-center gap-1.5 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/10 text-[10px] font-bold text-slate-200 uppercase tracking-wider">
+                <div className="absolute bottom-2.5 left-3 inline-flex items-center gap-1.5 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/10 text-[11px] font-bold text-slate-200 uppercase tracking-wider">
                   <Sliders size={12} className="text-[#FF5500]" />
                   <span>{tr("Sob Medida")}</span>
                 </div>

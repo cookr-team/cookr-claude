@@ -64,7 +64,7 @@ const PasswordStrength: React.FC<PasswordStrengthProps> = ({ password = "" }) =>
       {/* Strength Bar & Progress Label */}
       <div className="bg-slate-50/80 p-3 rounded-2xl border border-slate-100 space-y-2">
         <div className="flex justify-between items-center px-1">
-          <span className="text-[9px] font-black uppercase tracking-widest text-slate-600 flex items-center gap-1.5">
+          <span className="text-[11px] font-black uppercase tracking-widest text-slate-600 flex items-center gap-1.5">
             <ICONS.ShieldCheck
               size={13}
               className={passedRulesCount === 5 ? "text-emerald-500 animate-bounce" : "text-slate-400"}
@@ -72,7 +72,7 @@ const PasswordStrength: React.FC<PasswordStrengthProps> = ({ password = "" }) =>
             {tr("Regras da Palavra-passe")}
           </span>
           <span
-            className={`text-[8px] font-black uppercase tracking-widest transition-all px-2 py-0.5 rounded-full ${
+            className={`text-[11px] font-black uppercase tracking-widest transition-all px-2 py-0.5 rounded-full ${
               currentPassword.length === 0
                 ? "text-slate-400 bg-slate-100"
                 : passedRulesCount === 5
@@ -133,7 +133,7 @@ const PasswordStrength: React.FC<PasswordStrengthProps> = ({ password = "" }) =>
                   )}
                 </div>
                 <span
-                  className={`text-[9.5px] tracking-tight transition-colors truncate ${
+                  className={`text-[11px] tracking-tight transition-colors truncate ${
                     isMet ? "text-emerald-950 font-black" : "text-slate-400 font-bold"
                   }`}
                 >
@@ -141,7 +141,7 @@ const PasswordStrength: React.FC<PasswordStrengthProps> = ({ password = "" }) =>
                 </span>
               </div>
               {isMet && (
-                <span className="text-[8px] font-black uppercase tracking-wider text-emerald-600 bg-emerald-100/90 px-1.5 py-0.5 rounded-md shrink-0 ml-1">
+                <span className="text-[11px] font-black uppercase tracking-wider text-emerald-600 bg-emerald-100/90 px-1.5 py-0.5 rounded-md shrink-0 ml-1">
                   {tr("Concluída")}
                 </span>
               )}
@@ -151,7 +151,7 @@ const PasswordStrength: React.FC<PasswordStrengthProps> = ({ password = "" }) =>
       </div>
 
       {passedRulesCount < 5 && currentPassword.length > 0 && (
-        <p className="text-[9px] font-bold text-amber-600/90 px-1 flex items-center gap-1">
+        <p className="text-[11px] font-bold text-amber-600/90 px-1 flex items-center gap-1">
           <ICONS.Info size={11} className="shrink-0" />
           {tr("Conclua todas as 5 regras para desbloquear o próximo passo.")}
         </p>

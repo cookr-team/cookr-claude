@@ -158,15 +158,15 @@ export const PremiumToast: React.FC<PremiumToastProps> = ({ toast, onClose }) =>
       {/* Main information content */}
       <div className="flex-1 text-left select-none pr-4">
         <div className="flex items-center gap-1.5 leading-none">
-          <span className="text-[9px] font-black tracking-widest text-slate-200 uppercase">
+          <span className="text-[11px] font-black tracking-widest text-slate-200 uppercase">
             {tr(meta.title as any) as any}
           </span>
           <span className="w-1 h-1 rounded-full bg-slate-600"></span>
-          <span className="text-[8px] font-bold text-slate-500 uppercase tracking-wider">
-            {meta.subTitle}
+          <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+            {tr(meta.subTitle as any) as any}
           </span>
         </div>
-        <p className="font-semibold text-[10.5px] text-slate-300 leading-relaxed mt-1 tracking-tight">
+        <p className="font-semibold text-[11px] text-slate-300 leading-relaxed mt-1 tracking-tight">
           {displayMsg}
         </p>
       </div>

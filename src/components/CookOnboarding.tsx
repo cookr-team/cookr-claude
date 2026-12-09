@@ -257,20 +257,20 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
           className="group flex items-center gap-2 cursor-pointer"
         >
           <Logo size="sm" />
-          <span className="hidden sm:inline-block text-[9px] font-black uppercase tracking-widest text-slate-400 bg-slate-50 px-3 py-1 rounded-full">
+          <span className="hidden sm:inline-block text-[11px] font-black uppercase tracking-widest text-slate-400 bg-slate-50 px-3 py-1 rounded-full">
             {tr("Passo")} {step} {tr("de 5")}
           </span>
         </button>
         <div className="flex items-center gap-6">
           <button
             onClick={onLogin}
-            className="text-[10px] font-black uppercase tracking-widest text-slate-950 hover:text-orange-500 transition-colors"
+            className="text-[11px] font-black uppercase tracking-widest text-slate-950 hover:text-orange-500 transition-colors"
           >
             {tr("Entrar")}
           </button>
           <button
             onClick={onJoin}
-            className="px-6 py-2.5 bg-slate-950 text-white rounded-full font-black text-[10px] uppercase tracking-widest shadow-xl hover:bg-orange-500 transition-all"
+            className="px-6 py-2.5 bg-slate-950 text-white rounded-full font-black text-[11px] uppercase tracking-widest shadow-xl hover:bg-orange-500 transition-all"
           >
             {tr("Aderir")}
           </button>
@@ -295,7 +295,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
               className="relative flex flex-col items-center group disabled:cursor-default"
             >
               <div
-                className={`w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl flex items-center justify-center text-[10px] sm:text-[11px] font-black transition-all duration-500 ${
+                className={`w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl flex items-center justify-center text-[11px] sm:text-[11px] font-black transition-all duration-500 ${
                   step === s.id
                     ? "bg-orange-500 text-white shadow-xl shadow-orange-500/30 scale-105 rotate-3"
                     : step > s.id
@@ -306,7 +306,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                 {step > s.id ? <ICONS.CheckCircle size={14} className="sm:size-4" /> : s.id}
               </div>
               <div
-                className={`absolute -bottom-5 text-[7px] font-black uppercase tracking-widest transition-opacity duration-300 whitespace-nowrap ${step === s.id ? "opacity-100 text-orange-500 font-black" : "opacity-0 text-slate-300"}`}
+                className={`absolute -bottom-5 text-[11px] font-black uppercase tracking-widest transition-opacity duration-300 whitespace-nowrap ${step === s.id ? "opacity-100 text-orange-500 font-black" : "opacity-0 text-slate-300"}`}
               >
                 {tr(s.label as any) as any}
               </div>
@@ -347,7 +347,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                   <div className="space-y-4">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="group relative text-left space-y-1.5">
-                        <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-2">
+                        <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-2">
                           {tr("Nome Profissional")}
                         </label>
                         <input
@@ -364,7 +364,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                         <FieldError show={!!touched.nome && !isValidName(formData.nome)} msg={tr("Indique o seu nome.")} />
                       </div>
                       <div className="group relative text-left space-y-1.5">
-                        <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-2">
+                        <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-2">
                           {tr("Telemóvel")}
                         </label>
                         <input
@@ -386,7 +386,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                       </div>
                     </div>
                     <div className="text-left space-y-1.5">
-                      <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-2">
+                      <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-2">
                         {tr("Email")}
                       </label>
                       <input
@@ -407,7 +407,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                       <FieldError show={!!touched.email && !isValidEmail(formData.email)} msg={tr("Indique um email válido.")} />
                     </div>
                     <div className="relative text-left space-y-1.5">
-                      <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-2">
+                      <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-2">
                         {tr("Password de Acesso")}
                       </label>
                       <input
@@ -446,7 +446,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                       setStep(2);
                     }}
                     disabled={!isStepValid(1)}
-                    className="w-full h-13 bg-slate-950 text-white rounded-xl font-black uppercase text-[10px] tracking-widest shadow-lg hover:bg-orange-500 disabled:bg-slate-100 disabled:text-slate-300 disabled:shadow-none transition-all active:scale-[0.98] cursor-pointer"
+                    className="w-full h-13 bg-slate-950 text-white rounded-xl font-black uppercase text-[11px] tracking-widest shadow-lg hover:bg-orange-500 disabled:bg-slate-100 disabled:text-slate-300 disabled:shadow-none transition-all active:scale-[0.98] cursor-pointer"
                   >
                     {tr("Seguinte: Métricas")}
                   </button>
@@ -474,7 +474,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                   <div className="space-y-4 text-left">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
-                        <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-2">
+                        <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-2">
                           {tr("Anos de Experiência")}
                         </label>
                         <input
@@ -494,7 +494,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                         />
                       </div>
                       <div className="space-y-1.5">
-                        <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-2">
+                        <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-2">
                           {tr("NIF (Fiscal)")}
                         </label>
                         <input
@@ -511,7 +511,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                         <FieldError show={!!touched.nif && !isValidNIF(formData.nif)} msg={tr("NIF inválido. Confirme os 9 dígitos.")} />
                       </div>
                       <div className="space-y-1.5">
-                        <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-2">
+                        <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-2">
                           {tr("Nome Fiscal")}
                         </label>
                         <input
@@ -529,12 +529,12 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                     </div>
 
                     <div className="space-y-3 pt-3 border-t border-slate-100">
-                      <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-2">
+                      <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-2">
                         {tr("Morada de Faturação Premium")}
                       </label>
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                         <div className="md:col-span-2 space-y-1.5">
-                          <label className="text-[8px] font-black text-slate-300 uppercase tracking-widest ml-2">
+                          <label className="text-[11px] font-black text-slate-300 uppercase tracking-widest ml-2">
                             {tr("Rua / Avenida")}
                           </label>
                           <input
@@ -550,7 +550,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                           />
                         </div>
                         <div className="space-y-1.5">
-                          <label className="text-[8px] font-black text-slate-300 uppercase tracking-widest ml-2">
+                          <label className="text-[11px] font-black text-slate-300 uppercase tracking-widest ml-2">
                             {tr("Nº / Porta")}
                           </label>
                           <input
@@ -569,7 +569,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
 
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                         <div className="space-y-1.5">
-                          <label className="text-[8px] font-black text-slate-300 uppercase tracking-widest ml-2">
+                          <label className="text-[11px] font-black text-slate-300 uppercase tracking-widest ml-2">
                             {tr("Andar / Apart.")}
                           </label>
                           <input
@@ -585,7 +585,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                           />
                         </div>
                         <div className="space-y-1.5">
-                          <label className="text-[8px] font-black text-slate-300 uppercase tracking-widest ml-2">
+                          <label className="text-[11px] font-black text-slate-300 uppercase tracking-widest ml-2">
                             {tr("Cód. Postal")}
                           </label>
                           <input
@@ -602,7 +602,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                           />
                         </div>
                         <div className="space-y-1.5">
-                          <label className="text-[8px] font-black text-slate-300 uppercase tracking-widest ml-2">
+                          <label className="text-[11px] font-black text-slate-300 uppercase tracking-widest ml-2">
                             {tr("Cidade")}
                           </label>
                           <div className="relative">
@@ -631,7 +631,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="text-[8px] font-black text-slate-300 uppercase tracking-widest ml-2">
+                        <label className="text-[11px] font-black text-slate-300 uppercase tracking-widest ml-2">
                           {tr("País")}
                         </label>
                         <input
@@ -658,7 +658,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                               <p className="text-[11px] font-black uppercase tracking-wider text-slate-900">
                                 Morada de Serviço & Faturação
                               </p>
-                              <p className="text-[10px] text-slate-500 font-medium leading-relaxed">
+                              <p className="text-[11px] text-slate-500 font-medium leading-relaxed">
                                 {tr("Deseja que os dados de faturação sejam os mesmos da sua morada de cozinha/serviço?")}
                               </p>
                             </div>
@@ -682,7 +682,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                                 zip_code: nextVal && formData.billing_zip ? formData.billing_zip : formData.zip_code,
                               });
                             }}
-                            className={`px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0 border ${
+                            className={`px-4 py-2 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0 border ${
                               formData.use_as_main_address
                                 ? "bg-slate-950 text-amber-400 border-amber-400/30 shadow-xs"
                                 : "bg-white text-slate-700 border-slate-300 hover:border-orange-400 hover:bg-orange-50/50"
@@ -710,7 +710,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                     </div>
 
                     <div className="space-y-1.5 pt-2">
-                      <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-2">
+                      <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-2">
                         {tr("Cidade Base")}
                       </label>
                       <div className="relative">
@@ -734,7 +734,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                     </div>
 
                     <div className="space-y-2 pt-2">
-                      <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-2">
+                      <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-2">
                         {tr("Diferenciais Operativos")}
                       </label>
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -772,7 +772,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                                   diferenciais: newDifs,
                                 });
                               }}
-                              className={`h-10 rounded-lg flex items-center justify-center gap-2 font-black text-[9px] uppercase tracking-widest transition-all border ${
+                              className={`h-10 rounded-lg flex items-center justify-center gap-2 font-black text-[11px] uppercase tracking-widest transition-all border ${
                                 isSelected
                                   ? "bg-slate-950 text-white border-slate-950 shadow-md scale-[1.02]"
                                   : "bg-white text-slate-400 border-slate-100 hover:border-slate-200 hover:bg-slate-50"
@@ -790,7 +790,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                   <div className="flex gap-4">
                     <button
                       onClick={() => setStep(1)}
-                      className="h-13 px-8 bg-white border border-slate-100 text-slate-400 rounded-xl font-black uppercase text-[10px] tracking-widest hover:bg-slate-50 transition-all cursor-pointer"
+                      className="h-13 px-8 bg-white border border-slate-100 text-slate-400 rounded-xl font-black uppercase text-[11px] tracking-widest hover:bg-slate-50 transition-all cursor-pointer"
                     >
                       {tr("Voltar")}
                     </button>
@@ -807,7 +807,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                         setStep(3);
                       }}
                       disabled={!isStepValid(2)}
-                      className="flex-1 h-13 bg-orange-500 text-white rounded-xl font-black uppercase text-[10px] tracking-widest shadow-lg hover:bg-slate-950 disabled:bg-slate-100 disabled:text-slate-300 disabled:shadow-none transition-all cursor-pointer"
+                      className="flex-1 h-13 bg-orange-500 text-white rounded-xl font-black uppercase text-[11px] tracking-widest shadow-lg hover:bg-slate-950 disabled:bg-slate-100 disabled:text-slate-300 disabled:shadow-none transition-all cursor-pointer"
                     >
                       {tr("Equipamento Profissional")}
                     </button>
@@ -883,7 +883,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                                 equipamento: newEquip,
                               });
                             }}
-                            className={`h-12 px-4 rounded-xl flex items-center gap-3 font-black text-[9px] uppercase tracking-widest transition-all border ${
+                            className={`h-12 px-4 rounded-xl flex items-center gap-3 font-black text-[11px] uppercase tracking-widest transition-all border ${
                               isSelected
                                 ? "bg-slate-950 text-white border-slate-950 shadow-md scale-[1.01]"
                                 : "bg-white text-slate-400 border-slate-100 hover:border-slate-200 hover:bg-slate-50"
@@ -904,13 +904,13 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                   <div className="flex gap-4">
                     <button
                       onClick={() => setStep(2)}
-                      className="h-13 px-8 bg-white border border-slate-100 text-slate-400 rounded-xl font-black uppercase text-[10px] tracking-widest hover:bg-slate-50 transition-all cursor-pointer"
+                      className="h-13 px-8 bg-white border border-slate-100 text-slate-400 rounded-xl font-black uppercase text-[11px] tracking-widest hover:bg-slate-50 transition-all cursor-pointer"
                     >
                       {tr("Voltar")}
                     </button>
                     <button
                       onClick={() => setStep(4)}
-                      className="flex-1 h-13 bg-slate-950 text-white rounded-xl font-black uppercase text-[10px] tracking-widest shadow-lg hover:bg-orange-500 transition-all cursor-pointer"
+                      className="flex-1 h-13 bg-slate-950 text-white rounded-xl font-black uppercase text-[11px] tracking-widest shadow-lg hover:bg-orange-500 transition-all cursor-pointer"
                     >
                       {tr("Identidade e Percurso")}
                     </button>
@@ -937,7 +937,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
 
                   <div className="space-y-4 text-left">
                     <div className="space-y-1.5">
-                      <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-2">
+                      <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-2">
                         {tr("Biografia Curta")}
                       </label>
                       <textarea
@@ -954,7 +954,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                     </div>
 
                     <div className="space-y-2">
-                      <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-2">
+                      <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-2">
                         {tr("Especialidades (Até 4)")}
                       </label>
                       <div className="flex flex-wrap gap-1.5">
@@ -986,7 +986,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                                   especialidades: newSpecs,
                                 });
                               }}
-                              className={`px-4 py-2 rounded-lg font-black text-[9px] uppercase tracking-widest transition-all border ${
+                              className={`px-4 py-2 rounded-lg font-black text-[11px] uppercase tracking-widest transition-all border ${
                                 isSelected
                                   ? "bg-orange-500 text-white border-orange-500 shadow-md scale-[1.02]"
                                   : "bg-white text-slate-400 border-slate-100 hover:border-slate-200 hover:bg-slate-50"
@@ -1000,7 +1000,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                     </div>
 
                     <div className="space-y-2">
-                      <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-2">
+                      <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-2">
                         {tr("Idiomas de Serviço")}
                       </label>
                       <div className="flex flex-wrap gap-1.5">
@@ -1022,7 +1022,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                                   : [...formData.idiomas, lang.id];
                                 setFormData({ ...formData, idiomas: newLangs });
                               }}
-                              className={`px-4 py-2 rounded-lg font-black text-[9px] uppercase tracking-widest transition-all border ${
+                              className={`px-4 py-2 rounded-lg font-black text-[11px] uppercase tracking-widest transition-all border ${
                                 isSelected
                                   ? "bg-slate-950 text-white border-slate-950 shadow-md scale-[1.02]"
                                   : "bg-white text-slate-400 border-slate-100 hover:border-slate-200 hover:bg-slate-50"
@@ -1039,13 +1039,13 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                   <div className="flex gap-4">
                     <button
                       onClick={() => setStep(3)}
-                      className="h-13 px-8 bg-white border border-slate-100 text-slate-400 rounded-xl font-black uppercase text-[10px] tracking-widest hover:bg-slate-50 transition-all cursor-pointer"
+                      className="h-13 px-8 bg-white border border-slate-100 text-slate-400 rounded-xl font-black uppercase text-[11px] tracking-widest hover:bg-slate-50 transition-all cursor-pointer"
                     >
                       {tr("Voltar")}
                     </button>
                     <button
                       onClick={() => setStep(5)}
-                      className="flex-1 h-13 bg-orange-500 text-white rounded-xl font-black uppercase text-[10px] tracking-widest shadow-lg hover:bg-slate-950 transition-all cursor-pointer"
+                      className="flex-1 h-13 bg-orange-500 text-white rounded-xl font-black uppercase text-[11px] tracking-widest shadow-lg hover:bg-slate-950 transition-all cursor-pointer"
                     >
                       Conformidade & Morada
                     </button>
@@ -1086,10 +1086,10 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                             <FileText size={14} />
                           </div>
                           <div>
-                            <p className="text-[10px] font-black uppercase tracking-wider text-slate-900">
+                            <p className="text-[11px] font-black uppercase tracking-wider text-slate-900">
                               {tr("Dados de Faturação")}
                             </p>
-                            <p className="text-[9px] text-slate-500 font-medium leading-relaxed">
+                            <p className="text-[11px] text-slate-500 font-medium leading-relaxed">
                               {tr("Deseja que os dados de faturação sejam os mesmos desta morada?")}
                             </p>
                           </div>
@@ -1122,7 +1122,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                               });
                             }
                           }}
-                          className={`px-3.5 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer shrink-0 border ${
+                          className={`px-3.5 py-1.5 rounded-lg text-[11px] font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer shrink-0 border ${
                             formData.use_as_main_address
                               ? "bg-slate-950 text-amber-400 border-amber-400/30 shadow-xs"
                               : "bg-white text-orange-600 border-orange-200 hover:bg-orange-50/50"
@@ -1138,7 +1138,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                       </div>
 
                       <div className="space-y-1">
-                        <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-2">
+                        <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-2">
                           {tr("Morada Principal da Cozinha")}
                         </label>
                         <input
@@ -1194,14 +1194,14 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                     {/* HACCP Section */}
                     <div className="p-4 bg-slate-50/50 border border-slate-100/50 rounded-xl flex flex-col md:flex-row items-center justify-between gap-4 group hover:bg-slate-100/50 transition-colors">
                       <div className="space-y-0.5">
-                        <h4 className="text-[10px] font-black text-slate-950 uppercase tracking-widest">
+                        <h4 className="text-[11px] font-black text-slate-950 uppercase tracking-widest">
                           {tr("Certificação HACCP")}
                         </h4>
-                        <p className="text-[9px] text-slate-400 italic">
+                        <p className="text-[11px] text-slate-400 italic">
                           {tr("O certificado de higiene e segurança é submetido no seu perfil, depois de criar a conta. A aprovação exige-o.")}
                         </p>
                       </div>
-                      <span className="px-4 py-2 rounded-lg bg-white border border-slate-100 text-[9px] font-black uppercase tracking-widest text-slate-500">
+                      <span className="px-4 py-2 rounded-lg bg-white border border-slate-100 text-[11px] font-black uppercase tracking-widest text-slate-500">
                         {tr("Submeta no seu perfil")}
                       </span>
                     </div>
@@ -1230,14 +1230,14 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                   <div className="flex gap-4">
                     <button
                       onClick={() => setStep(4)}
-                      className="h-13 px-8 bg-white border border-slate-100 text-slate-400 rounded-xl font-black uppercase text-[10px] tracking-widest hover:bg-slate-50 transition-all cursor-pointer"
+                      className="h-13 px-8 bg-white border border-slate-100 text-slate-400 rounded-xl font-black uppercase text-[11px] tracking-widest hover:bg-slate-50 transition-all cursor-pointer"
                     >
                       {tr("Voltar")}
                     </button>
                     <button
                       onClick={() => setShowConfirmModal(true)}
                       disabled={!isStepValid(5) || isSubmitting}
-                      className={`flex-1 h-13 rounded-xl font-black uppercase text-[10px] tracking-widest shadow-lg transition-all flex items-center justify-center gap-2.5 ${
+                      className={`flex-1 h-13 rounded-xl font-black uppercase text-[11px] tracking-widest shadow-lg transition-all flex items-center justify-center gap-2.5 ${
                         isStepValid(5) && !isSubmitting
                           ? "bg-slate-950 text-white hover:bg-orange-500 active:scale-[0.98] cursor-pointer"
                           : "bg-slate-100 text-slate-300 cursor-not-allowed"
@@ -1286,23 +1286,23 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
 
                 <div className="p-5 rounded-2xl bg-slate-50 border border-slate-100 text-xs font-bold text-slate-600 space-y-2.5">
                   <div className="flex justify-between">
-                    <span className="uppercase text-[9px] tracking-wider text-slate-400">{tr("Chef")}</span>
+                    <span className="uppercase text-[11px] tracking-wider text-slate-400">{tr("Chef")}</span>
                     <span className="text-slate-950">{formData.nome}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="uppercase text-[9px] tracking-wider text-slate-400">{tr("E-mail")}</span>
+                    <span className="uppercase text-[11px] tracking-wider text-slate-400">{tr("E-mail")}</span>
                     <span className="text-slate-950 text-right break-all">{formData.email}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="uppercase text-[9px] tracking-wider text-slate-400">{tr("Telefone")}</span>
+                    <span className="uppercase text-[11px] tracking-wider text-slate-400">{tr("Telefone")}</span>
                     <span className="text-slate-950">{formData.telefone}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="uppercase text-[9px] tracking-wider text-slate-400">{tr("Experiência")}</span>
+                    <span className="uppercase text-[11px] tracking-wider text-slate-400">{tr("Experiência")}</span>
                     <span className="text-slate-950">{formData.experiencia} {tr("Anos")}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="uppercase text-[9px] tracking-wider text-slate-400">{tr("Cidade")}</span>
+                    <span className="uppercase text-[11px] tracking-wider text-slate-400">{tr("Cidade")}</span>
                     <span className="text-slate-950">{formData.cidade}</span>
                   </div>
                 </div>
@@ -1311,7 +1311,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
               <div className="flex gap-4">
                 <button
                   onClick={() => setShowConfirmModal(false)}
-                  className="flex-1 h-14 rounded-2xl border border-slate-100 text-slate-400 font-black uppercase text-[10px] tracking-widest hover:bg-slate-50 transition-all cursor-pointer"
+                  className="flex-1 h-14 rounded-2xl border border-slate-100 text-slate-400 font-black uppercase text-[11px] tracking-widest hover:bg-slate-50 transition-all cursor-pointer"
                 >
                   {tr("Rever Dados")}
                 </button>
@@ -1320,7 +1320,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                     setShowConfirmModal(false);
                     await handleComplete();
                   }}
-                  className="flex-1 h-14 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-black uppercase text-[10px] tracking-widest transition-all shadow-xl shadow-orange-100 active:scale-95 cursor-pointer"
+                  className="flex-1 h-14 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-black uppercase text-[11px] tracking-widest transition-all shadow-xl shadow-orange-100 active:scale-95 cursor-pointer"
                 >
                   {tr("Confirmar e Submeter")}
                 </button>

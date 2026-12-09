@@ -108,7 +108,7 @@ const PayoutsCard: React.FC<{ onNotify?: (m: string, t: "success" | "error" | "i
               : tr("Configure a sua conta de recebimentos (Stripe) para receber os pagamentos dos serviços.")}
           </p>
         </div>
-        <span className={`shrink-0 text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full border ${ready ? "text-emerald-700 border-emerald-200 bg-emerald-50" : "text-amber-700 border-amber-200 bg-amber-50"}`}>
+        <span className={`shrink-0 text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full border ${ready ? "text-emerald-700 border-emerald-200 bg-emerald-50" : "text-amber-700 border-amber-200 bg-amber-50"}`}>
           {ready ? tr("Ativo") : status.connected ? tr("Por concluir") : tr("Não configurado")}
         </span>
       </div>
@@ -327,11 +327,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       <div className={`${embedded ? "hidden " : ""}flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-200/80 pb-5 sm:pb-6`}>
         <div className="space-y-1 min-w-0">
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-black text-orange-600 uppercase tracking-widest block">
+            <span className="text-[11px] font-black text-orange-600 uppercase tracking-widest block">
               {t("nav_settings")}
             </span>
             <span className="w-1 h-1 bg-slate-300 rounded-full" />
-            <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
+            <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
               {user.role === UserRole.COOK ? (t("settings.chef_profile") || tr("Perfil de Chef")) : (t("settings.client_account") || tr("Conta Cliente"))}
             </span>
           </div>
@@ -350,7 +350,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               initial={{ opacity: 0, y: -6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 text-emerald-700 rounded-full border border-emerald-200 text-[10px] font-bold uppercase tracking-wider shrink-0"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 text-emerald-700 rounded-full border border-emerald-200 text-[11px] font-bold uppercase tracking-wider shrink-0"
             >
               <Check size={12} className="text-emerald-600 stroke-[3]" />
               {t("common.auto_saved")}
@@ -378,7 +378,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 </p>
               </div>
             </div>
-            <span className="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-lg text-[10px] font-bold uppercase tracking-wider shrink-0">
+            <span className="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-lg text-[11px] font-bold uppercase tracking-wider shrink-0">
               {user.role === UserRole.COOK ? tr("Chef Verificado") : tr("Cliente Cookr")}
             </span>
           </div>
@@ -387,7 +387,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Nome */}
               <div className="space-y-1.5">
-                <label className="text-[10px] font-black uppercase tracking-wider text-slate-500 block">
+                <label className="text-[11px] font-black uppercase tracking-wider text-slate-500 block">
                   {t("auth.name")}
                 </label>
                 <input
@@ -403,10 +403,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               {/* Email (Readonly identity) */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-[10px] font-black uppercase tracking-wider text-slate-500 block">
+                  <label className="text-[11px] font-black uppercase tracking-wider text-slate-500 block">
                     {t("auth.email")}
                   </label>
-                  <span className="text-[9px] text-emerald-600 font-bold flex items-center gap-1">
+                  <span className="text-[11px] text-emerald-600 font-bold flex items-center gap-1">
                     <ShieldCheck size={11} /> {t("common.active")}
                   </span>
                 </div>
@@ -422,7 +422,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
               {/* Telefone */}
               <div className="space-y-1.5">
-                <label className="text-[10px] font-black uppercase tracking-wider text-slate-500 block">
+                <label className="text-[11px] font-black uppercase tracking-wider text-slate-500 block">
                   {t("auth.phone")}
                 </label>
                 <div className="relative">
@@ -441,7 +441,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
               {/* Membro desde / Estado */}
               <div className="space-y-1.5">
-                <label className="text-[10px] font-black uppercase tracking-wider text-slate-500 block">
+                <label className="text-[11px] font-black uppercase tracking-wider text-slate-500 block">
                   {t("common.status")}
                 </label>
                 <div className="px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs flex items-center justify-between">
@@ -449,7 +449,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                     <span className="w-2 h-2 rounded-full bg-emerald-500" />
                     {t("common.active")}
                   </span>
-                  <span className="text-[10px] text-slate-400 font-mono">
+                  <span className="text-[11px] text-slate-400 font-mono">
                     {tr("ID:")} {user.id ? user.id.slice(0, 8) : "—"}
                   </span>
                 </div>
@@ -495,7 +495,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Nome Fiscal */}
               <div className="space-y-1.5">
-                <label className="text-[10px] font-black uppercase tracking-wider text-slate-500 block">
+                <label className="text-[11px] font-black uppercase tracking-wider text-slate-500 block">
                   {tr("Nome Fiscal / Razão Social")}
                 </label>
                 <div className="relative">
@@ -514,7 +514,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
               {/* NIF */}
               <div className="space-y-1.5">
-                <label className="text-[10px] font-black uppercase tracking-wider text-slate-500 block">
+                <label className="text-[11px] font-black uppercase tracking-wider text-slate-500 block">
                   {tr("NIF (Número de Identificação Fiscal)")}
                 </label>
                 <div className="relative">
@@ -536,24 +536,24 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               {user.role === UserRole.COOK ? (
                 <>
                   <div className="space-y-1.5 sm:col-span-2">
-                    <label className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 block">{tr("Morada de Faturação")}</label>
+                    <label className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">{tr("Morada de Faturação")}</label>
                     <input type="text" value={billingAddress} onChange={(e) => setBillingAddress(e.target.value)} placeholder={tr("Rua, número e andar")}
                       className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500/30 transition-all font-medium" />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 block">{tr("Cidade")}</label>
+                    <label className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">{tr("Cidade")}</label>
                     <input type="text" value={billingCity} onChange={(e) => setBillingCity(e.target.value)} placeholder={tr("Ex: Lisboa")}
                       className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500/30 transition-all font-medium" />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 block">{tr("Código Postal")}</label>
+                    <label className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">{tr("Código Postal")}</label>
                     <input type="text" inputMode="numeric" value={billingZip} onChange={(e) => setBillingZip(formatPostalCode(e.target.value))} placeholder="1000-001" maxLength={8}
                       className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500/30 transition-all font-medium font-mono" />
                   </div>
                 </>
               ) : (
                 <div className="space-y-1.5 sm:col-span-2">
-                  <label className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 block">
+                  <label className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 block">
                     {tr("Morada de Faturação")}
                   </label>
                   {(user.addresses || []).length > 0 ? (
@@ -584,7 +584,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
               {/* IBAN */}
               <div className="space-y-1.5 sm:col-span-2">
-                <label className="text-[10px] font-black uppercase tracking-wider text-slate-500 block">
+                <label className="text-[11px] font-black uppercase tracking-wider text-slate-500 block">
                   {tr("IBAN (Para Reembolsos ou Repartição de Conta)")}
                 </label>
                 <div className="relative">
@@ -650,7 +650,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <div className="space-y-6 pt-1">
             {/* CATEGORIA A: RESERVAS */}
             <div className="space-y-3">
-              <h3 className="text-[10px] font-black uppercase tracking-wider text-orange-600 border-b border-slate-100 pb-1.5 flex items-center gap-1.5">
+              <h3 className="text-[11px] font-black uppercase tracking-wider text-orange-600 border-b border-slate-100 pb-1.5 flex items-center gap-1.5">
                 <Calendar size={13} />
                 {tr("Reservas")}
               </h3>
@@ -692,7 +692,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
             {/* CATEGORIA B: MENSAGENS */}
             <div className="space-y-3">
-              <h3 className="text-[10px] font-black uppercase tracking-wider text-orange-600 border-b border-slate-100 pb-1.5 flex items-center gap-1.5">
+              <h3 className="text-[11px] font-black uppercase tracking-wider text-orange-600 border-b border-slate-100 pb-1.5 flex items-center gap-1.5">
                 <MessageSquare size={13} />
                 {tr("Mensagens")}
               </h3>
@@ -716,7 +716,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
             {/* CATEGORIA C: CONTA */}
             <div className="space-y-3">
-              <h3 className="text-[10px] font-black uppercase tracking-wider text-orange-600 border-b border-slate-100 pb-1.5 flex items-center gap-1.5">
+              <h3 className="text-[11px] font-black uppercase tracking-wider text-orange-600 border-b border-slate-100 pb-1.5 flex items-center gap-1.5">
                 <Shield size={13} />
                 {tr("Conta")}
               </h3>
@@ -740,7 +740,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
             {/* CATEGORIA D: COMUNICAÇÕES */}
             <div className="space-y-3">
-              <h3 className="text-[10px] font-black uppercase tracking-wider text-orange-600 border-b border-slate-100 pb-1.5 flex items-center gap-1.5">
+              <h3 className="text-[11px] font-black uppercase tracking-wider text-orange-600 border-b border-slate-100 pb-1.5 flex items-center gap-1.5">
                 <Megaphone size={13} />
                 {tr("Comunicações")}
               </h3>
@@ -789,7 +789,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="flex items-center gap-2.5 shrink-0">
                   {hasPushPermission ? (
                     <div className="flex items-center gap-2">
-                      <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200/80 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                      <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200/80 rounded-full text-[11px] font-bold uppercase tracking-wider">
                         <Check size={11} className="text-emerald-600 stroke-[3]" />
                         {tr("Ativo neste dispositivo")}
                       </span>

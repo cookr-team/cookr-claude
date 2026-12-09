@@ -17,7 +17,7 @@ const PrivacyPolicy: React.FC<{ onBack: () => void }> = ({ onBack }) => {
             <div className="w-10 h-10 rounded-full border border-slate-100 flex items-center justify-center group-hover:bg-slate-950 group-hover:text-white transition-all duration-500">
               <ICONS.ArrowLeft size={18} />
             </div>
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] font-sans">
+            <span className="text-[11px] font-black uppercase tracking-[0.2em] font-sans">
               {tr("Voltar")}
             </span>
           </button>
@@ -40,7 +40,7 @@ const PrivacyPolicy: React.FC<{ onBack: () => void }> = ({ onBack }) => {
               <span className="italic font-normal">{tr("Privacidade.")}</span>
             </h2>
             <div className="flex flex-col items-center gap-4">
-              <p className="text-[10px] font-black uppercase tracking-[0.3em] text-orange-600 font-sans">
+              <p className="text-[11px] font-black uppercase tracking-[0.3em] text-orange-600 font-sans">
                 {tr("Cookr · Elite Gastronómica")}
               </p>
               <p className="text-xs text-slate-400 font-sans uppercase tracking-widest">
@@ -150,7 +150,7 @@ const PrivacyPolicy: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-6">
                         <div className="p-8 bg-white border border-slate-100 rounded-3xl space-y-3">
                           <ICONS.Link size={20} className="text-orange-500" />
-                          <h4 className="font-sans uppercase text-[10px] font-black tracking-widest">
+                          <h4 className="font-sans uppercase text-[11px] font-black tracking-widest">
                             {tr("Conectividade")}
                           </h4>
                           <p className="text-sm text-slate-500 font-light">
@@ -159,7 +159,7 @@ const PrivacyPolicy: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                         </div>
                         <div className="p-8 bg-white border border-slate-100 rounded-3xl space-y-3">
                           <ICONS.Star size={20} className="text-orange-500" />
-                          <h4 className="font-sans uppercase text-[10px] font-black tracking-widest">
+                          <h4 className="font-sans uppercase text-[11px] font-black tracking-widest">
                             {tr("Personalização")}
                           </h4>
                           <p className="text-sm text-slate-500 font-light">
@@ -171,7 +171,7 @@ const PrivacyPolicy: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                             size={20}
                             className="text-orange-500"
                           />
-                          <h4 className="font-sans uppercase text-[10px] font-black tracking-widest">
+                          <h4 className="font-sans uppercase text-[11px] font-black tracking-widest">
                             {tr("Segurança")}
                           </h4>
                           <p className="text-sm text-slate-500 font-light">
@@ -183,7 +183,7 @@ const PrivacyPolicy: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                             size={20}
                             className="text-orange-500"
                           />
-                          <h4 className="font-sans uppercase text-[10px] font-black tracking-widest">
+                          <h4 className="font-sans uppercase text-[11px] font-black tracking-widest">
                             {tr("Melhoria Contínua")}
                           </h4>
                           <p className="text-sm text-slate-500 font-light">
@@ -319,14 +319,14 @@ const PrivacyPolicy: React.FC<{ onBack: () => void }> = ({ onBack }) => {
               <div className="w-12 h-12 bg-slate-950 text-white rounded-2xl flex items-center justify-center mb-4">
                 <ICONS.ChefHat size={24} />
               </div>
-              <p className="text-[10px] font-black uppercase tracking-[0.5em] text-slate-950">
+              <p className="text-[11px] font-black uppercase tracking-[0.5em] text-slate-950">
                 {tr("Luxury Cookr")}
               </p>
               <p className="text-xs text-slate-400 uppercase tracking-widest">
                 {tr("Experiências Gastronómicas de Elite")}
               </p>
             </div>
-            <p className="text-[10px] text-slate-300 uppercase tracking-widest">
+            <p className="text-[11px] text-slate-300 uppercase tracking-widest">
               {tr("© 2026 LUXURY COOKR · Todos os direitos reservados")}
             </p>
           </footer>
