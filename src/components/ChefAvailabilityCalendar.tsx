@@ -108,7 +108,7 @@ const ChefAvailabilityCalendar: React.FC<ChefAvailabilityCalendarProps> = ({
           <h3 className="text-sm font-bold text-slate-950 uppercase tracking-tight">
             {getLangText(language, { pt: "Sem datas agendadas.", en: "No dates scheduled.", fr: "Aucune date programmée.", es: "Sin fechas programadas." })}
           </h3>
-          <p className="text-[9px] font-medium text-slate-400 max-w-[180px] mx-auto leading-relaxed">
+          <p className="text-[11px] font-medium text-slate-400 max-w-[180px] mx-auto leading-relaxed">
             {getLangText(language, {
               pt: "Este chef ainda não definiu a sua agenda de rituais para os próximos tempos.",
               en: "This chef has not yet scheduled experiences for the upcoming dates.",
@@ -210,13 +210,13 @@ const ChefAvailabilityCalendar: React.FC<ChefAvailabilityCalendarProps> = ({
       <div className="p-3 bg-slate-50 border-t border-slate-100 flex items-center gap-3">
         <div className="flex items-center gap-1.5">
           <div className="w-1.5 h-1.5 bg-orange-500 rounded-full" />
-          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+          <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
             {t("common.active")}
           </span>
         </div>
         <div className="flex items-center gap-1.5">
           <div className="w-1.5 h-1.5 bg-slate-100 border border-slate-200 rounded-full" />
-          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+          <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
             {t("common.inactive")}
           </span>
         </div>

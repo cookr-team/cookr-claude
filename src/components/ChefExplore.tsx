@@ -369,7 +369,7 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
               <ICONS.ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform text-orange-500" />
               {tr("Voltar ao Mercado")}
             </button>
-            <span className="text-[10px] font-mono tracking-wider text-slate-500 uppercase">
+            <span className="text-[11px] font-mono tracking-wider text-slate-500 uppercase">
               {tr("Leitura de 4 Min")}
             </span>
           </div>
@@ -378,11 +378,11 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
           <article className="bg-[#11141D] border border-gray-800 rounded-2xl p-6 md:p-10 space-y-6 shadow-2xl text-left">
             <div className="space-y-3">
               <div className="flex items-center gap-2">
-                <span className="text-orange-500 font-extrabold tracking-widest text-[10px] sm:text-xs uppercase">
+                <span className="text-orange-500 font-extrabold tracking-widest text-[11px] sm:text-xs uppercase">
                   {tr("DICA DO MÊS")}
                 </span>
                 <span className="w-1.5 h-1.5 rounded-full bg-orange-500" />
-                <span className="text-slate-500 text-[10px] sm:text-xs font-medium">{tr("Verão 2026")}</span>
+                <span className="text-slate-500 text-[11px] sm:text-xs font-medium">{tr("Verão 2026")}</span>
               </div>
               <h1 className="text-2xl md:text-4xl font-black text-white tracking-tight leading-tight">
                 {tr("Como Otimizar o seu Menu para o Verão")}
@@ -449,7 +449,7 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
                 <h3 className="text-xs font-black uppercase tracking-wider text-slate-400">
                   {tr("Recursos Essenciais Cookr")}
                 </h3>
-                <p className="text-[10px] text-slate-500">
+                <p className="text-[11px] text-slate-500">
                   {tr("Aceda rapidamente aos manuais operacionais e guias legais no decorrer da sua atividade na plataforma.")}
                 </p>
               </div>
@@ -466,7 +466,7 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
                     <h4 className="text-xs font-bold text-white uppercase tracking-wider">
                       {tr("Guia de Faturação")}
                     </h4>
-                    <p className="text-[9px] text-slate-400 truncate">
+                    <p className="text-[11px] text-slate-400 truncate">
                       {tr("Instruções legais, preenchimento e IVA.")}
                     </p>
                   </div>
@@ -483,7 +483,7 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
                     <h4 className="text-xs font-bold text-white uppercase tracking-wider">
                       Higiene & Segurança
                     </h4>
-                    <p className="text-[9px] text-slate-400 truncate">
+                    <p className="text-[11px] text-slate-400 truncate">
                       {tr("Protocolo HACCP e regras de desinfeção.")}
                     </p>
                   </div>
@@ -509,7 +509,7 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
                 </div>
                 <div>
                   <h3 className="text-sm font-extrabold uppercase tracking-widest text-white">{tr("Guia de Faturação Cookr")}</h3>
-                  <p className="text-[8px] uppercase font-black text-slate-500 tracking-wider">{tr("Manual de Conformidade Fiscal")}</p>
+                  <p className="text-[11px] uppercase font-black text-slate-500 tracking-wider">{tr("Manual de Conformidade Fiscal")}</p>
                 </div>
               </div>
               <div className="space-y-4 text-xs text-slate-300 leading-relaxed max-h-[60vh] overflow-y-auto pr-2 scrollbar-hide">
@@ -522,13 +522,13 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
                   <li><strong>{tr("Retenção na Fonte:")}</strong> {tr("Atente se a sua situação profissional requer retenção de IRS à taxa aplicável (geralmente dispensada para volumes inferiores a 12.500€).")}</li>
                   <li><strong>{tr("Comissionamento Cookr:")}</strong> {tr("A Cookr emite mensalmente uma fatura eletrónica de prestação de serviços tecnológicos referente à taxa de serviço / comissão retida. Esta fatura serve de registo de despesa profissional para a sua contabilidade.")}</li>
                 </ul>
-                <p className="text-[10px] text-slate-500 italic">
+                <p className="text-[11px] text-slate-500 italic">
                   {tr("Nota: Este artigo serve de referência rápida informativa e não dispensa a consulta de um contabilista certificado ou da Autoridade Tributária.")}
                 </p>
               </div>
               <button
                 onClick={() => setShowBillingModal(false)}
-                className="w-full py-2 bg-orange-500 hover:bg-orange-600 font-bold uppercase tracking-widest text-[10px] text-white rounded-lg transition-colors cursor-pointer"
+                className="w-full py-2 bg-orange-500 hover:bg-orange-600 font-bold uppercase tracking-widest text-[11px] text-white rounded-lg transition-colors cursor-pointer"
               >
                 {tr("Fechar Manual")}
               </button>
@@ -551,7 +551,7 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
                 </div>
                 <div>
                   <h3 className="text-sm font-extrabold uppercase tracking-widest text-white">Segurança & HACCP</h3>
-                  <p className="text-[8px] uppercase font-black text-slate-500 tracking-wider">{tr("Protocolo Sanitário de Rituais")}</p>
+                  <p className="text-[11px] uppercase font-black text-slate-500 tracking-wider">{tr("Protocolo Sanitário de Rituais")}</p>
                 </div>
               </div>
               <div className="space-y-4 text-xs text-slate-300 leading-relaxed max-h-[60vh] overflow-y-auto pr-2 scrollbar-hide">
@@ -564,13 +564,13 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
                   <li><strong>{tr("Prevenção da Contaminação Cruzada:")}</strong> {tr("Utilize tábuas e utensílios codificados por cores (por exemplo: verde para hortícolas, vermelho para carne crua, azul para peixe cru) e nunca misture ingredientes prontos a consumir com alimentos crus.")}</li>
                   <li><strong>{tr("Temperatura de Confeção:")}</strong> {tr("Assegure que as proteínas quentes atingem o ponto térmico de pasteurização no centro (mínimo de 75°C por 15 segundos) para neutralizar agentes patogénicos.")}</li>
                 </ul>
-                <p className="text-[10px] text-slate-500 italic">
+                <p className="text-[11px] text-slate-500 italic">
                   {tr("A conformidade absoluta com esta norma é o melhor escudo de proteção jurídica do Chef e garantia de integridade da saúde dos comensais.")}
                 </p>
               </div>
               <button
                 onClick={() => setShowHygieneModal(false)}
-                className="w-full py-2 bg-orange-500 hover:bg-orange-600 font-bold uppercase tracking-widest text-[10px] text-white rounded-lg transition-colors cursor-pointer"
+                className="w-full py-2 bg-orange-500 hover:bg-orange-600 font-bold uppercase tracking-widest text-[11px] text-white rounded-lg transition-colors cursor-pointer"
               >
                 {tr("Fechar Manual")}
               </button>
@@ -585,14 +585,14 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
     <div className="max-w-4xl mx-auto space-y-5 md:space-y-6 pb-6 pt-3 md:pt-4 px-4 md:px-6 animate-in fade-in duration-500">
       <header className="text-left space-y-1">
         <div className="flex items-center gap-1.5">
-          <span className="px-2 py-0.5 bg-orange-500 text-white text-[7.5px] font-bold uppercase rounded tracking-wider">
+          <span className="px-2 py-0.5 bg-orange-500 text-white text-[11px] font-bold uppercase rounded tracking-wider">
             {tr("Market Insights")}
           </span>
         </div>
         <h1 className="text-xl md:text-2xl font-extrabold text-slate-950 tracking-tight uppercase leading-none">
           {tr("Explorar")} <span className="text-orange-500">{tr("Mercado.")}</span>
         </h1>
-        <p className="text-[7.5px] md:text-[8.5px] font-bold text-slate-400 uppercase tracking-widest ml-0.5">
+        <p className="text-[11px] md:text-[11px] font-bold text-slate-400 uppercase tracking-widest ml-0.5">
           Tendências & Insights da Comunidade Cookr
         </p>
       </header>
@@ -612,10 +612,10 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
                   <trend.icon size={16} />
                 </div>
                 <div className="flex flex-col items-end">
-                  <span className="text-[10px] font-extrabold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-0.5">
-                    <span className="text-[10px]">↗</span> {trend.growth}
+                  <span className="text-[11px] font-extrabold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-0.5">
+                    <span className="text-[11px]">↗</span> {trend.growth}
                   </span>
-                  <span className="text-[6.5px] md:text-[7px] font-extrabold text-slate-400 uppercase tracking-widest mt-1">
+                  <span className="text-[11px] md:text-[11px] font-extrabold text-slate-400 uppercase tracking-widest mt-1">
                     {tr("Em")} {currentMonthName}
                   </span>
                 </div>
@@ -623,13 +623,13 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
               <h3 className="text-xs font-bold text-slate-900 uppercase tracking-tight leading-tight">
                 {tr(trend.title as any) as any}
               </h3>
-              <p className="text-[7.5px] font-mono font-bold text-slate-400 uppercase tracking-wider mt-0.5">
+              <p className="text-[11px] font-mono font-bold text-slate-400 uppercase tracking-wider mt-0.5">
                 {trend.count} {trend.count === 1 ? tr("prato ativo") : tr("pratos ativos")}
               </p>
               <div className="h-[1.5px] w-6 bg-orange-500 mt-1.5 rounded-full group-hover:w-10 transition-all duration-300" />
             </div>
             {/* Real-time Dynamic Market Insight description */}
-            <p className="text-[8.5px] text-slate-500 leading-normal mt-3 pt-2.5 border-t border-slate-100 italic transition-colors group-hover:text-slate-700">
+            <p className="text-[11px] text-slate-500 leading-normal mt-3 pt-2.5 border-t border-slate-100 italic transition-colors group-hover:text-slate-700">
               {tr(trend.desc as any) as any}
             </p>
           </div>
@@ -646,7 +646,7 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
             </h3>
             <button 
               onClick={() => onViewAllChefs && onViewAllChefs()}
-              className="text-[7.5px] md:text-[8px] font-bold uppercase text-orange-500 tracking-wider hover:underline cursor-pointer"
+              className="text-[11px] md:text-[11px] font-bold uppercase text-orange-500 tracking-wider hover:underline cursor-pointer"
             >
               {tr("Ver Todos")}
             </button>
@@ -676,7 +676,7 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
                   <h4 className="font-bold text-slate-950 uppercase text-xs truncate flex items-center gap-1.5">
                     {cook.nome}
                   </h4>
-                  <p className="text-[10px] font-medium text-slate-500 line-clamp-1 leading-relaxed mt-0.5">
+                  <p className="text-[11px] font-medium text-slate-500 line-clamp-1 leading-relaxed mt-0.5">
                     {cook.bio}
                   </p>
                   <div className="flex items-center gap-3 mt-1.5 flex-wrap">
@@ -686,7 +686,7 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
                         className="text-orange-500"
                         fill="currentColor"
                       />
-                      <span className="text-[9px] font-bold text-slate-900">
+                      <span className="text-[11px] font-bold text-slate-900">
                         {cook.rating}
                       </span>
                     </div>
@@ -695,7 +695,7 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
                         size={10}
                         className="text-orange-500"
                       />
-                      <span className="text-[9px] font-bold text-slate-450 uppercase tracking-wider">
+                      <span className="text-[11px] font-bold text-slate-450 uppercase tracking-wider">
                         {cook.orders}
                       </span>
                     </div>
@@ -704,7 +704,7 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
                         size={10}
                         className="text-slate-400"
                       />
-                      <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">
+                      <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
                         {cook.location}
                       </span>
                     </div>
@@ -726,19 +726,19 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
           <div className="bg-slate-950 p-4 rounded-xl text-left space-y-4 relative overflow-hidden">
             <div className="absolute top-0 right-0 w-24 h-24 bg-orange-500/5 rounded-full -mr-12 -mt-12 blur-xl" />
             <div className="space-y-1 relative z-10">
-              <p className="text-[7px] font-bold text-orange-400 uppercase tracking-wider">
+              <p className="text-[11px] font-bold text-orange-400 uppercase tracking-wider">
                 {tr("Dica do Mês")}
               </p>
               <h4 className="text-xs font-bold text-white uppercase tracking-tight">
                 {tr("Como otimizar o seu menu para o Verão.")}
               </h4>
-              <p className="text-[9px] font-medium text-white/40 leading-relaxed">
+              <p className="text-[11px] font-medium text-white/40 leading-relaxed">
                 {tr("Descubra quais os ingredientes que os clientes mais procuram nesta estação.")}
               </p>
             </div>
             <button 
               onClick={() => setShowArticle(true)}
-              className="w-full py-2 bg-white text-slate-950 hover:bg-orange-500 hover:text-white rounded-lg font-bold text-[8px] uppercase tracking-wider transition-all relative z-10 cursor-pointer"
+              className="w-full py-2 bg-white text-slate-950 hover:bg-orange-500 hover:text-white rounded-lg font-bold text-[11px] uppercase tracking-wider transition-all relative z-10 cursor-pointer"
             >
               {tr("Ler Artigo")}
             </button>
@@ -751,7 +751,7 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
                 <div className="w-6 h-6 bg-white/5 rounded flex items-center justify-center text-white group-hover:bg-orange-500 transition-all">
                   <ICONS.CreditCard size={10} />
                 </div>
-                <span className="text-[8px] font-bold text-white/60 uppercase tracking-wider group-hover:text-white transition-all">
+                <span className="text-[11px] font-bold text-white/60 uppercase tracking-wider group-hover:text-white transition-all">
                   {tr("Guia de Faturação")}
                 </span>
               </div>
@@ -762,7 +762,7 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
                 <div className="w-6 h-6 bg-white/5 rounded flex items-center justify-center text-white group-hover:bg-orange-500 transition-all">
                   <ICONS.ChefHat size={10} />
                 </div>
-                <span className="text-[8px] font-bold text-white/60 uppercase tracking-wider group-hover:text-white transition-all">
+                <span className="text-[11px] font-bold text-white/60 uppercase tracking-wider group-hover:text-white transition-all">
                   Higiene & Segurança
                 </span>
               </div>

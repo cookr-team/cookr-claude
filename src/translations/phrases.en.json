@@ -1818,5 +1818,17 @@
 "Japonesa": "Japanese",
 "Mediterrânea": "Mediterranean",
 "Indiana": "Indian",
-"Tailandesa": "Thai"
+"Tailandesa": "Thai",
+"pedido": "order",
+"pedidos": "orders",
+"Ação concluída": "Action completed",
+"Bem-vindo à Cookr": "Welcome to Cookr",
+"Atenção necessária": "Attention required",
+"Informação de sistema": "System information",
+"Reserva cancelada": "Booking cancelled",
+"Sessão Iniciada": "Signed in",
+"Cancelamento": "Cancellation",
+"Últimos 30 Dias": "Last 30 Days",
+"Este Ano": "This Year",
+"Intervalo Customizado": "Custom Range"
 }

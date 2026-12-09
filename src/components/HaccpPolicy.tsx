@@ -57,7 +57,7 @@ const HaccpPolicy: React.FC<{ onBack: () => void }> = ({ onBack }) => {
             <div className="w-10 h-10 rounded-full border border-slate-100 flex items-center justify-center group-hover:bg-slate-950 group-hover:text-white transition-all duration-500">
               <ICONS.ArrowLeft size={18} />
             </div>
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] font-sans">
+            <span className="text-[11px] font-black uppercase tracking-[0.2em] font-sans">
               {getLangText(language, { pt: "Voltar", es: "Volver", en: "Back", fr: "Retour" })}
             </span>
           </button>
@@ -130,7 +130,7 @@ const HaccpPolicy: React.FC<{ onBack: () => void }> = ({ onBack }) => {
               <div className="w-12 h-12 bg-slate-950 text-white rounded-2xl flex items-center justify-center mb-4">
                 <ICONS.ChefHat size={24} />
               </div>
-              <p className="text-[10px] font-black uppercase tracking-[0.5em] text-slate-950">
+              <p className="text-[11px] font-black uppercase tracking-[0.5em] text-slate-950">
                 {tr("Luxury Cookr")}
               </p>
               <p className="text-xs text-slate-400 uppercase tracking-widest">
@@ -142,7 +142,7 @@ const HaccpPolicy: React.FC<{ onBack: () => void }> = ({ onBack }) => {
                 })}
               </p>
             </div>
-            <p className="text-[10px] text-slate-300 uppercase tracking-widest">
+            <p className="text-[11px] text-slate-300 uppercase tracking-widest">
               {tr("© 2026 LUXURY COOKR ·")} {getLangText(language, {
                 pt: "Todos os direitos reservados",
                 es: "Todos los derechos reservados",

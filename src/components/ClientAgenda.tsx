@@ -56,22 +56,22 @@ const UpcomingBookingCard: React.FC<UpcomingBookingCardProps> = React.memo(({
       case BookingStatus.IN_PROGRESS:
         return {
           label: getLangText(language, { pt: "Em Preparação", es: "En Preparación", en: "In Preparation", fr: "En Préparation" }),
-          classes: "bg-slate-950 text-white shadow-sm font-black text-[8px] md:text-[9px] uppercase tracking-wider px-2 md:px-2.5 py-0.5 rounded-md"
+          classes: "bg-slate-950 text-white shadow-sm font-black text-[11px] md:text-[11px] uppercase tracking-wider px-2 md:px-2.5 py-0.5 rounded-md"
         };
       case BookingStatus.RESCHEDULE_REQUESTED:
         return {
           label: getLangText(language, { pt: "Reagendamento Solicitado", es: "Reagendamiento Solicitado", en: "Reschedule Requested", fr: "Report Demandé" }),
-          classes: "bg-amber-500 text-slate-950 shadow-sm font-black text-[8px] md:text-[9px] uppercase tracking-wider px-2 md:px-2.5 py-0.5 rounded-md animate-pulse"
+          classes: "bg-amber-500 text-slate-950 shadow-sm font-black text-[11px] md:text-[11px] uppercase tracking-wider px-2 md:px-2.5 py-0.5 rounded-md animate-pulse"
         };
       case BookingStatus.ACCEPTED:
         return {
           label: getLangText(language, { pt: "Confirmado", es: "Confirmado", en: "Confirmed", fr: "Confirmé" }),
-          classes: "bg-emerald-500/10 text-emerald-700 border border-emerald-500/20 font-black text-[8px] md:text-[9px] uppercase tracking-wider px-2 md:px-2.5 py-0.5 rounded-md"
+          classes: "bg-emerald-500/10 text-emerald-700 border border-emerald-500/20 font-black text-[11px] md:text-[11px] uppercase tracking-wider px-2 md:px-2.5 py-0.5 rounded-md"
         };
       default:
         return {
           label: b.status,
-          classes: "bg-orange-500 text-white font-black text-[8px] md:text-[9px] uppercase tracking-wider px-2 md:px-2.5 py-0.5 rounded-md shadow-sm"
+          classes: "bg-orange-500 text-white font-black text-[11px] md:text-[11px] uppercase tracking-wider px-2 md:px-2.5 py-0.5 rounded-md shadow-sm"
         };
     }
   }, [b.status, language]);
@@ -95,13 +95,13 @@ const UpcomingBookingCard: React.FC<UpcomingBookingCardProps> = React.memo(({
           </span>
 
           {isToday && (
-            <div className="flex items-center gap-1 bg-orange-500/10 text-orange-600 border border-orange-500/20 rounded-md px-2.5 py-0.5 text-[9px] font-black tracking-widest animate-pulse">
+            <div className="flex items-center gap-1 bg-orange-500/10 text-orange-600 border border-orange-500/20 rounded-md px-2.5 py-0.5 text-[11px] font-black tracking-widest animate-pulse">
               <span className="w-1 h-1 rounded-full bg-orange-500 animate-ping" />
               <span>{getLangText(language, { pt: "HOJE", es: "HOY", en: "TODAY", fr: "AUJOURD'HUI" })}</span>
             </div>
           )}
 
-          <div className="flex items-center gap-1 bg-slate-50 text-slate-500 border border-slate-100 rounded-md px-2.5 py-0.5 text-[9px] font-semibold">
+          <div className="flex items-center gap-1 bg-slate-50 text-slate-500 border border-slate-100 rounded-md px-2.5 py-0.5 text-[11px] font-semibold">
             <ICONS.Calendar size={10} className="text-slate-400 shrink-0" />
             <span>
               {b.status === BookingStatus.RESCHEDULE_REQUESTED ? (
@@ -132,17 +132,17 @@ const UpcomingBookingCard: React.FC<UpcomingBookingCardProps> = React.memo(({
                     alt={tr("Chef avatar")}
                   />
                 ) : (
-                  <span className="text-white font-extrabold text-[8px]">
+                  <span className="text-white font-extrabold text-[11px]">
                     {(b.cookName || "C").charAt(0).toUpperCase()}
                   </span>
                 );
               })()}
             </div>
-            <p className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">
+            <p className="text-[11px] font-bold text-slate-500 uppercase tracking-widest">
               {tr("Chef")} {b.cookName}
             </p>
             <span className="w-1 h-1 rounded-full bg-slate-300" />
-            <span className="text-[8px] font-bold text-slate-400 uppercase tracking-widest italic">
+            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest italic">
               {getLangText(language, { pt: "Autor do Conceito", es: "Autor del Concepto", en: "Concept Author", fr: "Auteur du Concept" })}
             </span>
           </div>
@@ -151,15 +151,15 @@ const UpcomingBookingCard: React.FC<UpcomingBookingCardProps> = React.memo(({
         <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
           <div className="flex items-center gap-1 px-2 py-0.5 bg-slate-50/80 border border-slate-100 rounded-md">
             <ICONS.MapPin size={10} className="text-slate-400 shrink-0" />
-            <span className="text-[9px] font-medium text-slate-600 truncate max-w-[150px] md:max-w-[220px]">
+            <span className="text-[11px] font-medium text-slate-600 truncate max-w-[150px] md:max-w-[220px]">
               {b.morada}
             </span>
           </div>
 
           {b.service_pin && (b.status === BookingStatus.ACCEPTED || b.status === BookingStatus.IN_PROGRESS) && (
             <div className="flex items-center gap-1 px-2 py-0.5 bg-emerald-500/5 border border-emerald-500/10 rounded-md text-emerald-700">
-              <span className="text-[8px] font-black uppercase tracking-wider text-emerald-600">{tr("PIN:")}</span>
-              <span className="text-[9px] font-mono font-black tracking-widest">{b.service_pin}</span>
+              <span className="text-[11px] font-black uppercase tracking-wider text-emerald-600">{tr("PIN:")}</span>
+              <span className="text-[11px] font-mono font-black tracking-widest">{b.service_pin}</span>
             </div>
           )}
         </div>
@@ -167,7 +167,7 @@ const UpcomingBookingCard: React.FC<UpcomingBookingCardProps> = React.memo(({
 
       <div className="flex flex-col sm:flex-row md:flex-col items-start sm:items-center md:items-end justify-between w-full md:w-auto gap-4 shrink-0 pt-4 md:pt-0 border-t md:border-t-0 border-slate-100/60">
         <div className="text-left md:text-right space-y-0.5">
-          <p className="text-[8px] font-black text-slate-400 uppercase tracking-widest">
+          <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest">
             {getLangText(language, { pt: "Valor Total", es: "Valor Total", en: "Total Price", fr: "Montant Total" })}
           </p>
           <p className="text-base md:text-lg font-black text-slate-950 tracking-tight leading-none">
@@ -180,13 +180,13 @@ const UpcomingBookingCard: React.FC<UpcomingBookingCardProps> = React.memo(({
             <>
               <button
                 onClick={() => onAcceptReschedule(b)}
-                className="h-9 px-3.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-extrabold text-[10px] uppercase tracking-wider transition-all shadow-sm cursor-pointer whitespace-nowrap"
+                className="h-9 px-3.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl font-extrabold text-[11px] uppercase tracking-wider transition-all shadow-sm cursor-pointer whitespace-nowrap"
               >
                 {getLangText(language, { pt: "Aceitar", es: "Aceptar", en: "Accept", fr: "Accepter" })}
               </button>
               <button
                 onClick={() => onRejectReschedule(b)}
-                className="h-9 px-3.5 bg-red-500 hover:bg-red-600 text-white rounded-xl font-extrabold text-[10px] uppercase tracking-wider transition-all shadow-sm cursor-pointer whitespace-nowrap"
+                className="h-9 px-3.5 bg-red-500 hover:bg-red-600 text-white rounded-xl font-extrabold text-[11px] uppercase tracking-wider transition-all shadow-sm cursor-pointer whitespace-nowrap"
               >
                 {getLangText(language, { pt: "Rejeitar", es: "Rechazar", en: "Reject", fr: "Rejeter" })}
               </button>
@@ -195,13 +195,13 @@ const UpcomingBookingCard: React.FC<UpcomingBookingCardProps> = React.memo(({
             <>
               <button
                 onClick={() => onSelectDetail(b)}
-                className="h-9 px-3.5 bg-white border border-slate-200 hover:border-slate-800 hover:bg-slate-50 text-slate-800 hover:text-slate-950 rounded-xl font-extrabold text-[10px] uppercase tracking-wider transition-all shadow-sm cursor-pointer whitespace-nowrap"
+                className="h-9 px-3.5 bg-white border border-slate-200 hover:border-slate-800 hover:bg-slate-50 text-slate-800 hover:text-slate-950 rounded-xl font-extrabold text-[11px] uppercase tracking-wider transition-all shadow-sm cursor-pointer whitespace-nowrap"
               >
                 {getLangText(language, { pt: "Detalhes", es: "Detalles", en: "Details", fr: "Détails" })}
               </button>
               <button
                 onClick={() => onCancel(b)}
-                className="h-9 px-3.5 bg-white border border-rose-100 hover:bg-rose-50 text-rose-600 hover:text-rose-700 rounded-xl font-extrabold text-[10px] uppercase tracking-wider transition-all shadow-sm cursor-pointer whitespace-nowrap"
+                className="h-9 px-3.5 bg-white border border-rose-100 hover:bg-rose-50 text-rose-600 hover:text-rose-700 rounded-xl font-extrabold text-[11px] uppercase tracking-wider transition-all shadow-sm cursor-pointer whitespace-nowrap"
               >
                 {getLangText(language, { pt: "Cancelar", es: "Cancelar", en: "Cancel", fr: "Annuler" })}
               </button>
@@ -226,8 +226,8 @@ const UpcomingBookingCard: React.FC<UpcomingBookingCardProps> = React.memo(({
 
           {b.is_finalizing && (
             <div className="h-9 px-2.5 bg-orange-500 text-white rounded-xl flex flex-col items-center justify-center shadow-sm animate-pulse shrink-0">
-              <span className="text-[7px] font-black uppercase tracking-wider leading-none">{tr("PIN")}</span>
-              <span className="text-[9px] font-mono font-black leading-none mt-0.5">{b.service_pin}</span>
+              <span className="text-[11px] font-black uppercase tracking-wider leading-none">{tr("PIN")}</span>
+              <span className="text-[11px] font-mono font-black leading-none mt-0.5">{b.service_pin}</span>
             </div>
           )}
         </div>
@@ -264,11 +264,11 @@ const HistoryBookingCard: React.FC<HistoryBookingCardProps> = React.memo(({
       <div className="flex-1 text-left space-y-1.5">
         <div className="flex items-center gap-2.5">
           <span
-            className={`px-2 py-0.5 text-[8px] font-black uppercase rounded-md tracking-wider ${getStatusBadgeClass(b)}`}
+            className={`px-2 py-0.5 text-[11px] font-black uppercase rounded-md tracking-wider ${getStatusBadgeClass(b)}`}
           >
             {getStatusLabel(b)}
           </span>
-          <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">
+          <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
             {b.data}
           </span>
         </div>
@@ -290,11 +290,11 @@ const HistoryBookingCard: React.FC<HistoryBookingCardProps> = React.memo(({
                     alt={tr("Cook avatar")}
                   />
                 ) : (
-                  <span className="text-slate-500 font-extrabold text-[7px]" />
+                  <span className="text-slate-500 font-extrabold text-[11px]" />
                 );
               })()}
             </div>
-            <p className="text-[9px] font-medium text-slate-400 uppercase tracking-wider">
+            <p className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">
               {tr("Chef")} {b.cookName}
             </p>
           </div>
@@ -848,14 +848,14 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
             <div className="flex gap-4">
               <button
                 onClick={() => setReviewingBooking(null)}
-                className="flex-1 py-4 bg-slate-50 text-slate-400 rounded-2xl font-black uppercase text-[10px] tracking-widest hover:bg-slate-100 transition-all"
+                className="flex-1 py-4 bg-slate-50 text-slate-400 rounded-2xl font-black uppercase text-[11px] tracking-widest hover:bg-slate-100 transition-all"
               >
                 {tr("Cancelar")}
               </button>
               <button
                 onClick={handleSubmitReview}
                 disabled={isSubmitting}
-                className="flex-1 py-4 bg-slate-950 text-white rounded-2xl font-black uppercase text-[10px] tracking-widest hover:bg-orange-500 transition-all shadow-xl"
+                className="flex-1 py-4 bg-slate-950 text-white rounded-2xl font-black uppercase text-[11px] tracking-widest hover:bg-orange-500 transition-all shadow-xl"
               >
                 {isSubmitting ? tr("A Enviar...") : tr("Enviar Avaliação")}
               </button>
@@ -877,27 +877,27 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
           <div className="flex bg-slate-100/80 p-1 rounded-xl border border-slate-200/50 overflow-x-auto no-scrollbar">
             <button
               onClick={() => setActiveTab("all")}
-              className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all whitespace-nowrap flex items-center justify-center gap-1.5 ${activeTab === "all" ? "bg-white text-slate-950 shadow-sm border border-slate-200/10" : "text-slate-500 hover:text-slate-700"}`}
+              className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all whitespace-nowrap flex items-center justify-center gap-1.5 ${activeTab === "all" ? "bg-white text-slate-950 shadow-sm border border-slate-200/10" : "text-slate-500 hover:text-slate-700"}`}
             >
               {tr("Todos")}
             </button>
             <button
               onClick={() => setActiveTab("experience")}
-              className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all whitespace-nowrap flex items-center justify-center gap-1.5 ${activeTab === "experience" ? "bg-white text-slate-950 shadow-sm border border-slate-200/10" : "text-slate-500 hover:text-slate-700"}`}
+              className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all whitespace-nowrap flex items-center justify-center gap-1.5 ${activeTab === "experience" ? "bg-white text-slate-950 shadow-sm border border-slate-200/10" : "text-slate-500 hover:text-slate-700"}`}
             >
               <ICONS.Sparkles size={11} className="shrink-0" />
               {tr("Rituais")}
             </button>
             <button
               onClick={() => setActiveTab("dish")}
-              className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all whitespace-nowrap flex items-center justify-center gap-1.5 ${activeTab === "dish" ? "bg-white text-slate-950 shadow-sm border border-slate-200/10" : "text-slate-500 hover:text-slate-700"}`}
+              className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all whitespace-nowrap flex items-center justify-center gap-1.5 ${activeTab === "dish" ? "bg-white text-slate-950 shadow-sm border border-slate-200/10" : "text-slate-500 hover:text-slate-700"}`}
             >
               <ICONS.Utensils size={11} className="shrink-0" />
               {tr("Pratos")}
             </button>
             <button
               onClick={() => setActiveTab("daily")}
-              className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all whitespace-nowrap flex items-center justify-center gap-1.5 ${activeTab === "daily" ? "bg-white text-slate-950 shadow-sm border border-slate-200/10" : "text-slate-500 hover:text-slate-700"}`}
+              className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all whitespace-nowrap flex items-center justify-center gap-1.5 ${activeTab === "daily" ? "bg-white text-slate-950 shadow-sm border border-slate-200/10" : "text-slate-500 hover:text-slate-700"}`}
             >
               <ICONS.Calendar size={11} className="shrink-0" />
               {tr("Daily")}
@@ -905,7 +905,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
           </div>
           <div className="bg-slate-50 px-4 py-2 rounded-xl border border-slate-100/80 flex items-center justify-center gap-2 text-slate-700 shrink-0 self-start sm:self-auto">
             <ICONS.Calendar size={12} className="text-orange-500" />
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-800">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-800">
               {filteredBookings.length}{" "}
               {activeTab === "all"
                 ? tr("Operações")
@@ -1007,7 +1007,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                   <button
                     onClick={handleImportDemoBookings}
                     disabled={isImporting}
-                    className="mt-3 inline-flex items-center gap-2 h-10 px-5 bg-orange-500 hover:bg-orange-600 disabled:bg-orange-300 text-white rounded-xl font-extrabold text-[10px] uppercase tracking-wider transition-all shadow-md shadow-orange-500/10 active:scale-95 cursor-pointer"
+                    className="mt-3 inline-flex items-center gap-2 h-10 px-5 bg-orange-500 hover:bg-orange-600 disabled:bg-orange-300 text-white rounded-xl font-extrabold text-[11px] uppercase tracking-wider transition-all shadow-md shadow-orange-500/10 active:scale-95 cursor-pointer"
                   >
                     <RefreshCw size={12} className={isImporting ? "animate-spin" : ""} />
                     {isImporting ? tr("Sincronizando...") : tr("Sincronizar reservas demo")}
@@ -1035,7 +1035,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
               </h2>
             </div>
             {completedBookings.length > 0 && (
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider bg-slate-100/60 px-2.5 py-1 rounded-full border border-slate-200/50 self-start sm:self-auto">
+              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider bg-slate-100/60 px-2.5 py-1 rounded-full border border-slate-200/50 self-start sm:self-auto">
                 {completedBookings.length} {completedBookings.length === 1 ? tr("Serviço") : tr("Serviços")}
               </span>
             )}
@@ -1187,7 +1187,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
             ) : (
               <div className="bg-slate-50/20 p-8 rounded-2xl border border-dashed border-slate-200 text-center space-y-2">
                 <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">{tr("Nenhum serviço encontrado")}</p>
-                <p className="text-[10px] text-slate-400 font-medium">
+                <p className="text-[11px] text-slate-400 font-medium">
                   {historySearch || historyStatus !== "all" || historyDate
                     ? tr("Tente ajustar os seus filtros de pesquisa para encontrar o que procura.")
                     : tr("Ainda não completou nenhuma experiência nesta categoria.")}
@@ -1199,7 +1199,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                       setHistoryStatus("all");
                       setHistoryDate("");
                     }}
-                    className="mt-3 h-9 px-4 bg-slate-100 hover:bg-slate-200/80 text-slate-700 rounded-xl font-bold text-[10px] uppercase tracking-wider transition-all"
+                    className="mt-3 h-9 px-4 bg-slate-100 hover:bg-slate-200/80 text-slate-700 rounded-xl font-bold text-[11px] uppercase tracking-wider transition-all"
                   >
                     {tr("Limpar Filtros")}
                   </button>
@@ -1221,7 +1221,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
 
             return (
               <div className="flex flex-col sm:flex-row items-center justify-between border-t border-slate-100 pt-6 gap-4">
-                <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
                   {tr("A mostrar")} {Math.min(completedBookings.length, (historyPage - 1) * itemsPerPage + 1)}-{Math.min(completedBookings.length, historyPage * itemsPerPage)} de {completedBookings.length}
                 </div>
                 <div className="flex items-center gap-1.5 overflow-x-auto max-w-full pb-1 sm:pb-0 scrollbar-hide">
@@ -1238,7 +1238,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                     <>
                       <button
                         onClick={() => setHistoryPage(1)}
-                        className="w-8 h-8 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-[10px] font-black text-slate-600 hover:bg-slate-50 hover:text-slate-800 transition-all shrink-0"
+                        className="w-8 h-8 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-[11px] font-black text-slate-600 hover:bg-slate-50 hover:text-slate-800 transition-all shrink-0"
                       >
                         1
                       </button>
@@ -1252,7 +1252,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                     <button
                       key={pageNum}
                       onClick={() => setHistoryPage(pageNum)}
-                      className={`w-8 h-8 rounded-lg flex items-center justify-center text-[10px] font-black transition-all shrink-0 ${
+                      className={`w-8 h-8 rounded-lg flex items-center justify-center text-[11px] font-black transition-all shrink-0 ${
                         historyPage === pageNum
                           ? "bg-slate-900 text-white shadow-md shadow-slate-900/10"
                           : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-800"
@@ -1269,7 +1269,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                       )}
                       <button
                         onClick={() => setHistoryPage(totalPages)}
-                        className="w-8 h-8 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-[10px] font-black text-slate-600 hover:bg-slate-50 hover:text-slate-800 transition-all shrink-0"
+                        className="w-8 h-8 rounded-lg border border-slate-200 bg-white flex items-center justify-center text-[11px] font-black text-slate-600 hover:bg-slate-50 hover:text-slate-800 transition-all shrink-0"
                       >
                         {totalPages}
                       </button>
@@ -1303,7 +1303,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
                     <span
-                      className={`px-3 py-1 rounded-lg text-[8px] font-black uppercase tracking-widest italic border ${
+                      className={`px-3 py-1 rounded-lg text-[11px] font-black uppercase tracking-widest italic border ${
                         viewingDetail.status === BookingStatus.COMPLETED
                           ? "bg-emerald-50 text-emerald-600 border-emerald-100"
                           : viewingDetail.status === BookingStatus.CANCELLED ||
@@ -1325,7 +1325,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                       {getStatusLabel(viewingDetail)}
                     </span>
                     {viewingDetail.is_meal_prep && (
-                      <span className="px-3 py-1 bg-blue-500 text-white rounded-lg text-[8px] font-black uppercase tracking-widest italic">
+                      <span className="px-3 py-1 bg-blue-500 text-white rounded-lg text-[11px] font-black uppercase tracking-widest italic">
                         {tr("Meal Prep")}
                       </span>
                     )}
@@ -1382,7 +1382,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                       })()}
                     </div>
                     <div className="text-left">
-                      <p className="text-[8px] font-black text-slate-400 uppercase tracking-widest mb-0.5 italic">
+                      <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-0.5 italic">
                         {tr("Chef")}
                       </p>
                       <p className="text-sm font-black text-slate-950 uppercase italic">
@@ -1390,7 +1390,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                       </p>
                       <button
                         onClick={() => onOpenChat(viewingDetail.cookId)}
-                        className="text-[8px] font-black text-orange-500 uppercase tracking-widest hover:underline mt-1"
+                        className="text-[11px] font-black text-orange-500 uppercase tracking-widest hover:underline mt-1"
                       >
                         {tr("Enviar Mensagem")}
                       </button>
@@ -1404,7 +1404,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                         <ICONS.Calendar size={13} />
                       </div>
                       <div className="text-left">
-                        <p className="text-[8px] font-black text-slate-400 uppercase tracking-widest mb-0.5 italic">
+                        <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-0.5 italic">
                           {tr("Data e Hora")}
                         </p>
                         <p className="text-xs font-bold text-slate-950 leading-none">
@@ -1419,7 +1419,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                         <ICONS.MapPin size={13} />
                       </div>
                       <div className="text-left">
-                        <p className="text-[8px] font-black text-slate-400 uppercase tracking-widest mb-0.5 italic">
+                        <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-0.5 italic">
                           {tr("Morada de Entrega/Serviço")}
                         </p>
                         <p className="text-xs font-bold text-slate-700 leading-normal">
@@ -1433,7 +1433,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                         <ICONS.Users size={13} />
                       </div>
                       <div className="text-left">
-                        <p className="text-[8px] font-black text-slate-400 uppercase tracking-widest mb-0.5 italic">
+                        <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-0.5 italic">
                           {tr("Número de Pessoas")}
                         </p>
                         <p className="text-xs font-bold text-slate-950 leading-none">
@@ -1450,7 +1450,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                   <div className="p-6 bg-slate-950 rounded-[2.5rem] text-white space-y-4 shadow-xl relative overflow-hidden">
                     <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/10 rounded-full -mr-16 -mt-16 blur-3xl" />
                     <div className="relative z-10">
-                      <p className="text-[8px] font-black text-white/30 uppercase tracking-widest mb-2 italic">
+                      <p className="text-[11px] font-black text-white/30 uppercase tracking-widest mb-2 italic">
                         {tr("Ritual Selecionado")}
                       </p>
                       <h4 className="text-xl font-black uppercase italic tracking-tight leading-tight">
@@ -1458,7 +1458,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                       </h4>
                       <div className="mt-4 pt-4 border-t border-white/10 flex justify-between items-end">
                         <div className="space-y-1">
-                          <p className="text-[8px] font-black text-white/30 uppercase tracking-widest italic">
+                          <p className="text-[11px] font-black text-white/30 uppercase tracking-widest italic">
                             {tr("Valor Total")}
                           </p>
                           <p className="text-lg font-black text-white italic">
@@ -1473,7 +1473,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                   <div className="space-y-4">
                     <div className="flex items-center gap-2">
                       <ICONS.Utensils size={14} className="text-orange-500" />
-                      <p className="text-[8px] font-black text-slate-400 uppercase tracking-widest italic">
+                      <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest italic">
                         {tr("Pratos do Ritual")}
                       </p>
                     </div>
@@ -1497,7 +1497,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                             key={idx}
                             className="p-4 bg-slate-50 border border-slate-100 rounded-2xl"
                           >
-                            <p className="text-[7px] font-black text-orange-500 uppercase tracking-widest mb-1">
+                            <p className="text-[11px] font-black text-orange-500 uppercase tracking-widest mb-1">
                               {course.tipo}
                             </p>
                             <p className="text-xs font-bold text-slate-950">
@@ -1524,7 +1524,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                           size={14}
                           className="text-orange-500"
                         />
-                        <p className="text-[8px] font-black text-slate-400 uppercase tracking-widest italic">
+                        <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest italic">
                           {tr("As tuas notas para o Chef")}
                         </p>
                       </div>
@@ -1544,7 +1544,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                         <div className="space-y-2 flex-1">
                           <div className="flex items-center gap-1.5 text-emerald-600">
                             <ICONS.ShieldCheck size={14} />
-                            <span className="text-[8px] font-black uppercase tracking-widest italic leading-none">
+                            <span className="text-[11px] font-black uppercase tracking-widest italic leading-none">
                               {tr("PIN de Serviço Secreto")}
                             </span>
                           </div>
@@ -1552,7 +1552,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                             <h4 className="text-[11px] font-black text-slate-900 uppercase">
                               {tr("Confirmação de Conclusão")}
                             </h4>
-                            <p className="text-[9.5px] font-medium text-slate-500 leading-normal max-w-sm">
+                            <p className="text-[11px] font-medium text-slate-500 leading-normal max-w-sm">
                               {tr("Forneça este código de 4 dígitos ao Chef apenas no final do serviço, para certificar que a experiência foi concluída com sucesso.")}
                             </p>
                           </div>

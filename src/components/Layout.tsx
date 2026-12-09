@@ -235,7 +235,7 @@ const Layout: React.FC<LayoutProps> = ({
               >
                 <Bell size={16} className="group-hover:animate-bounce shrink-0" />
                 {unreadCount > 0 && (
-                  <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 bg-orange-500 text-white text-[8px] font-black rounded-full flex items-center justify-center border-2 border-slate-950">
+                  <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 bg-orange-500 text-white text-[11px] font-black rounded-full flex items-center justify-center border-2 border-slate-950">
                     {unreadCount > 99 ? "99+" : unreadCount}
                   </span>
                 )}
@@ -243,7 +243,7 @@ const Layout: React.FC<LayoutProps> = ({
 
               <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 bg-white/5 rounded-full border border-white/5 shrink-0">
                 <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full shadow-[0_0_8px_rgba(16,185,129,0.5)] animate-pulse shrink-0" />
-                <span className="text-[9px] font-bold text-white/40 uppercase tracking-widest whitespace-nowrap">
+                <span className="text-[11px] font-bold text-white/40 uppercase tracking-widest whitespace-nowrap">
                   {tr("Live")}
                 </span>
               </div>
@@ -287,7 +287,7 @@ const Layout: React.FC<LayoutProps> = ({
             <div className="w-full">
               {/* Expanded on Large screens */}
               <div className="hidden lg:flex px-3 py-2 items-center justify-between bg-white/[0.02] border border-white/5 rounded-xl">
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider truncate mr-2">
+                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider truncate mr-2">
                   {t("select_language")}
                 </span>
                 <div className="flex items-center gap-1 shrink-0">
@@ -295,7 +295,7 @@ const Layout: React.FC<LayoutProps> = ({
                     <button
                       key={lang}
                       onClick={() => setLanguage(lang)}
-                      className={`px-1.5 py-0.5 text-[9px] font-black rounded transition-all cursor-pointer ${
+                      className={`px-1.5 py-0.5 text-[11px] font-black rounded transition-all cursor-pointer ${
                         language === lang
                           ? "bg-orange-500 text-white shadow-sm"
                           : "text-slate-400 hover:text-white hover:bg-white/5"
@@ -319,10 +319,10 @@ const Layout: React.FC<LayoutProps> = ({
                   title={`Idioma: ${language.toUpperCase()} (Clique para alternar)`}
                   className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/10 hover:border-orange-500/50 hover:bg-white/[0.08] text-slate-300 hover:text-white flex flex-col items-center justify-center transition-all cursor-pointer active:scale-95 group shrink-0"
                 >
-                  <span className="text-[7px] font-mono font-bold text-slate-400 group-hover:text-orange-400 uppercase leading-none">
+                  <span className="text-[11px] font-mono font-bold text-slate-400 group-hover:text-orange-400 uppercase leading-none">
                     {tr("LANG")}
                   </span>
-                  <span className="text-[10px] font-black text-orange-500 leading-tight">
+                  <span className="text-[11px] font-black text-orange-500 leading-tight">
                     {language.toUpperCase()}
                   </span>
                 </button>
@@ -355,7 +355,7 @@ const Layout: React.FC<LayoutProps> = ({
                   <p className="text-[11px] font-bold text-white uppercase tracking-wider truncate">
                     {user.nome}
                   </p>
-                  <p className="text-[9px] text-white/40 truncate">
+                  <p className="text-[11px] text-white/40 truncate">
                     {user.email}
                   </p>
                 </div>
@@ -393,7 +393,7 @@ const Layout: React.FC<LayoutProps> = ({
                 >
                   <Bell size={17} className="shrink-0" />
                   {unreadCount > 0 && (
-                    <span className="absolute -top-1 -right-1 min-w-[18px] h-4.5 px-1 bg-orange-500 text-white text-[8px] font-black rounded-full flex items-center justify-center border-2 border-white animate-bounce">
+                    <span className="absolute -top-1 -right-1 min-w-[18px] h-4.5 px-1 bg-orange-500 text-white text-[11px] font-black rounded-full flex items-center justify-center border-2 border-white animate-bounce">
                       {unreadCount > 99 ? "99+" : unreadCount}
                     </span>
                   )}
@@ -457,7 +457,7 @@ const Layout: React.FC<LayoutProps> = ({
                   )}
                 </div>
                 <div className="overflow-hidden min-w-0">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-orange-500 block">
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-orange-500 block">
                     {t("nav_active_session")}
                   </span>
                   <h4 className="text-base font-bold text-white tracking-tight truncate leading-tight">
@@ -471,7 +471,7 @@ const Layout: React.FC<LayoutProps> = ({
 
               {/* Language Selector Mobile */}
               <div className="p-3 bg-white/[0.04] border border-white/5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
                   {t("select_language")}
                 </span>
                 <div className="flex items-center gap-1.5 flex-wrap">
@@ -479,7 +479,7 @@ const Layout: React.FC<LayoutProps> = ({
                     <button
                       key={lang}
                       onClick={() => setLanguage(lang)}
-                      className={`px-3 py-1.5 text-[10px] font-black rounded-lg transition-all cursor-pointer ${
+                      className={`px-3 py-1.5 text-[11px] font-black rounded-lg transition-all cursor-pointer ${
                         language === lang
                           ? "bg-orange-500 text-white shadow-sm"
                           : "text-slate-400 hover:text-white bg-white/[0.02]"

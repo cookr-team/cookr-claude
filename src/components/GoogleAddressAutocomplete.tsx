@@ -199,7 +199,7 @@ function AutocompleteInput({
                 <p className="font-bold truncate text-left">{suggestion.structured_formatting.main_text}</p>
                 {suggestion.structured_formatting.secondary_text && (
                   <p
-                    className={`text-[10px] truncate text-left ${
+                    className={`text-[11px] truncate text-left ${
                       theme === "dark" ? "text-white/40" : "text-slate-400"
                     }`}
                   >

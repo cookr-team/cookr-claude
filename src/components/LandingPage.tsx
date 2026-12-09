@@ -98,7 +98,7 @@ const LandingPage: React.FC<LandingPageProps> = ({
               className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full hover:bg-slate-50 transition-all cursor-pointer border border-transparent hover:border-slate-100 text-slate-700 hover:text-slate-950 active:scale-95"
             >
               <Globe size={13} className={`transition-colors shrink-0 ${isLangOpen ? "text-orange-500" : "text-slate-500"}`} />
-              <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-widest">{language}</span>
+              <span className="text-[11px] sm:text-[11px] font-black uppercase tracking-widest">{language}</span>
               <ChevronDown size={10} className={`text-slate-400 transition-transform duration-200 shrink-0 ${isLangOpen ? "rotate-180 text-orange-500" : ""}`} />
             </button>
             
@@ -117,7 +117,7 @@ const LandingPage: React.FC<LandingPageProps> = ({
                       setLanguage(item.code as any);
                       setIsLangOpen(false);
                     }}
-                    className={`w-full flex items-center gap-2.5 px-3.5 py-2 text-[10px] font-black uppercase tracking-wider text-left transition-colors cursor-pointer ${
+                    className={`w-full flex items-center gap-2.5 px-3.5 py-2 text-[11px] font-black uppercase tracking-wider text-left transition-colors cursor-pointer ${
                       language === item.code
                         ? "text-orange-500 bg-orange-500/5"
                         : "text-slate-600 hover:text-slate-950 hover:bg-slate-50"
@@ -133,13 +133,13 @@ const LandingPage: React.FC<LandingPageProps> = ({
 
           <button
             onClick={onLogin}
-            className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-950 hover:text-orange-500 transition-colors cursor-pointer"
+            className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-950 hover:text-orange-500 transition-colors cursor-pointer"
           >
             {tx("entrar")}
           </button>
           <button
             onClick={() => onStart("CLIENT", "register")}
-            className="h-9 sm:h-11 md:h-12 px-4 sm:px-6 md:px-7 bg-[#0A0A0B] text-white rounded-full font-bold text-[10px] sm:text-xs uppercase tracking-wider transition-all hover:bg-orange-500 shadow-md hover:shadow-orange-500/20 active:scale-95 flex items-center justify-center cursor-pointer relative before:absolute before:-inset-2 before:content-[''] shrink-0"
+            className="h-9 sm:h-11 md:h-12 px-4 sm:px-6 md:px-7 bg-[#0A0A0B] text-white rounded-full font-bold text-[11px] sm:text-xs uppercase tracking-wider transition-all hover:bg-orange-500 shadow-md hover:shadow-orange-500/20 active:scale-95 flex items-center justify-center cursor-pointer relative before:absolute before:-inset-2 before:content-[''] shrink-0"
           >
             {tx("aderir")}
           </button>
@@ -153,7 +153,7 @@ const LandingPage: React.FC<LandingPageProps> = ({
           <div className="space-y-3 md:space-y-5 text-left animate-in slide-in-from-left-10 duration-1000">
             <div className="inline-flex items-center gap-2 bg-[#FFF5EE] px-4 py-1 md:px-5 md:py-1.5 rounded-full border border-[#FFE4D1]">
               <ICONS.Star className="text-[#FF6B00] fill-[#FF6B00]" size={11} />
-              <span className="text-[8px] md:text-[9.5px] font-black text-[#FF6B00] uppercase tracking-widest">
+              <span className="text-[11px] md:text-[11px] font-black text-[#FF6B00] uppercase tracking-widest">
                 {tx("elite")}
               </span>
             </div>
@@ -238,7 +238,7 @@ const LandingPage: React.FC<LandingPageProps> = ({
                   <p className="text-2xl md:text-4xl font-black text-white tracking-tighter leading-none">
                     {stat.value}
                   </p>
-                  <p className="text-[6.5px] md:text-[8px] font-black text-slate-600 uppercase tracking-[0.2em] md:tracking-[0.3em]">
+                  <p className="text-[11px] md:text-[11px] font-black text-slate-600 uppercase tracking-[0.2em] md:tracking-[0.3em]">
                     {tr(stat.label as any) as any}
                   </p>
                 </div>
@@ -302,7 +302,7 @@ const LandingPage: React.FC<LandingPageProps> = ({
                   <step.icon size={20} className="md:w-[22px] md:h-[22px]" />
                 </div>
                 <div className="space-y-2 md:space-y-3">
-                  <span className="text-[8px] md:text-[9.5px] font-black text-orange-500 uppercase tracking-widest">
+                  <span className="text-[11px] md:text-[11px] font-black text-orange-500 uppercase tracking-widest">
                     {step.id}
                   </span>
                   <h3 className="text-lg md:text-xl font-black text-slate-950 uppercase italic tracking-tighter">
@@ -348,7 +348,7 @@ const LandingPage: React.FC<LandingPageProps> = ({
             </div>
             <button
               onClick={onLogin}
-              className="mt-6 md:mt-0 flex items-center justify-center gap-2.5 px-6 py-3.5 border border-slate-200 hover:border-orange-500/80 text-slate-950 hover:text-orange-600 rounded-full text-[10px] sm:text-[11px] font-black uppercase tracking-widest transition-all duration-300 shadow-xs hover:shadow-sm active:scale-95 cursor-pointer bg-white"
+              className="mt-6 md:mt-0 flex items-center justify-center gap-2.5 px-6 py-3.5 border border-slate-200 hover:border-orange-500/80 text-slate-950 hover:text-orange-600 rounded-full text-[11px] sm:text-[11px] font-black uppercase tracking-widest transition-all duration-300 shadow-xs hover:shadow-sm active:scale-95 cursor-pointer bg-white"
             >
               <span>{tx("ver_todos")}</span>
               <ICONS.ArrowRight size={14} className="text-orange-500" />
@@ -401,7 +401,7 @@ const LandingPage: React.FC<LandingPageProps> = ({
                   <h4 className="text-lg font-black text-white uppercase italic tracking-tighter">
                     {tr(cat.title as any) as any}
                   </h4>
-                  <p className="text-[8px] font-black text-orange-500 uppercase tracking-widest mt-0.5">
+                  <p className="text-[11px] font-black text-orange-500 uppercase tracking-widest mt-0.5">
                     {cat.count}
                   </p>
                 </div>
@@ -443,13 +443,13 @@ const LandingPage: React.FC<LandingPageProps> = ({
               <div className="flex flex-wrap gap-2.5 pt-1">
                 <button
                   onClick={() => onStart("CLIENT", "register")}
-                  className="h-11 px-5 sm:h-12 sm:px-6 bg-orange-500 text-white rounded-lg font-bold uppercase text-[9px] sm:text-[11px] tracking-wider shadow-md hover:shadow-orange-500/20 hover:bg-orange-600 transition-all cursor-pointer relative before:absolute before:-inset-2 before:content-['']"
+                  className="h-11 px-5 sm:h-12 sm:px-6 bg-orange-500 text-white rounded-lg font-bold uppercase text-[11px] sm:text-[11px] tracking-wider shadow-md hover:shadow-orange-500/20 hover:bg-orange-600 transition-all cursor-pointer relative before:absolute before:-inset-2 before:content-['']"
                 >
                   {tx("criar_conta")}
                 </button>
                 <button
                   onClick={onLogin}
-                  className="h-11 px-5 sm:h-12 sm:px-6 bg-white border border-slate-200 text-slate-950 rounded-lg font-bold uppercase text-[9px] sm:text-[11px] tracking-wider hover:bg-slate-50 hover:border-slate-450 transition-all cursor-pointer relative before:absolute before:-inset-2 before:content-['']"
+                  className="h-11 px-5 sm:h-12 sm:px-6 bg-white border border-slate-200 text-slate-950 rounded-lg font-bold uppercase text-[11px] sm:text-[11px] tracking-wider hover:bg-slate-50 hover:border-slate-450 transition-all cursor-pointer relative before:absolute before:-inset-2 before:content-['']"
                 >
                   {tx("entrar")}
                 </button>
@@ -475,13 +475,13 @@ const LandingPage: React.FC<LandingPageProps> = ({
               <div className="flex flex-wrap gap-2.5 pt-1">
                 <button
                   onClick={() => onStart("COOK", "register")}
-                  className="h-11 px-5 sm:h-12 sm:px-6 bg-white text-slate-950 rounded-lg font-bold uppercase text-[9px] sm:text-[11px] tracking-wider shadow-md hover:bg-slate-50 transition-all cursor-pointer relative before:absolute before:-inset-2 before:content-['']"
+                  className="h-11 px-5 sm:h-12 sm:px-6 bg-white text-slate-950 rounded-lg font-bold uppercase text-[11px] sm:text-[11px] tracking-wider shadow-md hover:bg-slate-50 transition-all cursor-pointer relative before:absolute before:-inset-2 before:content-['']"
                 >
                   {tx("registar_perfil")}
                 </button>
                 <button
                   onClick={onLogin}
-                  className="h-11 px-5 sm:h-12 sm:px-6 bg-slate-900 text-white rounded-lg font-bold uppercase text-[9px] sm:text-[11px] tracking-wider border border-white/10 hover:bg-slate-800 transition-all cursor-pointer relative before:absolute before:-inset-2 before:content-['']"
+                  className="h-11 px-5 sm:h-12 sm:px-6 bg-slate-900 text-white rounded-lg font-bold uppercase text-[11px] sm:text-[11px] tracking-wider border border-white/10 hover:bg-slate-800 transition-all cursor-pointer relative before:absolute before:-inset-2 before:content-['']"
                 >
                   {tx("painel_chef")}
                 </button>
@@ -509,7 +509,7 @@ const LandingPage: React.FC<LandingPageProps> = ({
               placeholder={tx("email_gourmet")}
               className="flex-1 h-11 md:h-12 px-6 bg-slate-50 rounded-full font-bold text-xs md:text-sm outline-none border border-transparent focus:border-orange-500 transition-all"
             />
-            <button className="h-11 md:h-12 px-8 bg-orange-500 text-white rounded-full font-black uppercase text-[9px] tracking-widest shadow-lg hover:bg-orange-600 transition-all">
+            <button className="h-11 md:h-12 px-8 bg-orange-500 text-white rounded-full font-black uppercase text-[11px] tracking-widest shadow-lg hover:bg-orange-600 transition-all">
               {tx("inscrever")}
             </button>
           </div>
@@ -535,14 +535,14 @@ const LandingPage: React.FC<LandingPageProps> = ({
               <button
                 key={i}
                 onClick={() => onNavigate(typeof link.view === "function" ? "terms" : link.view)}
-                className="text-[9px] font-black uppercase tracking-widest text-slate-400 hover:text-orange-500 transition-colors"
+                className="text-[11px] font-black uppercase tracking-widest text-slate-400 hover:text-orange-500 transition-colors"
                >
                 {tr(link.label as any) as any}
               </button>
             ))}
           </div>
 
-          <p className="text-[9px] font-black uppercase tracking-[0.2em] text-slate-300">
+          <p className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-300">
             {tr("© 2026 LUXURY GASTRONOMY HUB PORTUGAL")}
           </p>
         </div>

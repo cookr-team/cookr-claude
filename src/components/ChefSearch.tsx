@@ -23,7 +23,7 @@ const CuisineImage = ({ src, alt }: { src: string; alt: string }) => {
 
   if (hasError) {
     return (
-      <div className="w-full h-full bg-gradient-to-br from-orange-400 to-amber-500 flex items-center justify-center text-white font-black text-[10px]">
+      <div className="w-full h-full bg-gradient-to-br from-orange-400 to-amber-500 flex items-center justify-center text-white font-black text-[11px]">
         {alt.charAt(0).toUpperCase()}
       </div>
     );
@@ -892,7 +892,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                     size={10}
                     className="text-orange-500 fill-orange-500 md:w-3 md:h-3"
                   />
-                  <span className="text-[8px] md:text-[10px] font-black uppercase tracking-[0.2em]">
+                  <span className="text-[11px] md:text-[11px] font-black uppercase tracking-[0.2em]">
                     {tr(currentBanner.tag as any) as any}
                   </span>
                 </motion.div>
@@ -917,7 +917,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.5 }}
-                    className="text-white/80 text-[10px] sm:text-xs md:text-sm font-medium max-w-xl italic leading-relaxed"
+                    className="text-white/80 text-[11px] sm:text-xs md:text-sm font-medium max-w-xl italic leading-relaxed"
                   >
                     "{tr(currentBanner.description as any) as any}"
                   </motion.p>
@@ -980,7 +980,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                     <ICONS.MapPin size={14} className="shrink-0" />
                   </div>
                   <div className="flex flex-col min-w-0 flex-1 text-left">
-                    <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider leading-none mb-1.5 truncate">
+                    <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider leading-none mb-1.5 truncate">
                       {t("local")}
                     </span>
                     {currentUser?.addresses && currentUser.addresses.length > 0 ? (
@@ -1042,7 +1042,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                     <ICONS.Calendar size={14} className="shrink-0" />
                   </div>
                   <div className="flex flex-col min-w-0 flex-1 text-left">
-                    <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider leading-none mb-1.5 truncate">
+                    <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider leading-none mb-1.5 truncate">
                       {t("date")}
                     </span>
                     <div className="relative h-5">
@@ -1070,7 +1070,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                     <ICONS.Clock size={14} className="shrink-0" />
                   </div>
                   <div className="flex flex-col min-w-0 flex-1 text-left">
-                    <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider leading-none mb-1.5 truncate">
+                    <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider leading-none mb-1.5 truncate">
                       {t("time")}
                     </span>
                     <select
@@ -1122,7 +1122,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                       size={12}
                       className="text-orange-500 group-hover/magic:text-white transition-colors"
                     />
-                    <span className="text-[9px] font-black uppercase tracking-widest">
+                    <span className="text-[11px] font-black uppercase tracking-widest">
                       {tr("Magic")}
                     </span>
                   </>
@@ -1180,7 +1180,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                 }</strong> {currentUser.addresses.find(a => a.city === selectedCity)?.address ? `(${currentUser.addresses.find(a => a.city === selectedCity)?.address})` : `(${selectedCity})`}
               </span>
             </div>
-            <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase text-emerald-700 tracking-wider">
+            <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase text-emerald-700 tracking-wider">
               <ICONS.CheckCircle size={12} />
               {tr("Raio de Cobertura Validado")}
             </div>
@@ -1206,7 +1206,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                 </div>
               </div>
               <span
-                className={`text-[9px] md:text-[10px] font-black uppercase transition-colors ${selectedCuisine === "all" && !activeCollectionId ? "text-orange-600" : "text-slate-400"}`}
+                className={`text-[11px] md:text-[11px] font-black uppercase transition-colors ${selectedCuisine === "all" && !activeCollectionId ? "text-orange-600" : "text-slate-400"}`}
               >
                 {t("all")}
               </span>
@@ -1237,7 +1237,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                   </div>
                 </div>
                 <span
-                  className={`text-[9px] md:text-[10px] font-black uppercase transition-colors ${selectedCuisine === cuisine.id ? "text-orange-600" : "text-slate-400"}`}
+                  className={`text-[11px] md:text-[11px] font-black uppercase transition-colors ${selectedCuisine === cuisine.id ? "text-orange-600" : "text-slate-400"}`}
                 >
                   {tr(cuisine.label as any) as any}
                 </span>
@@ -1258,7 +1258,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                 )}
               </h2>
               {(selectedDate || activeCollectionId) && (
-                <p className="text-[9px] md:text-[10px] font-black text-slate-400 uppercase tracking-widest italic">
+                <p className="text-[11px] md:text-[11px] font-black text-slate-400 uppercase tracking-widest italic">
                   {language === "pt" ? tr("Seleção Inteligente Ativa") : language === "en" ? tr("Active Smart Selection") : tr("Sélection Intelligente Active")}
                 </p>
               )}
@@ -1268,7 +1268,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
             {!showAllChefs && filteredCooks.length > 4 && (
               <button
                 onClick={() => setShowAllChefs(true)}
-                className="md:hidden flex items-center gap-1.5 text-orange-500 font-black text-[10px] uppercase tracking-widest self-start mt-1"
+                className="md:hidden flex items-center gap-1.5 text-orange-500 font-black text-[11px] uppercase tracking-widest self-start mt-1"
               >
                 {language === "pt" ? tr("Ver Todos") : language === "en" ? tr("See All") : tr("Voir Tout")} <ICONS.ArrowRight size={10} />
               </button>
@@ -1276,7 +1276,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
             {showAllChefs && (
               <button
                 onClick={() => setShowAllChefs(false)}
-                className="md:hidden flex items-center gap-1.5 text-slate-400 font-black text-[10px] uppercase tracking-widest self-start mt-1"
+                className="md:hidden flex items-center gap-1.5 text-slate-400 font-black text-[11px] uppercase tracking-widest self-start mt-1"
               >
                 {language === "pt" ? tr("Recolher") : language === "en" ? tr("Collapse") : tr("Réduire")} <ICONS.ChevronLeft size={10} />
               </button>
@@ -1342,20 +1342,20 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                       <div className="absolute top-2 left-2 md:top-4 md:left-4 flex flex-col items-start gap-1 z-10">
                         {/* High Rating / Elite Chef Badge */}
                         {((cook.rating === undefined ? 5.0 : cook.rating) >= 4.7) && (
-                          <div className="px-2 py-0.5 md:px-2.5 md:py-1 bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 text-slate-950 text-[7.5px] md:text-[9px] font-black uppercase tracking-wider rounded-full shadow-md border border-amber-200/90 backdrop-blur-md flex items-center gap-1 animate-in fade-in zoom-in duration-300">
+                          <div className="px-2 py-0.5 md:px-2.5 md:py-1 bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 text-slate-950 text-[11px] md:text-[11px] font-black uppercase tracking-wider rounded-full shadow-md border border-amber-200/90 backdrop-blur-md flex items-center gap-1 animate-in fade-in zoom-in duration-300">
                             <ICONS.Star size={10} className="fill-slate-950 text-slate-950 shrink-0" />
                             <span>{(cook.rating !== undefined ? cook.rating : 5.0).toFixed(1)} {tr("Top Rated")}</span>
                           </div>
                         )}
 
                         {cook.sustainability_badges && cook.sustainability_badges.length > 0 && (
-                          <span className="px-1.5 py-0.5 bg-emerald-600/90 backdrop-blur-md text-white text-[7px] md:text-[8px] font-black uppercase rounded-full shadow-sm flex items-center gap-0.5">
+                          <span className="px-1.5 py-0.5 bg-emerald-600/90 backdrop-blur-md text-white text-[11px] md:text-[11px] font-black uppercase rounded-full shadow-sm flex items-center gap-0.5">
                             <span>◆</span>
                             <span className="hidden md:inline">{tr("Eco Chef")}</span>
                           </span>
                         )}
                         {cook.allergen_certifications && cook.allergen_certifications.length > 0 && (
-                          <span className="px-1.5 py-0.5 bg-amber-600/90 backdrop-blur-md text-white text-[7px] md:text-[8px] font-black uppercase rounded-full shadow-sm flex items-center gap-0.5">
+                          <span className="px-1.5 py-0.5 bg-amber-600/90 backdrop-blur-md text-white text-[11px] md:text-[11px] font-black uppercase rounded-full shadow-sm flex items-center gap-0.5">
                             <span>◆</span>
                             <span className="hidden md:inline">{tr("Sem Alergénios")}</span>
                           </span>
@@ -1369,7 +1369,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                           return (
                             <div className="absolute top-2 right-2 md:top-6 md:right-6 flex items-center gap-1 md:gap-1.5 px-2 py-0.5 md:px-2.5 md:py-1 bg-emerald-500 text-white rounded-full shadow-lg animate-in zoom-in duration-500">
                               <div className="w-1 md:w-1.5 h-1 md:h-1.5 bg-white rounded-full animate-pulse" />
-                              <span className="text-[8px] md:text-[9px] font-black uppercase tracking-widest">
+                              <span className="text-[11px] md:text-[11px] font-black uppercase tracking-widest">
                                 {t("common.online") || tr("Online")}
                               </span>
                             </div>
@@ -1378,7 +1378,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                         return (
                           <div className="absolute top-2 right-2 md:top-6 md:right-6 flex items-center gap-1 md:gap-1.5 px-2 py-0.5 md:px-2.5 md:py-1 bg-slate-900/80 backdrop-blur-md text-slate-200 rounded-full shadow-md border border-slate-700/50">
                             <ICONS.Calendar size={10} className="text-orange-400" />
-                            <span className="text-[7.5px] md:text-[8.5px] font-black uppercase tracking-widest">
+                            <span className="text-[11px] md:text-[11px] font-black uppercase tracking-widest">
                               {t("agenda.scheduled_badge") || tr("Agenda")}
                             </span>
                           </div>
@@ -1386,7 +1386,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                       })()}
 
                       <div className="absolute inset-x-0 bottom-0 p-2 md:p-6 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent text-white text-left">
-                        <h3 className="text-[10px] md:text-xl font-black tracking-tighter uppercase leading-tight truncate">
+                        <h3 className="text-[11px] md:text-xl font-black tracking-tighter uppercase leading-tight truncate">
                           {cook.nome}
                         </h3>
                         <div className="flex items-center gap-1 md:gap-1.5 mt-0.5 md:mt-1">
@@ -1394,7 +1394,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                             size={6}
                             className="text-orange-500 md:w-[10px] md:h-[10px]"
                           />
-                          <p className="text-[8px] md:text-[9px] font-black text-slate-300 uppercase tracking-widest truncate">
+                          <p className="text-[11px] md:text-[11px] font-black text-slate-300 uppercase tracking-widest truncate">
                             {cook.especialidades?.[0]}
                           </p>
                         </div>
@@ -1430,7 +1430,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
 
                           {/* High Rating / Elite Chef Badge Mobile */}
                           {((cook.rating === undefined ? 5.0 : cook.rating) >= 4.7) && (
-                            <div className="absolute top-1.5 left-1.5 z-10 flex items-center gap-0.5 px-1.5 py-0.5 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 text-[7px] font-black uppercase rounded-full shadow-md border border-amber-200">
+                            <div className="absolute top-1.5 left-1.5 z-10 flex items-center gap-0.5 px-1.5 py-0.5 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 text-[11px] font-black uppercase rounded-full shadow-md border border-amber-200">
                               <ICONS.Star size={8} className="fill-slate-950 text-slate-950 shrink-0" />
                               <span>{(cook.rating !== undefined ? cook.rating : 5.0).toFixed(1)}</span>
                             </div>
@@ -1443,7 +1443,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                               return (
                                 <div className="absolute top-2 right-2 flex items-center gap-1 px-1.5 py-0.5 bg-emerald-500 text-white rounded-full shadow-lg">
                                   <div className="w-1 h-1 bg-white rounded-full animate-pulse" />
-                                  <span className="text-[8px] font-black uppercase tracking-widest">
+                                  <span className="text-[11px] font-black uppercase tracking-widest">
                                     {t("common.online") || tr("Online")}
                                   </span>
                                 </div>
@@ -1452,7 +1452,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                             return (
                               <div className="absolute top-2 right-2 flex items-center gap-1 px-1.5 py-0.5 bg-slate-900/80 backdrop-blur-md text-slate-200 rounded-full shadow-md border border-slate-700/50">
                                 <ICONS.Calendar size={8} className="text-orange-400" />
-                                <span className="text-[7px] font-black uppercase tracking-widest">
+                                <span className="text-[11px] font-black uppercase tracking-widest">
                                   {t("agenda.scheduled_badge") || tr("Agenda")}
                                 </span>
                               </div>
@@ -1460,7 +1460,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                           })()}
 
                           <div className="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent text-white text-left">
-                            <h3 className="text-[9px] font-black tracking-tighter uppercase leading-tight truncate">
+                            <h3 className="text-[11px] font-black tracking-tighter uppercase leading-tight truncate">
                               {cook.nome}
                             </h3>
                             <div className="flex items-center gap-1 mt-0.5">
@@ -1468,7 +1468,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                                 size={6}
                                 className="text-orange-500"
                               />
-                              <p className="text-[8px] font-black text-slate-300 uppercase tracking-widest truncate">
+                              <p className="text-[11px] font-black text-slate-300 uppercase tracking-widest truncate">
                                 {cook.especialidades?.[0]}
                               </p>
                             </div>
@@ -1489,7 +1489,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                             className="text-orange-500"
                           />
                         </div>
-                        <span className="text-[8px] font-black uppercase tracking-widest">
+                        <span className="text-[11px] font-black uppercase tracking-widest">
                           {language === "pt" ? tr("Ver Todos") : language === "en" ? tr("See All") : tr("Voir Tout")}
                         </span>
                       </div>
@@ -1501,7 +1501,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
           ) : (
             <div className="py-20 text-center bg-white rounded-[2rem] border-2 border-dashed border-slate-100 flex flex-col items-center justify-center space-y-4">
               <ICONS.ChefHat size={32} className="text-slate-100" />
-              <p className="text-[10px] font-black uppercase text-slate-300 tracking-widest italic">
+              <p className="text-[11px] font-black uppercase text-slate-300 tracking-widest italic">
                 {language === "pt" 
                   ? `Nenhum chef corresponde ao mood de ${activeCollection?.title || "pesquisa"} em ${selectedCity}.`
                   : language === "en"
@@ -1510,7 +1510,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
               </p>
               <button
                 onClick={handleResetFilters}
-                className="text-[8px] font-black uppercase text-orange-500 border-b border-orange-500"
+                className="text-[11px] font-black uppercase text-orange-500 border-b border-orange-500"
               >
                 {language === "pt" ? tr("Limpar Mood") : language === "en" ? tr("Clear Mood") : tr("Effacer l'Ambiance")}
               </button>
@@ -1531,7 +1531,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
               <>{tr("Collections")} <span className="text-orange-500">{tr("Exclusives.")}</span></>
             )}
           </h2>
-          <p className="text-[8px] md:text-[9px] font-black text-slate-400 uppercase tracking-widest italic">
+          <p className="text-[11px] md:text-[11px] font-black text-slate-400 uppercase tracking-widest italic">
             {language === "pt" ? tr("Momentos desenhados com rigor.") : language === "en" ? tr("Meticulously designed moments.") : tr("Moments méticuleusement conçus.")}
           </p>
         </div>
@@ -1553,10 +1553,10 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
               <div className="absolute bottom-2 left-2 right-2 md:bottom-4 md:left-4 md:right-4 text-left">
-                <p className="text-[8px] md:text-[9px] font-black text-orange-500 uppercase tracking-widest mb-0.5 md:mb-1">
+                <p className="text-[11px] md:text-[11px] font-black text-orange-500 uppercase tracking-widest mb-0.5 md:mb-1">
                   {language === "pt" ? col.subtitle : language === "es" ? col.subtitle_es || col.subtitle : language === "en" ? col.subtitle_en || col.subtitle : col.subtitle_fr || col.subtitle}
                 </p>
-                <h3 className="text-[9px] md:text-2xl font-black text-white uppercase tracking-tighter leading-none">
+                <h3 className="text-[11px] md:text-2xl font-black text-white uppercase tracking-tighter leading-none">
                   {language === "pt" ? col.title : language === "es" ? col.title_es || col.title : language === "en" ? col.title_en || col.title : col.title_fr || col.title}
                 </h3>
               </div>
@@ -1578,7 +1578,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
         <div className="text-left space-y-1">
           <div className="flex items-center gap-2 text-orange-500">
             <div className="w-6 h-0.5 bg-orange-500 rounded-full" />
-            <span className="text-[8px] font-black uppercase tracking-widest italic">
+            <span className="text-[11px] font-black uppercase tracking-widest italic">
               {language === "pt" ? tr("A Despensa do Chef") : language === "en" ? tr("The Chef's Pantry") : tr("Le Garde-Manger du Chef")}
             </span>
           </div>
@@ -1591,7 +1591,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
               <>{tr("Votre Chef au")} <span className="text-orange-500">{tr("Quotidien.")}</span></>
             )}
           </h2>
-          <p className="text-[9px] md:text-xl font-medium text-slate-400 italic">
+          <p className="text-[11px] md:text-xl font-medium text-slate-400 italic">
             {t("meal_preps_subtitle")}
           </p>
         </div>
@@ -1634,12 +1634,12 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                         <ICONS.Utensils size={18} className="text-slate-200" />
                       </div>
                     )}
-                    <div className="absolute top-4 left-4 bg-orange-500 text-white px-2.5 py-1 rounded-full text-[7px] font-black uppercase shadow-lg flex items-center gap-1 leading-none">
+                    <div className="absolute top-4 left-4 bg-orange-500 text-white px-2.5 py-1 rounded-full text-[11px] font-black uppercase shadow-lg flex items-center gap-1 leading-none">
                       <ICONS.Calendar size={7} className="text-white shrink-0" />
                       {tr("Pack")} {plan.pack_size} {language === "pt" ? tr("Refeições") : language === "en" ? tr("Meals") : tr("Repas")}
                     </div>
                     {plan.delivery_type === "delivery" && (
-                      <div className="absolute bottom-4 right-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[9px] font-black uppercase text-slate-950 shadow-sm flex items-center gap-1">
+                      <div className="absolute bottom-4 right-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[11px] font-black uppercase text-slate-950 shadow-sm flex items-center gap-1">
                         <ICONS.Zap size={8} className="text-orange-500" />{" "}
                         {language === "pt" ? tr("Entrega ao Domicílio") : language === "en" ? tr("Home Delivery") : tr("Livraison à Domicile")}
                       </div>
@@ -1650,7 +1650,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                       <h4 className="text-base md:text-2xl font-black text-slate-950 uppercase tracking-tighter leading-none truncate">
                         {plan.nome}
                       </h4>
-                      <p className="text-[8px] md:text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                      <p className="text-[11px] md:text-[11px] font-black text-slate-400 uppercase tracking-widest">
                         {language === "pt" ? `Preparado por Chef ${chef?.nome}` : language === "en" ? `Prepared by Chef ${chef?.nome}` : `Préparé par Chef ${chef?.nome}`}
                       </p>
                     </div>
@@ -1658,7 +1658,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                       {plan.tags?.slice(0, 3).map((tag, tagIdx) => (
                         <span
                           key={`${plan.id || planIdx}-tag-${tag}-${tagIdx}`}
-                          className="px-2 py-0.5 bg-slate-50 border border-slate-100 rounded-md text-[9px] font-black uppercase text-slate-400 tracking-widest"
+                          className="px-2 py-0.5 bg-slate-50 border border-slate-100 rounded-md text-[11px] font-black uppercase text-slate-400 tracking-widest"
                         >
                           #{tag}
                         </span>
@@ -1671,7 +1671,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                       </p>
                       <button
                         onClick={() => onSelectChef(plan.cookId!)}
-                        className="px-4 py-2 bg-slate-950 text-white rounded-xl text-[8px] font-black uppercase tracking-widest hover:bg-orange-500 transition-all shadow-md"
+                        className="px-4 py-2 bg-slate-950 text-white rounded-xl text-[11px] font-black uppercase tracking-widest hover:bg-orange-500 transition-all shadow-md"
                       >
                         {language === "pt" ? tr("Ver Pack") : language === "en" ? tr("View Pack") : tr("Voir Formule")}
                       </button>
@@ -1683,7 +1683,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
           ) : (
             <div className="w-full py-16 text-center border-2 border-dashed border-slate-100 rounded-[3rem] flex flex-col items-center justify-center space-y-4 opacity-50">
               <ICONS.Inbox size={40} className="text-slate-100" />
-              <p className="text-slate-300 font-black uppercase text-[10px] tracking-widest italic max-w-xs leading-relaxed">
+              <p className="text-slate-300 font-black uppercase text-[11px] tracking-widest italic max-w-xs leading-relaxed">
                 {language === "pt" 
                   ? tr("Novos packs \"Cookr Daily\" a caminho da sua região.") 
                   : language === "en" 
@@ -1701,7 +1701,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
           <div className="text-left space-y-1">
             <div className="flex items-center gap-2 text-orange-500">
               <div className="w-6 h-0.5 bg-orange-500 rounded-full" />
-              <span className="text-[8px] font-black uppercase tracking-widest italic">
+              <span className="text-[11px] font-black uppercase tracking-widest italic">
                 {language === "pt" ? `Trending em ${selectedCity}` : language === "en" ? `Trending in ${selectedCity}` : `Populaire à ${selectedCity}`}
               </span>
             </div>
@@ -1756,10 +1756,10 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                       <ICONS.Utensils size={32} className="text-slate-200" />
                     </div>
                   )}
-                  <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[7px] font-black uppercase text-slate-950 shadow-sm">
+                  <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[11px] font-black uppercase text-slate-950 shadow-sm">
                     #{rit.tag || tr("Ritual")}
                   </div>
-                  <div className="absolute top-4 right-4 bg-orange-500 text-white px-3 py-1 rounded-full text-[7px] font-black uppercase shadow-lg animate-in slide-in-from-right-2">
+                  <div className="absolute top-4 right-4 bg-orange-500 text-white px-3 py-1 rounded-full text-[11px] font-black uppercase shadow-lg animate-in slide-in-from-right-2">
                     Nº {idx + 1} {language === "pt" ? "em" : language === "en" ? "in" : "à"} {selectedCity}
                   </div>
                 </div>
@@ -1769,7 +1769,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                       <h4 className="text-sm md:text-2xl font-black text-slate-950 uppercase tracking-tighter leading-none truncate max-w-[200px]">
                         {rit.nome}
                       </h4>
-                      <p className="text-[8px] md:text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                      <p className="text-[11px] md:text-[11px] font-black text-slate-400 uppercase tracking-widest">
                         {tr("Chef")} {rit.chef_name}
                       </p>
                       <DietaryBadges tags={rit.dietary_tags} compact={true} />
@@ -1780,7 +1780,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                   </div>
                   <button
                     onClick={() => handleRitualClick(rit.id, rit.cook_id)}
-                    className="w-full py-3.5 md:py-5 bg-slate-950 text-white rounded-xl md:rounded-2xl text-[8px] md:text-[10px] font-black uppercase tracking-widest group-hover:bg-orange-500 transition-all active:scale-95 shadow-md"
+                    className="w-full py-3.5 md:py-5 bg-slate-950 text-white rounded-xl md:rounded-2xl text-[11px] md:text-[11px] font-black uppercase tracking-widest group-hover:bg-orange-500 transition-all active:scale-95 shadow-md"
                   >
                     {language === "pt" ? tr("Explorar Ritual") : language === "en" ? tr("Explore Ritual") : tr("Explorer le Rituel")}
                   </button>
@@ -1790,7 +1790,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
           ) : (
             <div className="w-full py-20 text-center border-2 border-dashed border-slate-100 rounded-[3rem] flex flex-col items-center justify-center space-y-4">
               <ICONS.Inbox size={40} className="text-slate-100" />
-              <p className="text-slate-300 font-black uppercase text-[10px] tracking-widest italic max-w-xs leading-relaxed">
+              <p className="text-slate-300 font-black uppercase text-[11px] tracking-widest italic max-w-xs leading-relaxed">
                 {language === "pt" ? `Ainda sem rituais em tendência em ${selectedCity}.` : language === "en" ? `No trending rituals yet in ${selectedCity}.` : `Pas encore de rituels tendance à ${selectedCity}.`}
               </p>
             </div>
@@ -1814,7 +1814,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                 <>{tr("La Voix de la")} <span className="text-orange-500">{tr("Communauté.")}</span></>
               )}
             </h2>
-            <p className="text-[8px] font-black uppercase tracking-widest text-slate-400">
+            <p className="text-[11px] font-black uppercase tracking-widest text-slate-400">
               {language === "pt" ? tr("Excelência validada por membros Platinum.") : language === "en" ? tr("Excellence validated by Platinum members.") : tr("Excellence validée par nos membres Platinum.")}
             </p>
           </div>
@@ -1880,10 +1880,10 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                     />
                   </div>
                   <div className="space-y-0.5">
-                    <p className="font-black text-[10px] uppercase tracking-tighter text-slate-950">
+                    <p className="font-black text-[11px] uppercase tracking-tighter text-slate-950">
                       {tr(rev.name as any) as any}
                     </p>
-                    <p className="text-[7px] font-black text-orange-500 uppercase tracking-widest">
+                    <p className="text-[11px] font-black text-orange-500 uppercase tracking-widest">
                       {rev.role}
                     </p>
                   </div>
@@ -1908,7 +1908,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
             <div className="space-y-1">
               <div className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-orange-500/10 border border-orange-500/20 rounded-full">
                 <ICONS.Sparkles size={10} className="text-orange-400 animate-pulse" />
-                <span className="text-[8px] md:text-[9px] font-black tracking-widest text-orange-300 uppercase">
+                <span className="text-[11px] md:text-[11px] font-black tracking-widest text-orange-300 uppercase">
                   {tr("CONCIERGE DE IA SMART")}
                 </span>
               </div>
@@ -1923,7 +1923,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
             <button
               onClick={() => fetchAIRecommendations(userCuisines, userRestrictions)}
               disabled={isLoadingRecs}
-              className="px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 shrink-0 transition-all active:scale-95 disabled:opacity-50 cursor-pointer text-white self-start md:self-auto"
+              className="px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full text-[11px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 shrink-0 transition-all active:scale-95 disabled:opacity-50 cursor-pointer text-white self-start md:self-auto"
             >
               <ICONS.RefreshCw size={12} className={`${isLoadingRecs ? "animate-spin text-orange-400" : ""}`} />
               {tr("RECALCULAR")}
@@ -1935,7 +1935,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
             <div className="flex flex-col md:flex-row md:items-center gap-4 flex-1">
               {/* Cuisines Sub-section */}
               <div className="space-y-1.5">
-                <span className="text-[9px] font-black uppercase tracking-widest text-slate-400 block text-left">
+                <span className="text-[11px] font-black uppercase tracking-widest text-slate-400 block text-left">
                   {tr("Cozinhas Favoritas")}
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -1951,7 +1951,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                       <button
                         key={cuisine.id}
                         onClick={() => handleTogglePreference("cuisine", cuisine.id)}
-                        className={`px-2.5 py-1 rounded-full text-[10px] font-extrabold transition-all cursor-pointer ${
+                        className={`px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-all cursor-pointer ${
                           active
                             ? "bg-orange-500 text-white shadow-md shadow-orange-500/20"
                             : "bg-white/5 text-slate-300 hover:bg-white/10 border border-white/5"
@@ -1968,7 +1968,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
 
               {/* Restrictions Sub-section */}
               <div className="space-y-1.5">
-                <span className="text-[9px] font-black uppercase tracking-widest text-slate-400 block text-left">
+                <span className="text-[11px] font-black uppercase tracking-widest text-slate-400 block text-left">
                   {tr("Restrições")}
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -1983,7 +1983,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                       <button
                         key={res.id}
                         onClick={() => handleTogglePreference("dietary", res.id)}
-                        className={`px-2.5 py-1 rounded-full text-[10px] font-extrabold transition-all cursor-pointer ${
+                        className={`px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-all cursor-pointer ${
                           active
                             ? "bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20"
                             : "bg-white/5 text-slate-300 hover:bg-white/10 border border-white/5"
@@ -1999,7 +1999,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
 
             {!currentUser && (
               <div className="text-right shrink-0">
-                <span className="text-[8px] text-slate-500 italic block">
+                <span className="text-[11px] text-slate-500 italic block">
                   {tr("Autentique-se para gravar de forma permanente.")}
                 </span>
               </div>
@@ -2032,7 +2032,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
               <p className="text-xs font-medium text-slate-300">{recsError}</p>
               <button
                 onClick={() => fetchAIRecommendations(userCuisines, userRestrictions)}
-                className="px-4 py-1.5 bg-orange-500 hover:bg-orange-600 rounded-full text-[10px] font-black uppercase tracking-wider cursor-pointer text-white"
+                className="px-4 py-1.5 bg-orange-500 hover:bg-orange-600 rounded-full text-[11px] font-black uppercase tracking-wider cursor-pointer text-white"
               >
                 {tr("Tentar Novamente")}
               </button>
@@ -2043,7 +2043,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
               <p className="text-xs font-medium text-slate-300">
                 {tr("Não existem menus correspondentes ativos de momento.")}
               </p>
-              <p className="text-[10px] text-slate-400 max-w-xs mx-auto">
+              <p className="text-[11px] text-slate-400 max-w-xs mx-auto">
                 {tr("Selecione outras cozinhas para receber sugestões imediatas.")}
               </p>
             </div>
@@ -2068,12 +2068,12 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent" />
                     
                     {/* Badge */}
-                    <div className="absolute top-2 left-2 px-2 py-0.5 bg-orange-500 text-white text-[8px] font-black uppercase tracking-wider rounded-md shadow-md">
+                    <div className="absolute top-2 left-2 px-2 py-0.5 bg-orange-500 text-white text-[11px] font-black uppercase tracking-wider rounded-md shadow-md">
                       {rec.highlight || tr("Opção Premium")}
                     </div>
 
                     {/* Match Score */}
-                    <div className="absolute top-2 right-2 px-2 py-0.5 bg-black/70 border border-white/10 backdrop-blur-sm text-amber-400 text-[8px] font-black rounded-md">
+                    <div className="absolute top-2 right-2 px-2 py-0.5 bg-black/70 border border-white/10 backdrop-blur-sm text-amber-400 text-[11px] font-black rounded-md">
                       {rec.matchScore}{tr("% MATCH")}
                     </div>
 
@@ -2089,7 +2089,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                           />
                         </div>
                         <div className="text-left">
-                          <p className="text-[9px] font-extrabold text-white leading-tight truncate max-w-[120px]">
+                          <p className="text-[11px] font-extrabold text-white leading-tight truncate max-w-[120px]">
                             {rec.chef.nome}
                           </p>
                         </div>
@@ -2105,14 +2105,14 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                           {rec.menu.nome}
                         </h3>
                         <span className="text-[11px] font-black text-orange-400 shrink-0">
-                          {rec.menu.preco}€<span className="text-[8px] font-normal text-slate-400">/pax</span>
+                          {rec.menu.preco}€<span className="text-[11px] font-normal text-slate-400">/pax</span>
                         </span>
                       </div>
                     </div>
 
                     {/* Compact Verdict */}
                     <div className="bg-white/[0.03] border-l-2 border-orange-500 rounded-r-lg p-2 text-left">
-                      <p className="text-[9px] text-slate-300 italic leading-relaxed line-clamp-3">
+                      <p className="text-[11px] text-slate-300 italic leading-relaxed line-clamp-3">
                         "{rec.explanation}"
                       </p>
                     </div>
@@ -2121,8 +2121,8 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                     {rec.winePairingSuggestion && (
                       <div className="flex items-center gap-1.5 text-left shrink-0">
                         <ICONS.Coffee size={10} className="text-amber-500 shrink-0" />
-                        <p className="text-[8px] text-slate-400 leading-none truncate">
-                          <span className="font-black text-amber-500 uppercase text-[7px] mr-1">{tr("VINHO:")}</span>
+                        <p className="text-[11px] text-slate-400 leading-none truncate">
+                          <span className="font-black text-amber-500 uppercase text-[11px] mr-1">{tr("VINHO:")}</span>
                           {rec.winePairingSuggestion}
                         </p>
                       </div>
@@ -2131,7 +2131,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                     {/* Action Button - More compact */}
                     <button
                       onClick={() => onSelectChef(rec.menu.cookId || rec.menu.cook_id)}
-                      className="w-full py-1.5 bg-orange-500 hover:bg-orange-600 text-white rounded-lg text-[10px] font-black uppercase tracking-wider flex items-center justify-center gap-1 shadow-md hover:shadow-orange-500/20 transition-all active:scale-95 cursor-pointer"
+                      className="w-full py-1.5 bg-orange-500 hover:bg-orange-600 text-white rounded-lg text-[11px] font-black uppercase tracking-wider flex items-center justify-center gap-1 shadow-md hover:shadow-orange-500/20 transition-all active:scale-95 cursor-pointer"
                     >
                       <span>{tr("Reservar Menu")}</span>
                       <ICONS.ArrowRight size={10} className="group-hover:translate-x-0.5 transition-transform" />
@@ -2194,7 +2194,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                 <h4 className="font-black text-slate-950 md:text-sm uppercase tracking-tight">
                   {tr(item.title as any) as any}
                 </h4>
-                <p className="text-[7px] md:text-xs text-slate-500 font-medium leading-tight">
+                <p className="text-[11px] md:text-xs text-slate-500 font-medium leading-tight">
                   {tr(item.desc as any) as any}
                 </p>
               </div>
@@ -2230,7 +2230,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                   <h3 className="text-sm font-black uppercase tracking-widest text-slate-900">
                     {t("advanced_filters")}
                   </h3>
-                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wide mt-1">
+                  <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wide mt-1">
                     {language === "pt" ? tr("Personalize os seus resultados") : tr("Customize your results")}
                   </p>
                 </div>
@@ -2247,7 +2247,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
               <div className="flex-1 overflow-y-auto p-6 space-y-8 scrollbar-hide">
                 {/* 1. Price Range */}
                 <div className="space-y-3.5">
-                  <label className="text-[10px] font-extrabold uppercase text-slate-500 tracking-widest flex items-center gap-1.5 leading-none">
+                  <label className="text-[11px] font-extrabold uppercase text-slate-500 tracking-widest flex items-center gap-1.5 leading-none">
                     <ICONS.CreditCard size={13} className="text-orange-500" />
                     {t("price_range")}
                   </label>
@@ -2264,7 +2264,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                           key={range.id}
                           type="button"
                           onClick={() => setSelectedPriceRange(range.id)}
-                          className={`py-3 px-4 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-center transition-all cursor-pointer border ${
+                          className={`py-3 px-4 rounded-xl text-[11px] font-extrabold uppercase tracking-wider text-center transition-all cursor-pointer border ${
                             isSelected
                               ? "bg-orange-500 border-orange-500 text-white shadow-md shadow-orange-500/10"
                               : "bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-350 hover:bg-slate-100"
@@ -2275,14 +2275,14 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                       );
                     })}
                   </div>
-                  <p className="text-[8px] font-bold text-slate-400 uppercase tracking-wider">
+                  <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
                     {language === "pt" ? tr("Com base no preço médio por pessoa do menu do chef.") : tr("Based on average menu price per person.")}
                   </p>
                 </div>
 
                 {/* 2. Cuisine Type */}
                 <div className="space-y-3.5">
-                  <label className="text-[10px] font-extrabold uppercase text-slate-500 tracking-widest flex items-center gap-1.5 leading-none">
+                  <label className="text-[11px] font-extrabold uppercase text-slate-500 tracking-widest flex items-center gap-1.5 leading-none">
                     <ICONS.ChefHat size={13} className="text-orange-500" />
                     {t("cuisine")}
                   </label>
@@ -2293,7 +2293,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                         setSelectedCuisine(e.target.value);
                         setActiveCollectionId(null);
                       }}
-                      className="w-full bg-slate-50 border border-slate-200 hover:border-slate-300 rounded-xl px-4 py-3 font-extrabold text-[10px] uppercase outline-none text-slate-800 cursor-pointer shadow-xs appearance-none"
+                      className="w-full bg-slate-50 border border-slate-200 hover:border-slate-300 rounded-xl px-4 py-3 font-extrabold text-[11px] uppercase outline-none text-slate-800 cursor-pointer shadow-xs appearance-none"
                     >
                       <option value="all">{t("select_cuisine")}</option>
                       {CUISINES.map((cuisine) => (
@@ -2310,7 +2310,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
 
                 {/* 3. Average Rating */}
                 <div className="space-y-3.5">
-                  <label className="text-[10px] font-extrabold uppercase text-slate-500 tracking-widest flex items-center gap-1.5 leading-none">
+                  <label className="text-[11px] font-extrabold uppercase text-slate-500 tracking-widest flex items-center gap-1.5 leading-none">
                     <ICONS.Star size={13} className="text-orange-500" />
                     {language === "pt" ? tr("Classificação Média") : tr("Average Rating")}
                   </label>
@@ -2327,7 +2327,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                           key={opt.value}
                           type="button"
                           onClick={() => setSelectedRating(opt.value)}
-                          className={`py-3 px-4 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-center transition-all cursor-pointer border ${
+                          className={`py-3 px-4 rounded-xl text-[11px] font-extrabold uppercase tracking-wider text-center transition-all cursor-pointer border ${
                             isSelected
                               ? "bg-orange-500 border-orange-500 text-white shadow-md shadow-orange-500/10"
                               : "bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-350 hover:bg-slate-100"
@@ -2342,7 +2342,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
 
                 {/* 4. Dietary Restrictions */}
                 <div className="space-y-3.5">
-                  <label className="text-[10px] font-extrabold uppercase text-slate-500 tracking-widest flex items-center gap-1.5 leading-none">
+                  <label className="text-[11px] font-extrabold uppercase text-slate-500 tracking-widest flex items-center gap-1.5 leading-none">
                     <ICONS.Leaf size={13} className="text-orange-500" />
                     {t("dietary")}
                   </label>
@@ -2368,7 +2368,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                               setSelectedDietary((prev) => [...prev, diet.id]);
                             }
                           }}
-                          className={`px-3 py-2 rounded-xl text-[10px] font-extrabold uppercase tracking-wider transition-all flex items-center gap-1 cursor-pointer border ${
+                          className={`px-3 py-2 rounded-xl text-[11px] font-extrabold uppercase tracking-wider transition-all flex items-center gap-1 cursor-pointer border ${
                             isSelected
                               ? "bg-orange-500 border-orange-500 text-white shadow-xs"
                               : "bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-300 hover:bg-slate-100"
@@ -2391,14 +2391,14 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                     handleResetFilters();
                     setIsFilterDrawerOpen(false);
                   }}
-                  className="flex-1 py-3 px-4 bg-white border border-slate-200 hover:bg-slate-50 hover:border-slate-300 text-slate-650 rounded-xl font-extrabold text-[10px] uppercase tracking-wider transition-all active:scale-95 cursor-pointer text-center"
+                  className="flex-1 py-3 px-4 bg-white border border-slate-200 hover:bg-slate-50 hover:border-slate-300 text-slate-650 rounded-xl font-extrabold text-[11px] uppercase tracking-wider transition-all active:scale-95 cursor-pointer text-center"
                 >
                   {language === "pt" ? tr("Limpar Filtros") : tr("Clear Filters")}
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsFilterDrawerOpen(false)}
-                  className="flex-1 py-3 px-4 bg-orange-500 hover:bg-orange-600 text-white rounded-xl font-extrabold text-[10px] uppercase tracking-wider transition-all active:scale-95 cursor-pointer text-center shadow-lg shadow-orange-500/15"
+                  className="flex-1 py-3 px-4 bg-orange-500 hover:bg-orange-600 text-white rounded-xl font-extrabold text-[11px] uppercase tracking-wider transition-all active:scale-95 cursor-pointer text-center shadow-lg shadow-orange-500/15"
                 >
                   {language === "pt" ? `Ver ${filteredCooks.length} Chefs` : `Show ${filteredCooks.length} Chefs`}
                 </button>
@@ -2413,7 +2413,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
           <ICONS.ChefHat size={14} className="text-slate-900" />
           <span className="text-xs font-black tracking-tighter">{tr("Cookr")}</span>
         </div>
-        <p className="text-[8px] font-black uppercase tracking-[0.4em] text-slate-300">
+        <p className="text-[11px] font-black uppercase tracking-[0.4em] text-slate-300">
           {tr("© 2026 LUXURY GASTRONOMY HUB PORTUGAL")}
         </p>
       </footer>

@@ -43,10 +43,10 @@ const ViewLoadingPlaceholder = () => {
         </div>
       </div>
       <div className="space-y-0.5 text-center">
-        <p className="text-[9px] font-black uppercase text-slate-400 tracking-[0.25em] italic">
+        <p className="text-[11px] font-black uppercase text-slate-400 tracking-[0.25em] italic">
           {getLangText({ pt: "Carregando", es: "Cargando", en: "Loading", fr: "Chargement" })}
         </p>
-        <p className="text-[7px] font-bold text-slate-300 uppercase tracking-widest italic">{tr("Cookr Command Center")}</p>
+        <p className="text-[11px] font-bold text-slate-300 uppercase tracking-widest italic">{tr("Cookr Command Center")}</p>
       </div>
     </div>
   );
@@ -1408,7 +1408,7 @@ const App: React.FC = () => {
           }
         }
 
-        const roleLabel = effectiveRole === UserRole.COOK ? "Chef" : effectiveRole === UserRole.ADMIN ? "Admin" : "Cliente";
+        const roleLabel = effectiveRole === UserRole.COOK ? "Chef" : effectiveRole === UserRole.ADMIN ? "Admin" : tr("Cliente");
         addToast(`${getLangText({ pt: "Bem-vindo", es: "Bienvenido", en: "Welcome", fr: "Bienvenue" })}, ${user.nome}! (${roleLabel})`, "success");
       } else {
         setLoginError(
@@ -1811,13 +1811,13 @@ const App: React.FC = () => {
             <div className="flex items-center gap-3 sm:gap-6">
               <button
                 onClick={() => navigateTo("login-selection")}
-                className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-950 hover:text-orange-500 transition-colors cursor-pointer"
+                className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-950 hover:text-orange-500 transition-colors cursor-pointer"
               >
                 {tr("Entrar")}
               </button>
               <button
                 onClick={() => navigateTo("register-selection")}
-                className="h-8.5 sm:h-10 px-4 sm:px-6 bg-[#0A0A0B] text-white rounded-full font-bold text-[10px] sm:text-xs uppercase tracking-wider transition-all hover:bg-orange-500 shadow-md hover:shadow-orange-500/20 active:scale-95 flex items-center justify-center cursor-pointer relative before:absolute before:-inset-2 before:content-['']"
+                className="h-8.5 sm:h-10 px-4 sm:px-6 bg-[#0A0A0B] text-white rounded-full font-bold text-[11px] sm:text-xs uppercase tracking-wider transition-all hover:bg-orange-500 shadow-md hover:shadow-orange-500/20 active:scale-95 flex items-center justify-center cursor-pointer relative before:absolute before:-inset-2 before:content-['']"
               >
                 {tr("Aderir")}
               </button>
@@ -1828,7 +1828,7 @@ const App: React.FC = () => {
             <div className="space-y-1 sm:space-y-2">
               <div className="inline-flex items-center gap-1.5 bg-orange-50 px-2.5 py-0.5 sm:py-1 rounded-full border border-orange-100">
                 <ICONS.ShieldCheck className="text-orange-500" size={10} />
-                <span className="text-[8px] sm:text-[9px] font-bold text-orange-500 uppercase tracking-widest">
+                <span className="text-[11px] sm:text-[11px] font-bold text-orange-500 uppercase tracking-widest">
                   {tr("Acesso Seguro")}
                 </span>
               </div>
@@ -1854,7 +1854,7 @@ const App: React.FC = () => {
                   <h3 className="text-[2xs] sm:text-sm md:text-base font-black uppercase italic tracking-tight text-slate-950">
                     {tr("Sou Cliente")}
                   </h3>
-                  <p className="hidden sm:block text-[9px] sm:text-xs font-medium text-slate-400 leading-normal italic">
+                  <p className="hidden sm:block text-[11px] sm:text-xs font-medium text-slate-400 leading-normal italic">
                     {tr("Aceda aos seus rituais e chefs favoritos.")}
                   </p>
                 </div>
@@ -1878,7 +1878,7 @@ const App: React.FC = () => {
                   <h3 className="text-[2xs] sm:text-sm md:text-base font-black uppercase italic tracking-tight text-white">
                     {tr("Sou Chef")}
                   </h3>
-                  <p className="hidden sm:block text-[9px] sm:text-xs font-medium text-slate-400 leading-normal italic">
+                  <p className="hidden sm:block text-[11px] sm:text-xs font-medium text-slate-400 leading-normal italic">
                     {tr("Gerir a sua cozinha e reservas profissionais.")}
                   </p>
                 </div>
@@ -1889,13 +1889,13 @@ const App: React.FC = () => {
             </div>
 
             <div className="w-full max-w-xs mx-auto pt-3 border-t border-slate-100 flex flex-col items-center gap-1.5">
-              <div className="text-[7.5px] sm:text-[9px] font-bold uppercase text-slate-400 tracking-widest">
+              <div className="text-[11px] sm:text-[11px] font-bold uppercase text-slate-400 tracking-widest">
                 {tr("Ou aceda num instante")}
               </div>
               <button
                 type="button"
                 onClick={() => handleGoogleAuth()}
-                className="w-full h-9 sm:h-10 bg-white border border-slate-200 hover:border-slate-400 rounded-xl flex items-center justify-center gap-2 text-slate-800 font-bold text-[9px] sm:text-xs uppercase tracking-wider transition-all duration-300 relative before:absolute before:-inset-2 before:content-[''] cursor-pointer shadow-sm hover:shadow-md"
+                className="w-full h-9 sm:h-10 bg-white border border-slate-200 hover:border-slate-400 rounded-xl flex items-center justify-center gap-2 text-slate-800 font-bold text-[11px] sm:text-xs uppercase tracking-wider transition-all duration-300 relative before:absolute before:-inset-2 before:content-[''] cursor-pointer shadow-sm hover:shadow-md"
               >
                 <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
                   <path
@@ -1947,7 +1947,7 @@ const App: React.FC = () => {
 
             <form onSubmit={handleLogin} className="space-y-4 md:space-y-5">
               <div className="space-y-1.5">
-                <label className="text-[8px] font-black text-slate-400 uppercase tracking-[0.15em] ml-3">
+                <label className="text-[11px] font-black text-slate-400 uppercase tracking-[0.15em] ml-3">
                   {tr("Email de Acesso")}
                 </label>
                 <input
@@ -1960,7 +1960,7 @@ const App: React.FC = () => {
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-[8px] font-black text-slate-400 uppercase tracking-[0.15em] ml-3">
+                <label className="text-[11px] font-black text-slate-400 uppercase tracking-[0.15em] ml-3">
                   {tr("Palavra-passe")}
                 </label>
                 <input
@@ -1989,7 +1989,7 @@ const App: React.FC = () => {
                     className="text-red-500 shrink-0"
                     size={14}
                   />
-                  <p className="text-[10px] font-black text-red-600 uppercase tracking-tight leading-tight">
+                  <p className="text-[11px] font-black text-red-600 uppercase tracking-tight leading-tight">
                     {loginError}
                   </p>
                 </div>
@@ -2011,7 +2011,7 @@ const App: React.FC = () => {
                 <div className="absolute inset-0 flex items-center">
                   <div className="w-full border-t border-slate-100"></div>
                 </div>
-                <div className="relative flex justify-center text-[10px] font-black uppercase">
+                <div className="relative flex justify-center text-[11px] font-black uppercase">
                   <span className="bg-white px-3 text-slate-300 tracking-widest">
                     {tr("Ou continue com")}
                   </span>
@@ -2021,7 +2021,7 @@ const App: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleGoogleAuth(selectedRoleForAuth)}
-                className="w-full h-11 bg-slate-50 border border-slate-200 hover:border-orange-500 rounded-xl flex items-center justify-center gap-2.5 text-slate-700 font-black text-[10px] uppercase tracking-widest hover:bg-white hover:text-orange-500 transition-all active:scale-[0.98]"
+                className="w-full h-11 bg-slate-50 border border-slate-200 hover:border-orange-500 rounded-xl flex items-center justify-center gap-2.5 text-slate-700 font-black text-[11px] uppercase tracking-widest hover:bg-white hover:text-orange-500 transition-all active:scale-[0.98]"
               >
                 <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
                   <path
@@ -2047,7 +2047,7 @@ const App: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigateTo("login-selection")}
-                className="w-full text-[10px] font-black text-slate-300 uppercase tracking-widest hover:text-slate-950 transition-colors"
+                className="w-full text-[11px] font-black text-slate-300 uppercase tracking-widest hover:text-slate-950 transition-colors"
               >
                 {tr("Voltar à seleção")}
               </button>
@@ -2068,13 +2068,13 @@ const App: React.FC = () => {
             <div className="flex items-center gap-3 sm:gap-6">
               <button
                 onClick={() => navigateTo("login-selection")}
-                className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-950 hover:text-orange-500 transition-colors cursor-pointer"
+                className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-950 hover:text-orange-500 transition-colors cursor-pointer"
               >
                 {tr("Entrar")}
               </button>
               <button
                 onClick={() => navigateTo("register-selection")}
-                className="h-8.5 sm:h-10 px-4 sm:px-6 bg-[#0A0A0B] text-white rounded-full font-bold text-[10px] sm:text-xs uppercase tracking-wider transition-all hover:bg-orange-500 shadow-md hover:shadow-orange-500/20 active:scale-95 flex items-center justify-center cursor-pointer relative before:absolute before:-inset-2 before:content-['']"
+                className="h-8.5 sm:h-10 px-4 sm:px-6 bg-[#0A0A0B] text-white rounded-full font-bold text-[11px] sm:text-xs uppercase tracking-wider transition-all hover:bg-orange-500 shadow-md hover:shadow-orange-500/20 active:scale-95 flex items-center justify-center cursor-pointer relative before:absolute before:-inset-2 before:content-['']"
               >
                 {tr("Aderir")}
               </button>
@@ -2085,7 +2085,7 @@ const App: React.FC = () => {
             <div className="space-y-1 sm:space-y-2">
               <div className="inline-flex items-center gap-1.5 bg-orange-50 px-2.5 py-0.5 sm:py-1 rounded-full border border-orange-100">
                 <ICONS.Star className="text-orange-500" size={10} />
-                <span className="text-[8px] sm:text-[9px] font-bold text-orange-500 uppercase tracking-widest">
+                <span className="text-[11px] sm:text-[11px] font-bold text-orange-500 uppercase tracking-widest">
                   {tr("Junte-se à Comunidade")}
                 </span>
               </div>
@@ -2108,7 +2108,7 @@ const App: React.FC = () => {
                   <h3 className="text-[2xs] sm:text-sm md:text-base font-black uppercase italic tracking-tight text-slate-950">
                     {tr("Registo Cliente")}
                   </h3>
-                  <p className="hidden sm:block text-[9px] sm:text-xs font-medium text-slate-400 leading-normal italic">
+                  <p className="hidden sm:block text-[11px] sm:text-xs font-medium text-slate-400 leading-normal italic">
                     {tr("Descubra os melhores chefs e menus exclusivos.")}
                   </p>
                 </div>
@@ -2129,7 +2129,7 @@ const App: React.FC = () => {
                   <h3 className="text-[2xs] sm:text-sm md:text-base font-black uppercase italic tracking-tight text-white">
                     {tr("Registo Chef")}
                   </h3>
-                  <p className="hidden sm:block text-[9px] sm:text-xs font-medium text-slate-400 leading-normal italic">
+                  <p className="hidden sm:block text-[11px] sm:text-xs font-medium text-slate-400 leading-normal italic">
                     {tr("Profissionalize o seu serviço e ganhe visibilidade.")}
                   </p>
                 </div>
@@ -2140,13 +2140,13 @@ const App: React.FC = () => {
             </div>
 
             <div className="w-full max-w-xs mx-auto pt-3 border-t border-slate-100 flex flex-col items-center gap-1.5">
-              <div className="text-[7.5px] sm:text-[9px] font-bold uppercase text-slate-400 tracking-widest">
+              <div className="text-[11px] sm:text-[11px] font-bold uppercase text-slate-400 tracking-widest">
                 {tr("Ou registe-se num clique")}
               </div>
               <button
                 type="button"
                 onClick={() => handleGoogleAuth()}
-                className="w-full h-9 sm:h-10 bg-white border border-slate-200 hover:border-orange-500 rounded-xl flex items-center justify-center gap-2 text-slate-800 font-bold text-[9px] sm:text-xs uppercase tracking-wider transition-all duration-300 relative before:absolute before:-inset-2 before:content-[''] cursor-pointer shadow-sm hover:shadow-md"
+                className="w-full h-9 sm:h-10 bg-white border border-slate-200 hover:border-orange-500 rounded-xl flex items-center justify-center gap-2 text-slate-800 font-bold text-[11px] sm:text-xs uppercase tracking-wider transition-all duration-300 relative before:absolute before:-inset-2 before:content-[''] cursor-pointer shadow-sm hover:shadow-md"
               >
                 <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
                   <path
@@ -2263,7 +2263,7 @@ const App: React.FC = () => {
 
             {currentUser.admin_notes && (
               <div className="bg-red-50/50 border border-red-100/50 p-4 rounded-2xl text-left">
-                <span className="text-[9px] font-bold uppercase text-red-700 block mb-1">{tr("Motivo administrativo:")}</span>
+                <span className="text-[11px] font-bold uppercase text-red-700 block mb-1">{tr("Motivo administrativo:")}</span>
                 <p className="text-xs text-slate-700 italic">
                   "{currentUser.admin_notes}"
                 </p>
@@ -2513,16 +2513,16 @@ const App: React.FC = () => {
       {realAdminUser && (
         <div className="sticky top-[calc(4rem+env(safe-area-inset-top,0px))] md:top-0 z-[45] w-full bg-gradient-to-r from-amber-600 via-orange-600 to-red-600 text-white px-3 sm:px-4 py-2 sm:py-2.5 flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs font-bold shadow-2xl border-b border-white/20 animate-in slide-in-from-top duration-300 gap-2">
           <div className="flex items-center gap-2 sm:gap-2.5 flex-wrap">
-            <span className="bg-white/20 backdrop-blur-sm px-2 sm:px-2.5 py-0.5 rounded-md text-[9px] sm:text-[9.5px] font-black tracking-widest uppercase shadow-2xs">
+            <span className="bg-white/20 backdrop-blur-sm px-2 sm:px-2.5 py-0.5 rounded-md text-[11px] sm:text-[11px] font-black tracking-widest uppercase shadow-2xs">
               {tr("MODO SIMULAÇÃO")}
             </span>
-            <span className="text-[10px] sm:text-[11px] font-medium">
+            <span className="text-[11px] sm:text-[11px] font-medium">
               {tr("A visualizar como")} <strong className="underline decoration-amber-300 font-black">{currentUser?.nome}</strong> ({currentUser?.email} — <span className="uppercase font-bold">{currentUser?.role}</span>)
             </span>
           </div>
           <button
             onClick={handleStopImpersonation}
-            className="self-end sm:self-auto bg-white text-slate-950 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-lg text-[9px] sm:text-[10px] font-black uppercase tracking-wider hover:bg-slate-100 transition-all shadow-md active:scale-95 cursor-pointer flex items-center gap-1.5 shrink-0"
+            className="self-end sm:self-auto bg-white text-slate-950 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-lg text-[11px] sm:text-[11px] font-black uppercase tracking-wider hover:bg-slate-100 transition-all shadow-md active:scale-95 cursor-pointer flex items-center gap-1.5 shrink-0"
           >
             <ICONS.X size={12} />
             <span>{tr("Sair da Simulação")}</span>
@@ -2632,7 +2632,7 @@ const App: React.FC = () => {
                     addToast(getLangText({ pt: "Erro ao criar perfil Google.", es: "Error al crear perfil de Google.", en: "Error creating Google profile.", fr: "Erreur lors de la création du profil Google." }), "error");
                   }
                 }}
-                className="w-full py-4 bg-orange-500 hover:bg-orange-600 text-white rounded-2xl font-black uppercase tracking-widest text-[10px] transition-all flex items-center justify-center gap-3 active:scale-95"
+                className="w-full py-4 bg-orange-500 hover:bg-orange-600 text-white rounded-2xl font-black uppercase tracking-widest text-[11px] transition-all flex items-center justify-center gap-3 active:scale-95"
               >
                 <ICONS.Users size={14} />
                 {getLangText({ pt: "Ser Cliente", es: "Ser Cliente", en: "Be a Client", fr: "Être Client" })}
@@ -2664,7 +2664,7 @@ const App: React.FC = () => {
                     addToast(getLangText({ pt: "Erro ao criar perfil de chef.", es: "Error al crear perfil de chef.", en: "Error creating chef profile.", fr: "Erreur lors de la création du profil de chef." }), "error");
                   }
                 }}
-                className="w-full py-4 bg-slate-950 hover:bg-slate-800 text-white rounded-2xl font-black uppercase tracking-widest text-[10px] transition-all flex items-center justify-center gap-3 active:scale-95"
+                className="w-full py-4 bg-slate-950 hover:bg-slate-800 text-white rounded-2xl font-black uppercase tracking-widest text-[11px] transition-all flex items-center justify-center gap-3 active:scale-95"
               >
                 <ICONS.ChefHat size={14} />
                 {getLangText({ pt: "Candidatar como Chef", es: "Postularse como Chef", en: "Apply as Chef", fr: "Postuler comme Chef" })}
@@ -2675,7 +2675,7 @@ const App: React.FC = () => {
                 setShowRoleSelectionModal(false);
                 setGooglePendingUser(null);
               }}
-              className="text-[9px] font-black uppercase tracking-widest text-slate-300 hover:text-slate-950 transition-colors block mx-auto pt-2"
+              className="text-[11px] font-black uppercase tracking-widest text-slate-300 hover:text-slate-950 transition-colors block mx-auto pt-2"
             >
               {getLangText({ pt: "Cancelar", es: "Cancelar", en: "Cancel", fr: "Annuler" })}
             </button>

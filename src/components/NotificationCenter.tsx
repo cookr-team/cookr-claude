@@ -241,7 +241,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
               <div className="w-10 h-10 rounded-xl bg-orange-50 text-orange-500 flex items-center justify-center relative">
                 <Bell size={18} />
                 {unreadCount > 0 && (
-                  <span className="absolute -top-1 -right-1 w-5 h-5 bg-orange-500 text-white text-[9px] font-black rounded-full flex items-center justify-center border-2 border-white animate-bounce">
+                  <span className="absolute -top-1 -right-1 w-5 h-5 bg-orange-500 text-white text-[11px] font-black rounded-full flex items-center justify-center border-2 border-white animate-bounce">
                     {unreadCount}
                   </span>
                 )}
@@ -250,7 +250,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
                 <h3 className="text-sm font-black uppercase tracking-wider text-slate-900">
                   {tr("Alertas do Sistema")}
                 </h3>
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">
                   {tr("Centro de Notificações")}
                 </p>
               </div>
@@ -265,7 +265,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
 
           {/* Controls bar */}
           {notifications.length > 0 && (
-            <div className="px-6 py-2.5 bg-slate-50/50 border-b border-slate-100 flex items-center justify-between text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+            <div className="px-6 py-2.5 bg-slate-50/50 border-b border-slate-100 flex items-center justify-between text-[11px] font-bold text-slate-500 uppercase tracking-wider">
               <span>{notifications.length} {tr("Alertas no total")}</span>
               <div className="flex items-center gap-4">
                 {unreadCount > 0 && (
@@ -300,7 +300,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
               <button
                 key={f.id}
                 onClick={() => setActiveFilter(f.id as any)}
-                className={`px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer border whitespace-nowrap
+                className={`px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer border whitespace-nowrap
                   ${activeFilter === f.id
                     ? "bg-slate-950 border-slate-950 text-white shadow-sm"
                     : "bg-slate-50 border-slate-100 text-slate-500 hover:bg-slate-100"
@@ -316,7 +316,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
             {isLoading ? (
               <div className="h-48 flex flex-col items-center justify-center text-slate-400 space-y-2">
                 <div className="w-6 h-6 border-2 border-orange-500 border-t-transparent rounded-full animate-spin" />
-                <span className="text-[10px] font-bold uppercase tracking-wider">{tr("A carregar alertas...")}</span>
+                <span className="text-[11px] font-bold uppercase tracking-wider">{tr("A carregar alertas...")}</span>
               </div>
             ) : filteredNotifs.length === 0 ? (
               <div className="h-64 flex flex-col items-center justify-center text-center space-y-4">
@@ -327,7 +327,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
                   <h4 className="text-xs font-black uppercase text-slate-900 tracking-wider">
                     {tr("Nenhum alerta encontrado")}
                   </h4>
-                  <p className="text-[10px] font-medium text-slate-400 mt-1 max-w-[200px] mx-auto leading-relaxed">
+                  <p className="text-[11px] font-medium text-slate-400 mt-1 max-w-[200px] mx-auto leading-relaxed">
                     {tr("Não existem notificações correspondentes a este filtro no seu histórico.")}
                   </p>
                 </div>
@@ -347,13 +347,13 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
 
                     <div className="flex-1 min-w-0 space-y-1">
                       <div className="flex items-center gap-1.5">
-                        <span className={`px-1.5 py-0.5 rounded text-[7.5px] font-black uppercase tracking-wider border ${getNotificationBadgeClass(notif.type)}`}>
+                        <span className={`px-1.5 py-0.5 rounded text-[11px] font-black uppercase tracking-wider border ${getNotificationBadgeClass(notif.type)}`}>
                           {notif.type}
                         </span>
                         {!notif.read && (
                           <span className="w-1.5 h-1.5 bg-orange-500 rounded-full animate-ping" />
                         )}
-                        <span className="text-[8.5px] font-mono text-slate-400 uppercase tracking-widest ml-auto">
+                        <span className="text-[11px] font-mono text-slate-400 uppercase tracking-widest ml-auto">
                           {formatTime(notif.created_at)}
                         </span>
                       </div>
@@ -366,14 +366,14 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
                         {!notif.read && (
                           <button
                             onClick={() => handleMarkAsRead(notif.id)}
-                            className="text-[9px] font-black text-orange-500 uppercase tracking-widest hover:text-orange-600 cursor-pointer"
+                            className="text-[11px] font-black text-orange-500 uppercase tracking-widest hover:text-orange-600 cursor-pointer"
                           >
                             {tr("Marcar como lida")}
                           </button>
                         )}
                         <button
                           onClick={() => handleDelete(notif.id)}
-                          className="text-[9px] font-black text-slate-400 hover:text-red-500 uppercase tracking-widest cursor-pointer ml-auto"
+                          className="text-[11px] font-black text-slate-400 hover:text-red-500 uppercase tracking-widest cursor-pointer ml-auto"
                         >
                           {tr("Eliminar")}
                         </button>

@@ -331,13 +331,13 @@ export const ExcellenceStandard: React.FC<ExcellenceStandardProps> = ({ onExplor
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent" />
 
                     {/* Step Number Indicator */}
-                    <div className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full bg-slate-950/70 backdrop-blur-md border border-white/10 text-white font-mono text-[10px] font-bold tracking-widest flex items-center gap-1.5">
+                    <div className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full bg-slate-950/70 backdrop-blur-md border border-white/10 text-white font-mono text-[11px] font-bold tracking-widest flex items-center gap-1.5">
                       <span className="w-1.5 h-1.5 rounded-full bg-orange-500" />
                       <span>{card.number}</span>
                     </div>
 
                     {/* Floating Editorial Seal Badge */}
-                    <div className="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-md shadow-sm border border-slate-100 text-slate-800 text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5">
+                    <div className="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-md shadow-sm border border-slate-100 text-slate-800 text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5">
                       <IconComponent size={12} className="text-orange-500" />
                       <span>{card.floatingTag[currentLang]}</span>
                     </div>

@@ -167,7 +167,7 @@ const ChatView: React.FC<ChatViewProps> = ({
                   referrerPolicy="no-referrer"
                 />
               ) : (
-                <div className="w-full h-full flex items-center justify-center font-bold text-slate-300 text-[10px]">
+                <div className="w-full h-full flex items-center justify-center font-bold text-slate-300 text-[11px]">
                   {(partner?.nome || "U").charAt(0)}
                 </div>
               )}
@@ -178,7 +178,7 @@ const ChatView: React.FC<ChatViewProps> = ({
               </h4>
               <div className="flex items-center gap-1 mt-0.5">
                 <div className="w-1 h-1 bg-emerald-500 rounded-full animate-pulse" />
-                <span className="text-[7px] font-bold text-slate-400 uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
                   {tr("Online")}
                 </span>
               </div>
@@ -206,7 +206,7 @@ const ChatView: React.FC<ChatViewProps> = ({
                   {msg.content}
                 </p>
                 <p
-                  className={`text-[6px] font-bold uppercase tracking-wider mt-1.5 ${isMe ? "text-white/30" : "text-slate-300"}`}
+                  className={`text-[11px] font-bold uppercase tracking-wider mt-1.5 ${isMe ? "text-white/30" : "text-slate-300"}`}
                 >
                   {new Date(msg.created_at).toLocaleTimeString([], {
                     hour: "2-digit",
@@ -224,7 +224,7 @@ const ChatView: React.FC<ChatViewProps> = ({
       <div className="p-3 sm:p-4 pb-[calc(env(safe-area-inset-bottom,0px)+0.75rem)] bg-white border-t border-slate-100">
         {isReadOnly ? (
           <div className="max-w-2xl mx-auto p-3 bg-slate-50 rounded-xl border border-dashed border-slate-200 text-center">
-            <p className="text-[8px] font-bold text-slate-400 uppercase tracking-wider italic">
+            <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider italic">
               {tr("O Ritual terminou. Esta conversa está em modo de visualização.")}
             </p>
           </div>

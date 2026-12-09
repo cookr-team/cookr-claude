@@ -96,7 +96,7 @@ const ChatSupport: React.FC<ChatSupportProps> = ({ user }) => {
                   </h4>
                   <div className="flex items-center gap-1.5">
                     <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />
-                    <span className="text-[8px] font-black text-white/40 uppercase tracking-widest">
+                    <span className="text-[11px] font-black text-white/40 uppercase tracking-widest">
                       {tr("Online Agora")}
                     </span>
                   </div>
@@ -187,7 +187,7 @@ const ChatSupport: React.FC<ChatSupportProps> = ({ user }) => {
           />
         )}
         {!isOpen && (
-          <div className="absolute -top-1 -right-1 w-5 h-5 bg-slate-950 text-white text-[8px] font-black rounded-full flex items-center justify-center border-2 border-white animate-bounce">
+          <div className="absolute -top-1 -right-1 w-5 h-5 bg-slate-950 text-white text-[11px] font-black rounded-full flex items-center justify-center border-2 border-white animate-bounce">
             1
           </div>
         )}

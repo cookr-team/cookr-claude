@@ -820,7 +820,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                     <p className="font-bold text-xs uppercase tracking-wider">
                       {tr(addr.label as any) as any}
                     </p>
-                    <p className="text-[9px] font-semibold opacity-60 uppercase italic">
+                    <p className="text-[11px] font-semibold opacity-60 uppercase italic">
                       {addr.address}, {addr.city}
                     </p>
                   </div>
@@ -835,7 +835,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
             <div className="pt-2">
               <button
                 onClick={() => setShowAvailabilityModal(false)}
-                className="w-full h-10 bg-slate-100 text-slate-400 rounded-lg font-bold text-[10px] uppercase tracking-wider hover:text-slate-950 transition-all"
+                className="w-full h-10 bg-slate-100 text-slate-400 rounded-lg font-bold text-[11px] uppercase tracking-wider hover:text-slate-950 transition-all"
               >
                 {tr("Cancelar")}
               </button>
@@ -868,7 +868,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
               <button
                 type="button"
                 onClick={() => coverInputRef.current?.click()}
-                className="flex items-center gap-1.5 px-3.5 py-2 bg-slate-900/70 hover:bg-slate-900 backdrop-blur-md text-white rounded-xl text-[10px] font-bold uppercase tracking-wider transition-all border border-white/10 shadow-lg active:scale-95"
+                className="flex items-center gap-1.5 px-3.5 py-2 bg-slate-900/70 hover:bg-slate-900 backdrop-blur-md text-white rounded-xl text-[11px] font-bold uppercase tracking-wider transition-all border border-white/10 shadow-lg active:scale-95"
               >
                 <ICONS.Camera size={13} />
                 <span>{uploading === "cover" ? tr("A carregar...") : tr("Alterar Capa")}</span>
@@ -978,7 +978,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                 )}
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 shadow-2xs">
                   <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />
-                  <span className="text-[10px] font-bold uppercase tracking-wider">
+                  <span className="text-[11px] font-bold uppercase tracking-wider">
                     {tr("Chef Certificado")}
                   </span>
                 </div>
@@ -1108,12 +1108,12 @@ const CookProfile: React.FC<CookProfileProps> = ({
                 </div>
                 <div className="text-left">
                   <h4
-                    className={`font-bold text-[9px] uppercase tracking-wider ${editedUser.isAvailable ? "text-white" : "text-slate-950"}`}
+                    className={`font-bold text-[11px] uppercase tracking-wider ${editedUser.isAvailable ? "text-white" : "text-slate-950"}`}
                   >
                     {tr("Modo")} {editedUser.isAvailable ? tr("Online") : tr("Offline")}
                   </h4>
                   <p
-                    className={`text-[7.5px] font-bold uppercase tracking-wider ${editedUser.isAvailable ? "text-emerald-500" : "text-slate-400"}`}
+                    className={`text-[11px] font-bold uppercase tracking-wider ${editedUser.isAvailable ? "text-emerald-500" : "text-slate-400"}`}
                   >
                     {editedUser.isAvailable ? tr("Visível na Busca") : tr("Invisível")}
                   </p>
@@ -1122,7 +1122,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
 
               <button
                 onClick={toggleAvailability}
-                className={`w-full h-9 rounded-lg font-bold text-[8.5px] uppercase tracking-wider transition-all active:scale-95 shadow-sm ${editedUser.isAvailable ? "bg-emerald-500 text-white hover:bg-emerald-400" : "bg-slate-950 text-white hover:bg-slate-850"}`}
+                className={`w-full h-9 rounded-lg font-bold text-[11px] uppercase tracking-wider transition-all active:scale-95 shadow-sm ${editedUser.isAvailable ? "bg-emerald-500 text-white hover:bg-emerald-400" : "bg-slate-950 text-white hover:bg-slate-850"}`}
               >
                 {editedUser.isAvailable ? tr("Ficar Offline") : tr("Ficar Online")}
               </button>
@@ -1160,7 +1160,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id as any)}
-                  className={`w-full h-9.5 px-4 rounded-lg flex items-center gap-3 font-bold text-[8.5px] uppercase tracking-wider transition-all ${activeTab === tab.id ? "bg-orange-500 text-white shadow-md shadow-orange-500/10" : "text-slate-400 hover:bg-slate-50 hover:text-slate-950"}`}
+                  className={`w-full h-9.5 px-4 rounded-lg flex items-center gap-3 font-bold text-[11px] uppercase tracking-wider transition-all ${activeTab === tab.id ? "bg-orange-500 text-white shadow-md shadow-orange-500/10" : "text-slate-400 hover:bg-slate-50 hover:text-slate-950"}`}
                 >
                   {tab.icon}
                   {tr(tab.label as any) as any}
@@ -1171,7 +1171,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
             {/* Stats Card - Small Info */}
             <div className="bg-slate-50/55 p-4 rounded-xl border border-slate-100 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[7.5px] font-bold text-slate-400 uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
                   {tr("Saldo Total")}
                 </span>
                 <ICONS.CreditCard size={12} className="text-orange-500" />
@@ -1181,7 +1181,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
               </p>
               <button
                 onClick={() => onNavigate("earnings")}
-                className="text-[7.5px] font-bold text-orange-500 uppercase tracking-wider hover:underline block"
+                className="text-[11px] font-bold text-orange-500 uppercase tracking-wider hover:underline block"
               >
                 {tr("Ver Relatórios")}
               </button>
@@ -1189,7 +1189,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
 
             <button
               onClick={onLogout}
-              className="w-full h-9 flex items-center justify-center gap-2 text-red-500/80 font-bold text-[8.5px] uppercase tracking-wider hover:text-red-600 transition-all"
+              className="w-full h-9 flex items-center justify-center gap-2 text-red-500/80 font-bold text-[11px] uppercase tracking-wider hover:text-red-600 transition-all"
             >
               <ICONS.XCircle size={13} />
               {tr("Sair da Plataforma")}
@@ -1202,7 +1202,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
               {activeTab === "perfil" && (
                 <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-355">
                   <div className="space-y-1">
-                    <span className="text-[8.5px] font-bold text-orange-500 uppercase tracking-widest block">
+                    <span className="text-[11px] font-bold text-orange-500 uppercase tracking-widest block">
                       {tr("Identidade Gastronómica")}
                     </span>
                     <h2 className="text-xl md:text-2xl font-extrabold text-slate-950 tracking-tight uppercase leading-none">
@@ -1211,7 +1211,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                   </div>
 
                   <div className="space-y-4">
-                    <label className="text-[8px] font-black text-slate-400 uppercase tracking-widest ml-2">
+                    <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-2">
                       {tr("Bio Profissional")}
                     </label>
                     <textarea
@@ -1229,7 +1229,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                   </div>
 
                   <div className="space-y-3">
-                    <label className="text-[8px] font-bold text-slate-400 uppercase tracking-wider ml-1">
+                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider ml-1">
                       {tr("Especialidades (Máx. 4)")}
                     </label>
                     <div className="flex flex-wrap gap-1.5 text-left items-center">
@@ -1254,7 +1254,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                                 especialidades: updated,
                               });
                             }}
-                            className={`px-3 py-1.5 rounded-lg text-[8.5px] font-bold uppercase tracking-wider transition-all border ${isSelected ? "bg-orange-500 text-white border-orange-500 shadow-sm" : "bg-slate-50 text-slate-400 border-slate-100 hover:border-slate-200 hover:bg-slate-100"}`}
+                            className={`px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all border ${isSelected ? "bg-orange-500 text-white border-orange-500 shadow-sm" : "bg-slate-50 text-slate-400 border-slate-100 hover:border-slate-200 hover:bg-slate-100"}`}
                           >
                             {tr(c.label as any) as any}
                           </button>
@@ -1267,7 +1267,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                     <div className="bg-slate-50/60 p-4 rounded-xl space-y-2 border border-slate-100">
                       <ICONS.Clock className="text-orange-500" size={15} />
                       <div className="space-y-0.5">
-                        <label className="text-[7.5px] font-bold text-slate-400 uppercase tracking-wider block">
+                        <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
                           {tr("Experiência")}
                         </label>
                         <div className="flex items-baseline gap-1.5">
@@ -1283,7 +1283,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                               })
                             }
                           />
-                          <span className="font-bold text-slate-300 uppercase text-[8px]">
+                          <span className="font-bold text-slate-300 uppercase text-[11px]">
                             {tr("Anos")}
                           </span>
                         </div>
@@ -1292,7 +1292,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                     <div className="bg-slate-50/60 p-4 rounded-xl space-y-2 border border-slate-100">
                       <ICONS.Globe className="text-orange-500" size={15} />
                       <div className="space-y-0.5">
-                        <label className="text-[7.5px] font-bold text-slate-400 uppercase tracking-wider block">
+                        <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
                           {tr("Idiomas de Serviço")}
                         </label>
                         <div className="flex flex-wrap gap-1.5 pt-1">
@@ -1310,7 +1310,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                                 key={lang.id}
                                 disabled={!isEditing}
                                 onClick={() => toggleItem("idiomas", lang.id)}
-                                className={`px-2 py-1 rounded text-[7.5px] font-bold uppercase tracking-wider transition-all border ${isSelected ? "bg-slate-950 text-white border-slate-950 shadow-sm" : "bg-white text-slate-400 border-slate-100 hover:border-slate-200"}`}
+                                className={`px-2 py-1 rounded text-[11px] font-bold uppercase tracking-wider transition-all border ${isSelected ? "bg-slate-950 text-white border-slate-950 shadow-sm" : "bg-white text-slate-400 border-slate-100 hover:border-slate-200"}`}
                               >
                                 {tr(lang.label as any) as any}
                               </button>
@@ -1331,7 +1331,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                             Certificações & Prémios Gastronómicos
                           </h3>
                         </div>
-                        <p className="text-[9px] text-slate-400 font-medium">
+                        <p className="text-[11px] text-slate-400 font-medium">
                           {tr("Formações culinárias, diplomas de alta gastronomia e prémios recebidos para aumentar a confiança dos clientes.")}
                         </p>
                       </div>
@@ -1342,7 +1342,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                           if (!isEditing) setIsEditing(true);
                           handleOpenCertModal();
                         }}
-                        className="px-3 py-2 bg-orange-500 text-white rounded-xl text-[8.5px] font-extrabold uppercase tracking-wider hover:bg-slate-950 transition-all flex items-center justify-center gap-1.5 shadow-sm shrink-0 active:scale-95"
+                        className="px-3 py-2 bg-orange-500 text-white rounded-xl text-[11px] font-extrabold uppercase tracking-wider hover:bg-slate-950 transition-all flex items-center justify-center gap-1.5 shadow-sm shrink-0 active:scale-95"
                       >
                         <Plus size={12} />
                         <span>{tr("Adicionar Certificação / Prémio")}</span>
@@ -1356,7 +1356,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                         </div>
                         <div className="space-y-0.5">
                           <p className="text-xs font-bold text-slate-700">{tr("Nenhuma certificação ou prémio adicionado.")}</p>
-                          <p className="text-[10px] text-slate-400 max-w-sm mx-auto">
+                          <p className="text-[11px] text-slate-400 max-w-sm mx-auto">
                             {tr("Adiciona diplomas de escolas gastronómicas, cursos de alta cozinha ou distinções para destacar o teu perfil.")}
                           </p>
                         </div>
@@ -1366,7 +1366,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                             if (!isEditing) setIsEditing(true);
                             handleOpenCertModal();
                           }}
-                          className="px-3 py-1.5 bg-white border border-slate-200 text-slate-700 rounded-lg text-[8.5px] font-extrabold uppercase tracking-wider hover:bg-slate-100 transition-all shadow-sm"
+                          className="px-3 py-1.5 bg-white border border-slate-200 text-slate-700 rounded-lg text-[11px] font-extrabold uppercase tracking-wider hover:bg-slate-100 transition-all shadow-sm"
                         >
                           {tr("+ Adicionar Primeira Certificação")}
                         </button>
@@ -1409,7 +1409,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                                   </div>
                                   <div>
                                     <span
-                                      className={`px-1.5 py-0.5 rounded text-[6.5px] font-black uppercase tracking-wider ${
+                                      className={`px-1.5 py-0.5 rounded text-[11px] font-black uppercase tracking-wider ${
                                         isAward
                                           ? "bg-amber-500/15 text-amber-700"
                                           : isTraining
@@ -1424,7 +1424,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                                           : tr("Certificação Oficial")}
                                     </span>
                                     {cert.year && (
-                                      <span className="ml-1.5 text-[8px] font-bold text-slate-400">
+                                      <span className="ml-1.5 text-[11px] font-bold text-slate-400">
                                         • {cert.year}
                                       </span>
                                     )}
@@ -1461,18 +1461,18 @@ const CookProfile: React.FC<CookProfileProps> = ({
                                 <h4 className="text-[11px] font-bold text-slate-900 leading-snug">
                                   {tr(cert.title as any) as any}
                                 </h4>
-                                <p className="text-[9px] font-semibold text-slate-500">
+                                <p className="text-[11px] font-semibold text-slate-500">
                                   {cert.issuer}
                                 </p>
                               </div>
 
                               {cert.description && (
-                                <p className="text-[8.5px] text-slate-600 leading-relaxed italic border-l-2 border-orange-400/60 pl-2">
+                                <p className="text-[11px] text-slate-600 leading-relaxed italic border-l-2 border-orange-400/60 pl-2">
                                   "{tr(cert.description as any) as any}"
                                 </p>
                               )}
 
-                              <div className="pt-0.5 flex items-center gap-1 text-[7px] font-bold uppercase text-emerald-600 tracking-wider">
+                              <div className="pt-0.5 flex items-center gap-1 text-[11px] font-bold uppercase text-emerald-600 tracking-wider">
                                 <CheckCircle2 size={10} className="text-emerald-500" />
                                 <span>{tr("Verificado Cookr")}</span>
                               </div>
@@ -1493,7 +1493,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                             {tr("Galeria de Portefólio")}
                           </h3>
                         </div>
-                        <p className="text-[10px] text-slate-500 font-medium">
+                        <p className="text-[11px] text-slate-500 font-medium">
                           {tr("Adicione fotografias dos seus melhores pratos e serviços.")}
                         </p>
                       </div>
@@ -1505,7 +1505,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                           className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-50 text-orange-600 hover:bg-orange-100 transition-colors disabled:opacity-60"
                         >
                           <Plus size={12} strokeWidth={3} />
-                          <span className="text-[9px] font-black uppercase tracking-wider">{uploading === "portfolio" ? tr("A carregar...") : tr("Adicionar Imagem")}</span>
+                          <span className="text-[11px] font-black uppercase tracking-wider">{uploading === "portfolio" ? tr("A carregar...") : tr("Adicionar Imagem")}</span>
                           <input
                             type="file"
                             ref={portfolioInputRef}
@@ -1520,7 +1520,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
 
                     {!editedUser.portfolio_images || editedUser.portfolio_images.length === 0 ? (
                       <div className="text-center py-6 bg-slate-50/50 rounded-xl border border-slate-100 border-dashed">
-                        <p className="text-[10px] text-slate-400 font-medium">{tr("Ainda não adicionou fotografias ao seu portefólio.")}</p>
+                        <p className="text-[11px] text-slate-400 font-medium">{tr("Ainda não adicionou fotografias ao seu portefólio.")}</p>
                       </div>
                     ) : (
                       <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
@@ -1554,7 +1554,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                             {tr("Perguntas Frequentes do Chef (FAQ)")}
                           </h3>
                         </div>
-                        <p className="text-[9px] text-slate-400 font-medium">
+                        <p className="text-[11px] text-slate-400 font-medium">
                           {tr("Responda às dúvidas mais comuns sobre o seu modo de trabalho, cuidados com alergias, limpeza e logística para inspirar confiança nos clientes.")}
                         </p>
                       </div>
@@ -1565,7 +1565,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                           if (!isEditing) setIsEditing(true);
                           handleOpenFaqModal();
                         }}
-                        className="px-3 py-2 bg-slate-900 text-white rounded-xl text-[8.5px] font-extrabold uppercase tracking-wider hover:bg-orange-500 transition-all flex items-center justify-center gap-1.5 shadow-sm shrink-0 active:scale-95"
+                        className="px-3 py-2 bg-slate-900 text-white rounded-xl text-[11px] font-extrabold uppercase tracking-wider hover:bg-orange-500 transition-all flex items-center justify-center gap-1.5 shadow-sm shrink-0 active:scale-95"
                       >
                         <Plus size={12} />
                         <span>{tr("Adicionar Pergunta (FAQ)")}</span>
@@ -1579,14 +1579,14 @@ const CookProfile: React.FC<CookProfileProps> = ({
                         </div>
                         <div className="space-y-1">
                           <p className="text-xs font-bold text-slate-700">{tr("Ainda não configurou as suas Perguntas Frequentes.")}</p>
-                          <p className="text-[10px] text-slate-400 max-w-md mx-auto">
+                          <p className="text-[11px] text-slate-400 max-w-md mx-auto">
                             {tr("Adicionar respostas sobre manuseamento de alergias, limpeza da cozinha e compras de ingredientes aumenta significativamente a confiança e reservas dos clientes.")}
                           </p>
                         </div>
 
                         {/* Sugestões Rápidas */}
                         <div className="pt-2 flex flex-wrap items-center justify-center gap-1.5 max-w-xl mx-auto">
-                          <span className="text-[8px] font-extrabold uppercase text-slate-400 w-full mb-1">
+                          <span className="text-[11px] font-extrabold uppercase text-slate-400 w-full mb-1">
                             {tr("Sugestões Rápidas de Perguntas Populares:")}
                           </span>
                           {PRESET_FAQS.map((preset, idx) => (
@@ -1598,7 +1598,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                                 handleApplyPresetFaq(preset);
                                 setShowAddFaqModal(true);
                               }}
-                              className="px-2.5 py-1 bg-white border border-slate-200 text-slate-700 rounded-lg text-[8.5px] font-bold hover:border-orange-400 hover:text-orange-600 transition-all shadow-2xs flex items-center gap-1"
+                              className="px-2.5 py-1 bg-white border border-slate-200 text-slate-700 rounded-lg text-[11px] font-bold hover:border-orange-400 hover:text-orange-600 transition-all shadow-2xs flex items-center gap-1"
                             >
                               <Lightbulb size={11} className="text-amber-500" />
                               <span>"{preset.question.slice(0, 36)}..."</span>
@@ -1624,10 +1624,10 @@ const CookProfile: React.FC<CookProfileProps> = ({
                             >
                               <div className="flex items-start justify-between gap-3">
                                 <div className="space-y-1">
-                                  <span className={`px-2 py-0.5 rounded text-[7px] font-black uppercase tracking-wider border ${catInfo.bg}`}>
+                                  <span className={`px-2 py-0.5 rounded text-[11px] font-black uppercase tracking-wider border ${catInfo.bg}`}>
                                     {tr(catInfo.label as any) as any}
                                   </span>
-                                  <h4 className="text-[11.5px] font-extrabold text-slate-900 leading-snug">
+                                  <h4 className="text-xs font-extrabold text-slate-900 leading-snug">
                                     {tr(faq.question as any) as any}
                                   </h4>
                                 </div>
@@ -1658,7 +1658,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                                 </div>
                               </div>
 
-                              <p className="text-[10px] font-medium text-slate-600 leading-relaxed bg-slate-50/80 p-2.5 rounded-xl border border-slate-100">
+                              <p className="text-[11px] font-medium text-slate-600 leading-relaxed bg-slate-50/80 p-2.5 rounded-xl border border-slate-100">
                                 {tr(faq.answer as any) as any}
                               </p>
                             </div>
@@ -1672,13 +1672,13 @@ const CookProfile: React.FC<CookProfileProps> = ({
                     <div className="pt-4 border-t border-slate-50 flex flex-col md:flex-row gap-3">
                       <button
                         onClick={handleCancel}
-                        className="flex-1 h-10 bg-slate-50 text-slate-400 rounded-lg font-bold uppercase text-[9px] tracking-wider hover:text-slate-950 transition-all"
+                        className="flex-1 h-10 bg-slate-50 text-slate-400 rounded-lg font-bold uppercase text-[11px] tracking-wider hover:text-slate-950 transition-all"
                       >
                         {tr("Cancelar")}
                       </button>
                       <button
                         onClick={() => handleSave()}
-                        className="flex-[2] h-10 bg-orange-500 text-white rounded-lg font-bold uppercase text-[9px] tracking-wider shadow-md shadow-orange-500/10 hover:bg-slate-950 transition-all"
+                        className="flex-[2] h-10 bg-orange-500 text-white rounded-lg font-bold uppercase text-[11px] tracking-wider shadow-md shadow-orange-500/10 hover:bg-slate-950 transition-all"
                       >
                         {tr("Guardar Identidade")}
                       </button>
@@ -1691,7 +1691,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                 <div className="space-y-6 md:space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-355">
                   <div className="flex justify-between items-center">
                     <div className="space-y-1">
-                      <span className="text-[9px] font-extrabold text-orange-500 uppercase tracking-widest block">
+                      <span className="text-[11px] font-extrabold text-orange-500 uppercase tracking-widest block">
                         Logística & Localização
                       </span>
                       <h2 className="text-xl md:text-2xl font-black text-slate-950 tracking-tight uppercase italic leading-none">
@@ -1706,7 +1706,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                       className="relative group overflow-hidden px-4 py-2.5 bg-slate-950 text-white rounded-xl flex items-center gap-1.5 shadow-md hover:shadow-[0_10px_20px_-6px_rgba(249,115,22,0.3)] hover:bg-orange-500 transition-all duration-300 active:scale-95"
                     >
                       <ICONS.Plus size={13} className="group-hover:rotate-90 transition-transform duration-300" />
-                      <span className="text-[9px] font-black uppercase tracking-widest">{tr("Nova Morada")}</span>
+                      <span className="text-[11px] font-black uppercase tracking-widest">{tr("Nova Morada")}</span>
                     </button>
                   </div>
 
@@ -1726,7 +1726,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                           <p className="text-xs font-bold text-slate-700 uppercase tracking-wider group-hover:text-slate-950 transition-colors">
                             {tr("Nenhuma morada registada.")}
                           </p>
-                          <p className="text-[9px] font-extrabold text-slate-400 uppercase tracking-widest">
+                          <p className="text-[11px] font-extrabold text-slate-400 uppercase tracking-widest">
                             {tr("Clique aqui para adicionar a sua cozinha base.")}
                           </p>
                         </div>
@@ -1744,7 +1744,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                           } duration-500`}
                         >
                           {addr.isDefault && (
-                            <div className="absolute top-5 right-5 flex items-center gap-1.5 px-3 py-1 bg-orange-500/10 text-orange-600 border border-orange-200/40 text-[9px] font-extrabold uppercase rounded-full tracking-wider shadow-inner">
+                            <div className="absolute top-5 right-5 flex items-center gap-1.5 px-3 py-1 bg-orange-500/10 text-orange-600 border border-orange-200/40 text-[11px] font-extrabold uppercase rounded-full tracking-wider shadow-inner">
                               <ICONS.Sparkles size={10} className="text-orange-500 shrink-0 animate-pulse" />
                               <span>{tr("Morada Ativa")}</span>
                             </div>
@@ -1776,7 +1776,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                                     }
                                     placeholder={tr("Ex: Cozinha Principal")}
                                   />
-                                  <p className="text-[8px] font-extrabold text-slate-400 uppercase tracking-widest block">
+                                  <p className="text-[11px] font-extrabold text-slate-400 uppercase tracking-widest block">
                                     {tr("Etiqueta da Morada")}
                                   </p>
                                 </div>
@@ -1786,7 +1786,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                                 {!addr.isDefault && isEditing && (
                                   <button
                                     onClick={() => setPrimaryAddress(addr.id!)}
-                                    className="flex-1 md:flex-none px-4 py-2 bg-slate-950 hover:bg-orange-500 text-white text-[9px] font-black uppercase tracking-widest rounded-xl transition-all shadow-sm active:scale-95 flex items-center gap-1 inline-flex"
+                                    className="flex-1 md:flex-none px-4 py-2 bg-slate-950 hover:bg-orange-500 text-white text-[11px] font-black uppercase tracking-widest rounded-xl transition-all shadow-sm active:scale-95 flex items-center gap-1 inline-flex"
                                   >
                                     <ICONS.Sparkles size={10} className="text-orange-400" />
                                     <span>{tr("Definir Ativa")}</span>
@@ -1806,7 +1806,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
 
                             <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
                               <div className="md:col-span-8 space-y-1.5 overflow-visible">
-                                <label className="text-[8px] font-bold text-slate-400 uppercase tracking-widest ml-1 block">
+                                <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest ml-1 block">
                                   {tr("Rua / Avenida")}
                                 </label>
                                 <div className="relative group/input flex items-center">
@@ -1831,7 +1831,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                               </div>
 
                               <div className="md:col-span-2 space-y-1.5">
-                                <label className="text-[8px] font-bold text-slate-400 uppercase tracking-widest ml-1 block">
+                                <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest ml-1 block">
                                   Nº
                                 </label>
                                 <div className="relative group/input">
@@ -1852,7 +1852,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                               </div>
 
                               <div className="md:col-span-2 space-y-1.5">
-                                <label className="text-[8px] font-bold text-slate-400 uppercase tracking-widest ml-1 block">
+                                <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest ml-1 block">
                                   {tr("Andar")}
                                 </label>
                                 <div className="relative group/input">
@@ -1873,7 +1873,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                               </div>
 
                               <div className="md:col-span-4 space-y-1.5">
-                                <label className="text-[8px] font-bold text-slate-400 uppercase tracking-widest ml-1 block">
+                                <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest ml-1 block">
                                   {tr("Código Postal")}
                                 </label>
                                 <div className="relative group/input">
@@ -1895,7 +1895,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                               </div>
 
                               <div className="md:col-span-8 space-y-1.5">
-                                <label className="text-[8px] font-bold text-slate-400 uppercase tracking-widest ml-1 block">
+                                <label className="text-[11px] font-bold text-slate-400 uppercase tracking-widest ml-1 block">
                                   {tr("Cidade / Distrito")}
                                 </label>
                                 <div className="relative group/select">
@@ -1934,14 +1934,14 @@ const CookProfile: React.FC<CookProfileProps> = ({
                     <div className="pt-4 border-t border-slate-100 flex flex-col md:flex-row gap-3">
                       <button
                         onClick={handleCancel}
-                        className="flex-1 h-12 bg-slate-50 text-slate-400 rounded-xl font-bold uppercase text-[9px] tracking-wider hover:text-slate-950 hover:bg-slate-100/65 transition-all"
+                        className="flex-1 h-12 bg-slate-50 text-slate-400 rounded-xl font-bold uppercase text-[11px] tracking-wider hover:text-slate-950 hover:bg-slate-100/65 transition-all"
                       >
                         {tr("Cancelar")}
                       </button>
                       <button
                         onClick={() => handleSave()}
                         disabled={isSaving}
-                        className="flex-[2] h-12 relative group overflow-hidden bg-slate-950 text-white rounded-xl font-black text-[10px] uppercase tracking-widest hover:bg-orange-500 transition-all duration-300 shadow-md hover:shadow-[0_10px_20px_-6px_rgba(249,115,22,0.3)] disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2"
+                        className="flex-[2] h-12 relative group overflow-hidden bg-slate-950 text-white rounded-xl font-black text-[11px] uppercase tracking-widest hover:bg-orange-500 transition-all duration-300 shadow-md hover:shadow-[0_10px_20px_-6px_rgba(249,115,22,0.3)] disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2"
                       >
                         {isSaving ? (
                           <>
@@ -1963,7 +1963,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
               {activeTab === "profissional" && (
                 <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-355">
                   <div className="space-y-1">
-                    <span className="text-[8.5px] font-bold text-orange-500 uppercase tracking-widest block">
+                    <span className="text-[11px] font-bold text-orange-500 uppercase tracking-widest block">
                       Rigor & Equipamento
                     </span>
                     <h2 className="text-xl md:text-2xl font-extrabold text-slate-950 tracking-tight uppercase leading-none">
@@ -1973,7 +1973,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-3">
-                      <label className="text-[8px] font-bold text-slate-400 uppercase tracking-wider ml-1">
+                      <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider ml-1">
                         {tr("Equipamento Profissional")}
                       </label>
                       <div className="grid grid-cols-1 gap-1.55">
@@ -2017,7 +2017,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                               key={item.id}
                               disabled={!isEditing}
                               onClick={() => toggleItem("equipamento", item.id)}
-                              className={`h-9.5 px-3 rounded-xl flex items-center gap-3 font-semibold text-[8.5px] uppercase tracking-wider transition-all border ${isSelected ? "bg-slate-950 text-white border-slate-950 shadow-sm" : "bg-slate-50 text-slate-400 border-transparent hover:border-slate-100"}`}
+                              className={`h-9.5 px-3 rounded-xl flex items-center gap-3 font-semibold text-[11px] uppercase tracking-wider transition-all border ${isSelected ? "bg-slate-950 text-white border-slate-950 shadow-sm" : "bg-slate-50 text-slate-400 border-transparent hover:border-slate-100"}`}
                             >
                               <div
                                 className={`w-5 h-5 rounded-md flex items-center justify-center ${isSelected ? "bg-orange-500 text-white" : "bg-white text-slate-300"}`}
@@ -2032,7 +2032,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                     </div>
 
                     <div className="space-y-3">
-                      <label className="text-[8px] font-bold text-slate-400 uppercase tracking-wider ml-1">
+                      <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider ml-1">
                         {tr("Diferenciais de Serviço")}
                       </label>
                       <div className="grid grid-cols-1 gap-1.55">
@@ -2068,7 +2068,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                               onClick={() =>
                                 toggleItem("diferenciais", item.id)
                               }
-                              className={`h-9.5 px-3 rounded-xl flex items-center gap-3 font-semibold text-[8.5px] uppercase tracking-wider transition-all border ${isSelected ? "bg-orange-500 text-white border-orange-500 shadow-sm" : "bg-slate-50 text-slate-400 border-transparent hover:border-slate-100"}`}
+                              className={`h-9.5 px-3 rounded-xl flex items-center gap-3 font-semibold text-[11px] uppercase tracking-wider transition-all border ${isSelected ? "bg-orange-500 text-white border-orange-500 shadow-sm" : "bg-slate-50 text-slate-400 border-transparent hover:border-slate-100"}`}
                             >
                               <div
                                 className={`w-5 h-5 rounded-md flex items-center justify-center ${isSelected ? "bg-white text-orange-500" : "bg-white text-slate-300"}`}
@@ -2091,14 +2091,14 @@ const CookProfile: React.FC<CookProfileProps> = ({
                           <div className="w-7 h-7 bg-orange-500 rounded-lg flex items-center justify-center text-white shadow-sm shadow-orange-500/20">
                             <ICONS.Wine size={14} className="animate-pulse" />
                           </div>
-                          <h4 className="text-[10px] font-black uppercase tracking-wider text-slate-900">
+                          <h4 className="text-[11px] font-black uppercase tracking-wider text-slate-900">
                             {t("wine_pairing_title")}
                           </h4>
-                          <span className="px-1.5 py-0.5 bg-orange-500/10 text-orange-600 text-[6.5px] font-extrabold uppercase tracking-wider rounded">
+                          <span className="px-1.5 py-0.5 bg-orange-500/10 text-orange-600 text-[11px] font-extrabold uppercase tracking-wider rounded">
                             {tr("Premium")}
                           </span>
                         </div>
-                        <p className="text-[9px] text-slate-500 font-medium max-w-xl leading-relaxed">
+                        <p className="text-[11px] text-slate-500 font-medium max-w-xl leading-relaxed">
                           {t("wine_pairing_desc")}
                         </p>
                       </div>
@@ -2107,7 +2107,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                         type="button"
                         disabled={!isEditing}
                         onClick={toggleWinePairing}
-                        className={`px-3 py-1.5 rounded-lg text-[9px] font-extrabold uppercase tracking-wider transition-all border shrink-0 ${
+                        className={`px-3 py-1.5 rounded-lg text-[11px] font-extrabold uppercase tracking-wider transition-all border shrink-0 ${
                           (editedUser.offers_wine_pairing || editedUser.diferenciais?.includes("vinho"))
                             ? "bg-orange-500 text-white border-orange-500 shadow-sm shadow-orange-500/10"
                             : "bg-white text-slate-700 border-slate-200 hover:border-orange-300 disabled:opacity-50"
@@ -2124,10 +2124,10 @@ const CookProfile: React.FC<CookProfileProps> = ({
                         { title: t("wine_benefit_3_title"), desc: t("wine_benefit_3_desc") }
                       ].map((benefit, idx) => (
                         <div key={idx} className="bg-white/60 border border-slate-100 rounded-lg p-2.5 space-y-1">
-                          <p className="text-[8px] font-black text-orange-600 uppercase tracking-tight">
+                          <p className="text-[11px] font-black text-orange-600 uppercase tracking-tight">
                             {tr(benefit.title as any) as any}
                           </p>
-                          <p className="text-[7.5px] text-slate-500 font-medium leading-snug">
+                          <p className="text-[11px] text-slate-500 font-medium leading-snug">
                             {tr(benefit.desc as any) as any}
                           </p>
                         </div>
@@ -2140,14 +2140,14 @@ const CookProfile: React.FC<CookProfileProps> = ({
                       <div className="w-8 h-8 bg-orange-500 rounded-lg flex items-center justify-center text-white shadow">
                         <ICONS.FileText size={15} />
                       </div>
-                      <h4 className="text-[8.5px] font-bold text-white uppercase tracking-wider">
+                      <h4 className="text-[11px] font-bold text-white uppercase tracking-wider">
                         Informação Fiscal & Faturação
                       </h4>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-35">
                       <div className="space-y-1 text-left">
-                        <label className="text-[7.5px] font-bold text-slate-500 uppercase tracking-wider ml-1">
+                        <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider ml-1">
                           {tr("NIF")}
                         </label>
                         <input
@@ -2164,7 +2164,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                         />
                       </div>
                       <div className="space-y-1 text-left">
-                        <label className="text-[7.5px] font-bold text-slate-500 uppercase tracking-wider ml-1">
+                        <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider ml-1">
                           {tr("Nome Fiscal")}
                         </label>
                         <input
@@ -2183,7 +2183,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                     </div>
 
                     <div className="space-y-3 pt-3 border-t border-white/5">
-                      <label className="text-[7.5px] font-bold text-slate-500 uppercase tracking-wider ml-1 block text-left">
+                      <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider ml-1 block text-left">
                         {tr("Morada de Faturação Detalhada")}
                       </label>
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -2280,10 +2280,10 @@ const CookProfile: React.FC<CookProfileProps> = ({
                     <div className="space-y-4 pt-3 border-t border-white/5 text-left">
                       <div className="flex items-center justify-between">
                         <div>
-                          <h5 className="text-[8.5px] font-bold text-white uppercase tracking-wider">
+                          <h5 className="text-[11px] font-bold text-white uppercase tracking-wider">
                             {tr("Certificação HACCP")}
                           </h5>
-                          <p className="text-[7.5px] text-slate-500 italic">
+                          <p className="text-[11px] text-slate-500 italic">
                             {tr("Obrigatório para curadoria premium.")}
                           </p>
                         </div>
@@ -2292,14 +2292,14 @@ const CookProfile: React.FC<CookProfileProps> = ({
                             size={10}
                             className="text-emerald-500"
                           />
-                          <span className="text-[7px] font-bold uppercase text-emerald-500 tracking-wider italic">
+                          <span className="text-[11px] font-bold uppercase text-emerald-500 tracking-wider italic">
                             {tr("Válido")}
                           </span>
                         </div>
                       </div>
                       <button
                         disabled={!isEditing}
-                        className="w-full h-10 border-2 border-dashed border-white/5 rounded-lg flex items-center justify-center gap-2 text-[8px] font-bold uppercase tracking-wider text-slate-500 hover:border-orange-500 hover:text-white transition-all disabled:opacity-30"
+                        className="w-full h-10 border-2 border-dashed border-white/5 rounded-lg flex items-center justify-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500 hover:border-orange-500 hover:text-white transition-all disabled:opacity-30"
                       >
                         <ICONS.Camera size={12} />
                         {tr("Atualizar Certificado")}
@@ -2311,13 +2311,13 @@ const CookProfile: React.FC<CookProfileProps> = ({
                     <div className="pt-4 border-t border-white/5 flex flex-col md:flex-row gap-3">
                       <button
                         onClick={handleCancel}
-                        className="flex-1 h-12 bg-white/5 text-slate-400 rounded-lg font-bold uppercase text-[9px] tracking-wider hover:text-white transition-all"
+                        className="flex-1 h-12 bg-white/5 text-slate-400 rounded-lg font-bold uppercase text-[11px] tracking-wider hover:text-white transition-all"
                       >
                         {tr("Cancelar")}
                       </button>
                       <button
                         onClick={() => handleSave()}
-                        className="flex-[2] h-12 bg-orange-500 text-white rounded-lg font-bold uppercase text-[9px] tracking-wider shadow-lg shadow-orange-500/10 hover:bg-slate-950 transition-all"
+                        className="flex-[2] h-12 bg-orange-500 text-white rounded-lg font-bold uppercase text-[11px] tracking-wider shadow-lg shadow-orange-500/10 hover:bg-slate-950 transition-all"
                       >
                         {tr("Guardar Dados Técnicos")}
                       </button>
@@ -2329,7 +2329,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
               {activeTab === "sustentabilidade" && (
                 <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-355 text-left">
                   <div className="space-y-1">
-                    <span className="text-[8.5px] font-bold text-emerald-600 uppercase tracking-widest block">
+                    <span className="text-[11px] font-bold text-emerald-600 uppercase tracking-widest block">
                       Compromisso Ambiental & Segurança Alimentar
                     </span>
                     <h2 className="text-xl md:text-2xl font-extrabold text-slate-950 tracking-tight uppercase leading-none">
@@ -2350,7 +2350,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                         <h3 className="text-xs font-black text-slate-900 uppercase tracking-wider">
                           Distintivos de Sustentabilidade & Origem
                         </h3>
-                        <p className="text-[9.5px] text-slate-500 font-medium">
+                        <p className="text-[11px] text-slate-500 font-medium">
                           {tr("Selo Farm-to-Table, Peixe Sustentável, Ingredientes Biológicos e Zero Waste")}
                         </p>
                       </div>
@@ -2382,12 +2382,12 @@ const CookProfile: React.FC<CookProfileProps> = ({
                             <div className="flex items-start justify-between gap-2 mb-1.5">
                               <div className="flex items-center gap-2">
                                 <span className="text-base">{badge.icon}</span>
-                                <span className="text-[10.5px] font-extrabold text-slate-900 uppercase tracking-wide">
+                                <span className="text-[11px] font-extrabold text-slate-900 uppercase tracking-wide">
                                   {langLabel}
                                 </span>
                               </div>
                               <div
-                                className={`w-4 h-4 rounded-full border flex items-center justify-center text-[9px] font-black ${
+                                className={`w-4 h-4 rounded-full border flex items-center justify-center text-[11px] font-black ${
                                   isSelected
                                     ? "bg-emerald-500 text-white border-emerald-500"
                                     : "bg-slate-100 text-transparent border-slate-300"
@@ -2396,7 +2396,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                                 ✓
                               </div>
                             </div>
-                            <p className="text-[8.5px] text-slate-500 font-medium leading-relaxed">
+                            <p className="text-[11px] text-slate-500 font-medium leading-relaxed">
                               {langDesc}
                             </p>
                           </div>
@@ -2406,7 +2406,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
 
                     {/* Sustainability Notes Textarea */}
                     <div className="space-y-1.5 pt-2">
-                      <label className="text-[8px] font-extrabold text-slate-600 uppercase tracking-wider block">
+                      <label className="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider block">
                         Detalhe dos Mercados Locais & Práticas de Desperdício Zero (Zero Waste)
                       </label>
                       <textarea
@@ -2431,7 +2431,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                         <h3 className="text-xs font-black text-slate-900 uppercase tracking-wider">
                           Gestão de Alergénios & Cozinha Segura (Sem Contaminação Cruzada)
                         </h3>
-                        <p className="text-[9.5px] text-slate-500 font-medium">
+                        <p className="text-[11px] text-slate-500 font-medium">
                           {tr("Preparação com isolamento de tábuas, desinfeção e protocolos para Celíacos, Vegan, Kosher, Halal e Alergias.")}
                         </p>
                       </div>
@@ -2463,12 +2463,12 @@ const CookProfile: React.FC<CookProfileProps> = ({
                             <div className="flex items-start justify-between gap-2 mb-1.5">
                               <div className="flex items-center gap-2">
                                 <span className="text-base">{cert.icon}</span>
-                                <span className="text-[10.5px] font-extrabold text-slate-900 uppercase tracking-wide">
+                                <span className="text-[11px] font-extrabold text-slate-900 uppercase tracking-wide">
                                   {langLabel}
                                 </span>
                               </div>
                               <div
-                                className={`w-4 h-4 rounded-full border flex items-center justify-center text-[9px] font-black ${
+                                className={`w-4 h-4 rounded-full border flex items-center justify-center text-[11px] font-black ${
                                   isSelected
                                     ? "bg-amber-500 text-white border-amber-500"
                                     : "bg-slate-100 text-transparent border-slate-300"
@@ -2477,7 +2477,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                                 ✓
                               </div>
                             </div>
-                            <p className="text-[8.5px] text-slate-500 font-medium leading-relaxed">
+                            <p className="text-[11px] text-slate-500 font-medium leading-relaxed">
                               {langDesc}
                             </p>
                           </div>
@@ -2487,7 +2487,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
 
                     {/* Allergen Protocol Notes Textarea */}
                     <div className="space-y-1.5 pt-2">
-                      <label className="text-[8px] font-extrabold text-slate-600 uppercase tracking-wider block">
+                      <label className="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider block">
                         Protocolo de Segurança Alimentar & Prevenção de Contaminação Cruzada
                       </label>
                       <textarea
@@ -2507,13 +2507,13 @@ const CookProfile: React.FC<CookProfileProps> = ({
                     <div className="pt-4 border-t border-slate-100 flex flex-col md:flex-row gap-3">
                       <button
                         onClick={handleCancel}
-                        className="flex-1 h-12 bg-slate-100 text-slate-600 rounded-xl font-bold uppercase text-[9px] tracking-wider hover:bg-slate-200 transition-all"
+                        className="flex-1 h-12 bg-slate-100 text-slate-600 rounded-xl font-bold uppercase text-[11px] tracking-wider hover:bg-slate-200 transition-all"
                       >
                         {tr("Cancelar")}
                       </button>
                       <button
                         onClick={() => handleSave()}
-                        className="flex-[2] h-12 bg-emerald-600 text-white rounded-xl font-bold uppercase text-[9px] tracking-wider shadow-lg shadow-emerald-600/10 hover:bg-slate-950 transition-all"
+                        className="flex-[2] h-12 bg-emerald-600 text-white rounded-xl font-bold uppercase text-[11px] tracking-wider shadow-lg shadow-emerald-600/10 hover:bg-slate-950 transition-all"
                       >
                         Guardar Selos & Segurança
                       </button>
@@ -2521,7 +2521,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                   ) : (
                     <button
                       onClick={() => setIsEditing(true)}
-                      className="w-full py-3.5 bg-slate-950 text-white rounded-xl font-bold uppercase text-[9px] tracking-wider hover:bg-orange-500 transition-all flex items-center justify-center gap-2"
+                      className="w-full py-3.5 bg-slate-950 text-white rounded-xl font-bold uppercase text-[11px] tracking-wider hover:bg-orange-500 transition-all flex items-center justify-center gap-2"
                     >
                       <Edit3 size={13} />
                       <span>Editar Selos & Protocolos</span>
@@ -2533,7 +2533,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
               {activeTab === "avaliacoes" && (
                 <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-355 text-left">
                   <div className="space-y-1">
-                    <span className="text-[8.5px] font-bold text-orange-500 uppercase tracking-widest block">
+                    <span className="text-[11px] font-bold text-orange-500 uppercase tracking-widest block">
                       {tr("Feedback de Clientes")}
                     </span>
                     <h2 className="text-xl md:text-2xl font-extrabold text-slate-950 tracking-tight uppercase leading-none">
@@ -2558,13 +2558,13 @@ const CookProfile: React.FC<CookProfileProps> = ({
                                 {rev.clientName ? rev.clientName.charAt(0).toUpperCase() : "C"}
                               </div>
                               <div>
-                                <h4 className="text-[10px] font-black text-slate-800 uppercase tracking-wider">{rev.clientName || tr("Cliente Cookr")}</h4>
-                                <p className="text-[7.5px] text-zinc-400 font-bold uppercase tracking-wider">
+                                <h4 className="text-[11px] font-black text-slate-800 uppercase tracking-wider">{rev.clientName || tr("Cliente Cookr")}</h4>
+                                <p className="text-[11px] text-zinc-400 font-bold uppercase tracking-wider">
                                   {rev.created_at ? new Date(rev.created_at).toLocaleDateString(trLocale()) : tr("Recentemente")}
                                 </p>
                               </div>
                             </div>
-                            <div className="flex items-center gap-1 bg-amber-50 text-amber-500 border border-amber-100 px-2.5 py-1 rounded-lg text-[9px] font-bold">
+                            <div className="flex items-center gap-1 bg-amber-50 text-amber-500 border border-amber-100 px-2.5 py-1 rounded-lg text-[11px] font-bold">
                               <ICONS.Star size={10} fill="currentColor" />
                               <span>{rev.rating ? rev.rating.toFixed(1) : "5.0"}</span>
                             </div>
@@ -2575,7 +2575,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                               "{rev.comment}"
                             </p>
                           ) : (
-                            <p className="text-[10px] text-slate-400 italic font-semibold">{tr("Sem comentário adicional.")}</p>
+                            <p className="text-[11px] text-slate-400 italic font-semibold">{tr("Sem comentário adicional.")}</p>
                           )}
                         </div>
                       ))}
@@ -2600,13 +2600,13 @@ const CookProfile: React.FC<CookProfileProps> = ({
                 <div className="pt-6 border-t border-slate-50 flex gap-3">
                   <button
                     onClick={handleCancel}
-                    className="flex-1 h-10 bg-slate-50 text-slate-400 rounded-lg font-bold uppercase text-[9px] tracking-wider hover:text-slate-950 transition-all"
+                    className="flex-1 h-10 bg-slate-50 text-slate-400 rounded-lg font-bold uppercase text-[11px] tracking-wider hover:text-slate-950 transition-all"
                   >
                     {tr("Cancelar")}
                   </button>
                   <button
                     onClick={handleSave}
-                    className="flex-[2] h-10 bg-orange-500 text-white rounded-lg font-bold uppercase text-[9px] tracking-wider shadow-md shadow-orange-500/10 hover:bg-slate-950 transition-all"
+                    className="flex-[2] h-10 bg-orange-500 text-white rounded-lg font-bold uppercase text-[11px] tracking-wider shadow-md shadow-orange-500/10 hover:bg-slate-950 transition-all"
                   >
                     {tr("Guardar Alterações")}
                   </button>
@@ -2622,7 +2622,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                   <div className="w-6 h-6 rounded-md bg-slate-50 flex items-center justify-center group-hover:bg-orange-50 group-hover:text-orange-500 transition-colors">
                     <ICONS.Shield size={12} />
                   </div>
-                  <span className="text-[8px] font-bold uppercase tracking-wider">
+                  <span className="text-[11px] font-bold uppercase tracking-wider">
                     {tr("Privacidade")}
                   </span>
                 </button>
@@ -2633,7 +2633,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                   <div className="w-6 h-6 rounded-md bg-slate-50 flex items-center justify-center group-hover:bg-orange-50 group-hover:text-orange-500 transition-colors">
                     <ICONS.FileText size={12} />
                   </div>
-                  <span className="text-[8px] font-bold uppercase tracking-wider">
+                  <span className="text-[11px] font-bold uppercase tracking-wider">
                     {tr("Termos")}
                   </span>
                 </button>
@@ -2644,7 +2644,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                   <div className="w-6 h-6 rounded-md bg-slate-50 flex items-center justify-center group-hover:bg-orange-50 group-hover:text-orange-500 transition-colors">
                     <ICONS.HelpCircle size={12} />
                   </div>
-                  <span className="text-[8px] font-bold uppercase tracking-wider">
+                  <span className="text-[11px] font-bold uppercase tracking-wider">
                     {tr("Ajuda")}
                   </span>
                 </button>
@@ -2666,7 +2666,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
             </button>
 
             <div className="space-y-1 pr-6">
-              <span className="text-[8.5px] font-bold text-orange-500 uppercase tracking-widest block">
+              <span className="text-[11px] font-bold text-orange-500 uppercase tracking-widest block">
                 {editingCertId ? tr("Editar Distinção") : tr("Nova Distinção Culinária")}
               </span>
               <h3 className="text-base font-black text-slate-900 uppercase tracking-tight">
@@ -2677,7 +2677,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
             <div className="space-y-4">
               {/* Tipo */}
               <div className="space-y-1.5">
-                <label className="text-[9px] font-bold text-slate-500 uppercase tracking-wider block">
+                <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
                   {tr("Tipo de Reconhecimento *")}
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -2692,7 +2692,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                         key={t.id}
                         type="button"
                         onClick={() => handleSwitchCertType(t.id as any)}
-                        className={`h-9 px-2.5 rounded-xl text-[8.5px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 border transition-all ${
+                        className={`h-9 px-2.5 rounded-xl text-[11px] font-black uppercase tracking-wider flex items-center justify-center gap-1.5 border transition-all ${
                           isSel
                             ? "bg-slate-950 text-white border-slate-950 shadow-sm"
                             : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
@@ -2708,7 +2708,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
 
               {/* Título */}
               <div className="space-y-1">
-                <label className="text-[9px] font-bold text-slate-500 uppercase tracking-wider block">
+                <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
                   {certForm.type === "certification"
                     ? tr("Título da Certificação *")
                     : certForm.type === "award"
@@ -2740,7 +2740,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
               {/* Entidade Emissora & Ano */}
               <div className="grid grid-cols-3 gap-3">
                 <div className="col-span-2 space-y-1">
-                  <label className="text-[9px] font-bold text-slate-500 uppercase tracking-wider block">
+                  <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
                     {certForm.type === "certification"
                       ? tr("Entidade Certificadora *")
                       : certForm.type === "award"
@@ -2769,7 +2769,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[9px] font-bold text-slate-500 uppercase tracking-wider block">
+                  <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
                     {tr("Ano")}
                   </label>
                   <input
@@ -2791,7 +2791,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
 
               {/* Descrição */}
               <div className="space-y-1">
-                <label className="text-[9px] font-bold text-slate-500 uppercase tracking-wider block">
+                <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
                   {tr("Descrição ou Detalhes Relevantes (Opcional)")}
                 </label>
                 <textarea
@@ -2821,14 +2821,14 @@ const CookProfile: React.FC<CookProfileProps> = ({
               <button
                 type="button"
                 onClick={() => setShowAddCertModal(false)}
-                className="flex-1 h-11 bg-slate-100 text-slate-600 rounded-xl font-bold uppercase text-[9.5px] tracking-wider hover:bg-slate-200 transition-all"
+                className="flex-1 h-11 bg-slate-100 text-slate-600 rounded-xl font-bold uppercase text-[11px] tracking-wider hover:bg-slate-200 transition-all"
               >
                 {tr("Cancelar")}
               </button>
               <button
                 type="button"
                 onClick={handleSaveCertItem}
-                className="flex-[2] h-11 bg-orange-500 text-white rounded-xl font-bold uppercase text-[9.5px] tracking-wider shadow-lg shadow-orange-500/20 hover:bg-slate-950 transition-all"
+                className="flex-[2] h-11 bg-orange-500 text-white rounded-xl font-bold uppercase text-[11px] tracking-wider shadow-lg shadow-orange-500/20 hover:bg-slate-950 transition-all"
               >
                 {editingCertId ? tr("Guardar Alterações") : tr("Adicionar ao Perfil")}
               </button>
@@ -2849,7 +2849,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
             </button>
 
             <div className="space-y-1 pr-6">
-              <span className="text-[8.5px] font-bold text-orange-500 uppercase tracking-widest block">
+              <span className="text-[11px] font-bold text-orange-500 uppercase tracking-widest block">
                 {editingFaqId ? tr("Editar Resposta FAQ") : tr("Nova Pergunta Frequente")}
               </span>
               <h3 className="text-base font-black text-slate-900 uppercase tracking-tight">
@@ -2860,7 +2860,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
             <div className="space-y-4">
               {/* Categoria */}
               <div className="space-y-1.5">
-                <label className="text-[9px] font-bold text-slate-500 uppercase tracking-wider block">
+                <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
                   {tr("Categoria da Pergunta *")}
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -2876,7 +2876,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                         key={c.id}
                         type="button"
                         onClick={() => setFaqForm({ ...faqForm, category: c.id as any })}
-                        className={`h-8 px-2 rounded-xl text-[8px] font-extrabold uppercase tracking-wider border transition-all ${
+                        className={`h-8 px-2 rounded-xl text-[11px] font-extrabold uppercase tracking-wider border transition-all ${
                           isSel
                             ? "bg-orange-500 text-white border-orange-500 shadow-xs"
                             : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
@@ -2894,7 +2894,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                 <div className="p-3 bg-amber-50/60 rounded-2xl border border-amber-200/60 space-y-2">
                   <div className="flex items-center gap-1.5 text-amber-900">
                     <Lightbulb size={13} className="text-amber-600 shrink-0" />
-                    <span className="text-[9px] font-extrabold uppercase tracking-wider">
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider">
                       {tr("Modelos de Perguntas Recomendadas:")}
                     </span>
                   </div>
@@ -2904,7 +2904,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                         key={idx}
                         type="button"
                         onClick={() => handleApplyPresetFaq(preset)}
-                        className="text-left px-2 py-1 bg-white hover:bg-amber-100/60 border border-amber-200 rounded-lg text-[8px] font-bold text-slate-800 transition-all shadow-2xs"
+                        className="text-left px-2 py-1 bg-white hover:bg-amber-100/60 border border-amber-200 rounded-lg text-[11px] font-bold text-slate-800 transition-all shadow-2xs"
                       >
                         "{tr(preset.question as any) as any}"
                       </button>
@@ -2915,7 +2915,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
 
               {/* Pergunta */}
               <div className="space-y-1">
-                <label className="text-[9px] font-bold text-slate-500 uppercase tracking-wider block">
+                <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
                   {tr("Pergunta Frequente *")}
                 </label>
                 <input
@@ -2929,7 +2929,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
 
               {/* Resposta */}
               <div className="space-y-1">
-                <label className="text-[9px] font-bold text-slate-500 uppercase tracking-wider block">
+                <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
                   {tr("Sua Resposta do Chef *")}
                 </label>
                 <textarea
@@ -2946,14 +2946,14 @@ const CookProfile: React.FC<CookProfileProps> = ({
               <button
                 type="button"
                 onClick={() => setShowAddFaqModal(false)}
-                className="flex-1 h-11 bg-slate-100 text-slate-600 rounded-xl font-bold uppercase text-[9.5px] tracking-wider hover:bg-slate-200 transition-all"
+                className="flex-1 h-11 bg-slate-100 text-slate-600 rounded-xl font-bold uppercase text-[11px] tracking-wider hover:bg-slate-200 transition-all"
               >
                 {tr("Cancelar")}
               </button>
               <button
                 type="button"
                 onClick={handleSaveFaqItem}
-                className="flex-[2] h-11 bg-orange-500 text-white rounded-xl font-bold uppercase text-[9.5px] tracking-wider shadow-lg shadow-orange-500/20 hover:bg-slate-950 transition-all"
+                className="flex-[2] h-11 bg-orange-500 text-white rounded-xl font-bold uppercase text-[11px] tracking-wider shadow-lg shadow-orange-500/20 hover:bg-slate-950 transition-all"
               >
                 {editingFaqId ? tr("Guardar Resposta") : tr("Adicionar Pergunta")}
               </button>

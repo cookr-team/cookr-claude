@@ -171,14 +171,14 @@ export const FineDiningCategoryModal: React.FC<FineDiningCategoryModalProps> = (
 
               {!currentUser ? (
                 <div className="pt-1">
-                  <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-bold uppercase tracking-wider shadow-sm">
+                  <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold uppercase tracking-wider shadow-sm">
                     <Lock size={12} className="text-amber-600" />
                     <span>{tr("Modo Antevisão (Conteúdo Reservado)")}</span>
                   </span>
                 </div>
               ) : (
                 <div className="pt-1">
-                  <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold uppercase tracking-wider shadow-sm">
+                  <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold uppercase tracking-wider shadow-sm">
                     <CheckCircle size={12} className="text-emerald-600" />
                     <span>{tr("Acesso Membro Desbloqueado")}</span>
                   </span>
@@ -230,7 +230,7 @@ export const FineDiningCategoryModal: React.FC<FineDiningCategoryModalProps> = (
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent" />
 
                       {/* Locked Badge */}
-                      <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-amber-300 text-[10px] font-black uppercase text-amber-800 flex items-center gap-1 shadow-md">
+                      <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-amber-300 text-[11px] font-black uppercase text-amber-800 flex items-center gap-1 shadow-md">
                         <Lock size={10} className="text-amber-600" />
                         <span>{tr("Reservado")}</span>
                       </div>
@@ -249,18 +249,18 @@ export const FineDiningCategoryModal: React.FC<FineDiningCategoryModalProps> = (
 
                       {/* Teaser Redacted Overlay Box */}
                       <div className="my-2 p-3 rounded-xl bg-amber-50/80 border border-amber-200 text-center space-y-1">
-                        <div className="flex items-center justify-center gap-1.5 text-amber-800 text-[10px] font-extrabold uppercase tracking-wide">
+                        <div className="flex items-center justify-center gap-1.5 text-amber-800 text-[11px] font-extrabold uppercase tracking-wide">
                           <Lock size={12} className="text-amber-600" />
                           <span>{tr("[Entrar para desbloquear menu e chef]")}</span>
                         </div>
-                        <p className="text-[9px] text-slate-500 font-medium">
+                        <p className="text-[11px] text-slate-500 font-medium">
                           {tr("Ver ementa completa, fotogaleria e preços por pessoa")}
                         </p>
                       </div>
 
                       <button
                         onClick={() => onOpenAuth("login")}
-                        className="w-full py-2.5 px-4 bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:to-amber-600 text-white rounded-xl text-[10px] font-extrabold uppercase tracking-widest transition-all duration-200 flex items-center justify-center gap-2 shadow-md hover:shadow-orange-500/20 active:scale-95 cursor-pointer"
+                        className="w-full py-2.5 px-4 bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:from-orange-600 hover:to-amber-600 text-white rounded-xl text-[11px] font-extrabold uppercase tracking-widest transition-all duration-200 flex items-center justify-center gap-2 shadow-md hover:shadow-orange-500/20 active:scale-95 cursor-pointer"
                       >
                         <Lock size={12} />
                         <span>Desbloquear Chef & Menu</span>
@@ -286,7 +286,7 @@ export const FineDiningCategoryModal: React.FC<FineDiningCategoryModalProps> = (
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           referrerPolicy="no-referrer"
                         />
-                        <div className="absolute top-2 right-2 px-3 py-1 bg-white/95 backdrop-blur-md rounded-full border border-amber-300 text-[10px] font-black text-amber-800 shadow-md">
+                        <div className="absolute top-2 right-2 px-3 py-1 bg-white/95 backdrop-blur-md rounded-full border border-amber-300 text-[11px] font-black text-amber-800 shadow-md">
                           {menu.preco ? `${menu.preco}€ / pessoa` : tr("€€€ / pessoa")}
                         </div>
                       </div>
@@ -323,7 +323,7 @@ export const FineDiningCategoryModal: React.FC<FineDiningCategoryModalProps> = (
                                 onSelectChef(chef.id);
                               }
                             }}
-                            className="px-4 py-1.5 bg-orange-500 hover:bg-orange-600 text-white rounded-lg text-[10px] font-black uppercase tracking-wider transition-all cursor-pointer shadow-md"
+                            className="px-4 py-1.5 bg-orange-500 hover:bg-orange-600 text-white rounded-lg text-[11px] font-black uppercase tracking-wider transition-all cursor-pointer shadow-md"
                           >
                             {tr("Reservar")}
                           </button>
@@ -367,7 +367,7 @@ export const FineDiningCategoryModal: React.FC<FineDiningCategoryModalProps> = (
                   </button>
                 </div>
 
-                <p className="text-[10px] text-slate-500 font-extrabold uppercase tracking-widest">
+                <p className="text-[11px] text-slate-500 font-extrabold uppercase tracking-widest">
                   {tr("Registo em menos de 1 minuto • Sem custos de adesão")}
                 </p>
               </div>

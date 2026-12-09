@@ -40,7 +40,7 @@ const TermsConditions: React.FC<{ onBack: () => void }> = ({ onBack }) => {
             <div className="w-10 h-10 rounded-full border border-slate-100 flex items-center justify-center group-hover:bg-slate-950 group-hover:text-white transition-all duration-500">
               <ICONS.ArrowLeft size={18} />
             </div>
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] font-sans">
+            <span className="text-[11px] font-black uppercase tracking-[0.2em] font-sans">
               {tr("Voltar")}
             </span>
           </button>
@@ -97,7 +97,7 @@ const TermsConditions: React.FC<{ onBack: () => void }> = ({ onBack }) => {
               <h3 className="text-2xl font-light text-slate-950 tracking-tight">
                 {tr("Dúvidas")} <span className="italic">{tr("Jurídicas?")}</span>
               </h3>
-              <p className="text-slate-400 font-sans uppercase text-[10px] tracking-[0.3em] max-w-md mx-auto">
+              <p className="text-slate-400 font-sans uppercase text-[11px] tracking-[0.3em] max-w-md mx-auto">
                 {tr("Para qualquer esclarecimento adicional sobre os nossos termos, contacte o nosso departamento legal.")}
               </p>
             </div>
@@ -105,7 +105,7 @@ const TermsConditions: React.FC<{ onBack: () => void }> = ({ onBack }) => {
               href="mailto:legal@cookr.app"
               className="inline-flex items-center gap-4 px-10 py-5 bg-slate-950 text-white rounded-2xl hover:bg-orange-500 transition-all duration-500 group"
             >
-              <span className="font-sans font-black uppercase text-[10px] tracking-widest">
+              <span className="font-sans font-black uppercase text-[11px] tracking-widest">
                 {tr("legal@cookr.app")}
               </span>
               <ICONS.ArrowRight
@@ -121,14 +121,14 @@ const TermsConditions: React.FC<{ onBack: () => void }> = ({ onBack }) => {
               <div className="w-12 h-12 bg-slate-950 text-white rounded-2xl flex items-center justify-center mb-4">
                 <ICONS.ChefHat size={24} />
               </div>
-              <p className="text-[10px] font-black uppercase tracking-[0.5em] text-slate-950">
+              <p className="text-[11px] font-black uppercase tracking-[0.5em] text-slate-950">
                 {tr("Luxury Cookr")}
               </p>
               <p className="text-xs text-slate-400 uppercase tracking-widest">
                 {tr("Experiências Gastronómicas de Elite")}
               </p>
             </div>
-            <p className="text-[10px] text-slate-300 uppercase tracking-widest">
+            <p className="text-[11px] text-slate-300 uppercase tracking-widest">
               {tr("© 2026 LUXURY COOKR · Todos os direitos reservados")}
             </p>
           </footer>

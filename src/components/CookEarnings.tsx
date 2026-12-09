@@ -119,7 +119,7 @@ const CookEarnings: React.FC<CookEarningsProps> = ({ bookings }) => {
   useLanguage();
     if (active && payload && payload.length) {
       return (
-        <div className="bg-slate-950 text-white p-3 rounded-lg border border-white/10 shadow-lg text-left text-[10px] font-sans">
+        <div className="bg-slate-950 text-white p-3 rounded-lg border border-white/10 shadow-lg text-left text-[11px] font-sans">
           <p className="font-extrabold uppercase tracking-wider text-slate-400 mb-1">{label}</p>
           <div className="space-y-1">
             {payload.map((entry: any, index: number) => (
@@ -206,7 +206,7 @@ const CookEarnings: React.FC<CookEarningsProps> = ({ bookings }) => {
           {getLangText(language, { pt: "Meus Ganhos.", en: "My Earnings.", fr: "Mes Revenus.", es: "Mis Ingresos." })}
         </h1>
         <div className="flex justify-between items-center w-full relative">
-          <p className="text-[7.5px] md:text-[8.5px] font-bold text-slate-400 uppercase tracking-wider ml-0.5">
+          <p className="text-[11px] md:text-[11px] font-bold text-slate-400 uppercase tracking-wider ml-0.5">
             {getLangText(language, { pt: "Performance & Faturação", en: "Performance & Billing", fr: "Performance & Facturation", es: "Rendimiento y Facturación" })}
           </p>
 
@@ -214,10 +214,10 @@ const CookEarnings: React.FC<CookEarningsProps> = ({ bookings }) => {
           <div className="relative z-50">
             <button
               onClick={() => setShowFilterDropdown(!showFilterDropdown)}
-              className="flex items-center gap-2 px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-slate-700 hover:bg-slate-50 transition-all text-[8.5px] font-extrabold uppercase tracking-wider cursor-pointer"
+              className="flex items-center gap-2 px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-slate-700 hover:bg-slate-50 transition-all text-[11px] font-extrabold uppercase tracking-wider cursor-pointer"
             >
               <ICONS.Calendar size={12} className="text-orange-500" />
-              <span>{getLangText(language, { pt: "Filtro", en: "Filter", fr: "Filtre", es: "Filtro" })}: {timeFilter}</span>
+              <span>{getLangText(language, { pt: "Filtro", en: "Filter", fr: "Filtre", es: "Filtro" })}: {tr(timeFilter)}</span>
               <ICONS.ChevronDown size={10} className="text-slate-400" />
             </button>
 
@@ -235,13 +235,13 @@ const CookEarnings: React.FC<CookEarningsProps> = ({ bookings }) => {
                         setIsEditingRange(false);
                       }
                     }}
-                    className={`w-full px-3.5 py-2 text-[8px] font-bold uppercase tracking-wider text-left transition-colors flex items-center justify-between cursor-pointer ${
+                    className={`w-full px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider text-left transition-colors flex items-center justify-between cursor-pointer ${
                       timeFilter === opt
                         ? "bg-orange-50/40 text-orange-600 font-black"
                         : "text-slate-600 hover:bg-slate-50"
                     }`}
                   >
-                    <span>{opt}</span>
+                    <span>{tr(opt)}</span>
                     {timeFilter === opt && <ICONS.Check size={10} className="text-orange-500" />}
                   </button>
                 ))}
@@ -256,38 +256,38 @@ const CookEarnings: React.FC<CookEarningsProps> = ({ bookings }) => {
         <div className="bg-orange-50/30 border border-orange-100/30 p-3.5 rounded-xl text-left space-y-3 animate-in fade-in duration-300">
           <div className="flex items-center gap-2">
             <ICONS.Filter size={12} className="text-orange-500" />
-            <span className="text-[8.5px] font-black uppercase tracking-wider text-slate-700">{tr("Intervalo personalizado")}</span>
+            <span className="text-[11px] font-black uppercase tracking-wider text-slate-700">{tr("Intervalo personalizado")}</span>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-[7px] font-bold text-slate-400 uppercase tracking-widest mb-1">{tr("Data Início")}</label>
+              <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1">{tr("Data Início")}</label>
               <input
                 type="date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="w-full bg-white border border-slate-200 rounded-lg p-2 text-[9px] font-semibold text-slate-800"
+                className="w-full bg-white border border-slate-200 rounded-lg p-2 text-[11px] font-semibold text-slate-800"
               />
             </div>
             <div>
-              <label className="block text-[7px] font-bold text-slate-400 uppercase tracking-widest mb-1">{tr("Data Fim")}</label>
+              <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-1">{tr("Data Fim")}</label>
               <input
                 type="date"
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
-                className="w-full bg-white border border-slate-200 rounded-lg p-2 text-[9px] font-semibold text-slate-800"
+                className="w-full bg-white border border-slate-200 rounded-lg p-2 text-[11px] font-semibold text-slate-800"
               />
             </div>
           </div>
           <div className="flex justify-end gap-2 pt-1">
             <button
               onClick={() => setIsEditingRange(false)}
-              className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-[8px] font-extrabold uppercase tracking-wider text-slate-600 rounded-lg transition-colors cursor-pointer"
+              className="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-600 rounded-lg transition-colors cursor-pointer"
             >
               {tr("Cancelar")}
             </button>
             <button
               onClick={() => setIsEditingRange(false)}
-              className="px-3 py-1.5 bg-orange-500 hover:bg-orange-600 text-[8px] font-extrabold uppercase tracking-wider text-white rounded-lg shadow-sm transition-colors cursor-pointer"
+              className="px-3 py-1.5 bg-orange-500 hover:bg-orange-600 text-[11px] font-extrabold uppercase tracking-wider text-white rounded-lg shadow-sm transition-colors cursor-pointer"
             >
               {tr("Aplicar Intervalo")}
             </button>
@@ -300,13 +300,13 @@ const CookEarnings: React.FC<CookEarningsProps> = ({ bookings }) => {
         <div className="bg-slate-950 rounded-xl border border-white/5 text-left relative overflow-hidden group shadow-sm flex flex-col justify-between min-h-[145px]">
           <div className="absolute top-0 right-0 w-20 md:w-24 h-24 bg-orange-500/10 rounded-full -mr-10 -mt-10 blur-xl group-hover:bg-orange-500/15 transition-all" />
           <div className="p-4 md:p-5 pb-1 space-y-2 relative z-10">
-            <p className="text-[7.5px] md:text-[8.5px] font-bold text-orange-500 uppercase tracking-wider">
+            <p className="text-[11px] md:text-[11px] font-bold text-orange-500 uppercase tracking-wider">
               {tr("Ganhos Concluídos")}
             </p>
             <p className="text-xl md:text-2xl font-extrabold text-white leading-none">
               {formatPrice(stats.net)}
             </p>
-            <div className="flex items-center gap-1.5 text-[8px] md:text-[8.5px] font-medium text-white/50 pt-0.5">
+            <div className="flex items-center gap-1.5 text-[11px] md:text-[11px] font-medium text-white/50 pt-0.5">
               <ICONS.CheckCircle
                 size={11}
                 className="text-emerald-500 shrink-0"
@@ -323,14 +323,14 @@ const CookEarnings: React.FC<CookEarningsProps> = ({ bookings }) => {
 
         <div className="bg-white p-4 md:p-5 rounded-xl border border-slate-100 shadow-xs text-left min-h-[145px] flex flex-col justify-between">
           <div className="space-y-2">
-            <p className="text-[7.5px] md:text-[8.5px] font-bold text-slate-400 uppercase tracking-wider max-w-full">
+            <p className="text-[11px] md:text-[11px] font-bold text-slate-400 uppercase tracking-wider max-w-full">
               {tr("A Receber")}
             </p>
             <p className="text-xl md:text-2xl font-extrabold text-slate-950 leading-none">
               {formatPrice(stats.pending)}
             </p>
           </div>
-          <div className="flex items-center gap-1.5 text-[8px] md:text-[8.5px] font-medium text-slate-400 pt-0.5 mt-auto">
+          <div className="flex items-center gap-1.5 text-[11px] md:text-[11px] font-medium text-slate-400 pt-0.5 mt-auto">
             <ICONS.Clock size={11} className="text-orange-500 shrink-0" />
             <span>{tr("Serviços confirmados por realizar")}</span>
           </div>
@@ -338,14 +338,14 @@ const CookEarnings: React.FC<CookEarningsProps> = ({ bookings }) => {
 
         <div className="bg-white p-4 md:p-5 rounded-xl border border-slate-100 shadow-xs text-left min-h-[145px] flex flex-col justify-between">
           <div className="space-y-2">
-            <p className="text-[7.5px] md:text-[8.5px] font-bold text-slate-400 uppercase tracking-wider max-w-full">
+            <p className="text-[11px] md:text-[11px] font-bold text-slate-400 uppercase tracking-wider max-w-full">
               {tr("Total de Rituais")}
             </p>
             <p className="text-xl md:text-2xl font-extrabold text-slate-950 leading-none">
               {stats.count}
             </p>
           </div>
-          <div className="flex items-center gap-1.5 text-[8px] md:text-[8.5px] font-medium text-slate-400 pt-0.5 mt-auto">
+          <div className="flex items-center gap-1.5 text-[11px] md:text-[11px] font-medium text-slate-400 pt-0.5 mt-auto">
             <ICONS.CheckCircle size={11} className="text-orange-500 shrink-0" />
             <span>{tr("No período selecionado")}</span>
           </div>
@@ -359,11 +359,11 @@ const CookEarnings: React.FC<CookEarningsProps> = ({ bookings }) => {
             <h3 className="text-xs md:text-sm font-extrabold text-slate-900 uppercase tracking-tight">
               {tr("Evolução de Ganhos.")}
             </h3>
-            <p className="text-[7.5px] md:text-[8.5px] font-bold text-slate-400 uppercase tracking-wider">
+            <p className="text-[11px] md:text-[11px] font-bold text-slate-400 uppercase tracking-wider">
               {tr("Análise de faturamento nos últimos 6 meses (líquido vs bruto)")}
             </p>
           </div>
-          <div className="flex items-center gap-4 text-[7px] md:text-[8px] font-extrabold uppercase tracking-wider text-slate-500 bg-slate-50 p-1.5 px-2.5 rounded-lg border border-slate-100">
+          <div className="flex items-center gap-4 text-[11px] md:text-[11px] font-extrabold uppercase tracking-wider text-slate-500 bg-slate-50 p-1.5 px-2.5 rounded-lg border border-slate-100">
             <div className="flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-orange-500" />
               <span>{tr("Bruto")}</span>
@@ -386,13 +386,13 @@ const CookEarnings: React.FC<CookEarningsProps> = ({ bookings }) => {
                 dataKey="name"
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: "#94a3b8", fontSize: 8, fontWeight: 700 }}
+                tick={{ fill: "#94a3b8", fontSize: 11, fontWeight: 700 }}
                 dy={6}
               />
               <YAxis
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: "#94a3b8", fontSize: 8, fontWeight: 700 }}
+                tick={{ fill: "#94a3b8", fontSize: 11, fontWeight: 700 }}
                 tickFormatter={(val) => `${val}€`}
               />
               <Tooltip content={<CustomChartTooltip />} cursor={{ stroke: "#f1f5f9", strokeWidth: 1.5 }} />
@@ -427,7 +427,7 @@ const CookEarnings: React.FC<CookEarningsProps> = ({ bookings }) => {
           </h3>
           <button
             onClick={exportToPDF}
-            className="px-3 py-1.5 bg-orange-50/15 hover:bg-orange-50/25 text-[8px] md:text-[9px] font-bold uppercase text-orange-600 tracking-wider hover:text-orange-700 rounded-lg border border-orange-100/30 transition-all active:scale-95 text-center inline-flex items-center gap-1.5 cursor-pointer"
+            className="px-3 py-1.5 bg-orange-50/15 hover:bg-orange-50/25 text-[11px] md:text-[11px] font-bold uppercase text-orange-600 tracking-wider hover:text-orange-700 rounded-lg border border-orange-100/30 transition-all active:scale-95 text-center inline-flex items-center gap-1.5 cursor-pointer"
           >
             <ICONS.FileText size={11} />
             <span>{tr("Exportar PDF")}</span>
@@ -447,17 +447,17 @@ const CookEarnings: React.FC<CookEarningsProps> = ({ bookings }) => {
                     <ICONS.FileText size={14} />
                   </div>
                   <div className="space-y-0.5 text-left">
-                    <p className="text-[10px] md:text-[11px] font-black text-slate-900 uppercase leading-none">
+                    <p className="text-[11px] md:text-[11px] font-black text-slate-900 uppercase leading-none">
                       {tx.service}
                     </p>
-                    <p className="text-[7.5px] text-slate-400 font-bold uppercase tracking-wider">
+                    <p className="text-[11px] text-slate-400 font-bold uppercase tracking-wider">
                       {tx.date}
                     </p>
                   </div>
                 </div>
                 
                 <div className="flex items-center gap-4">
-                  <span className="px-2 py-0.5 bg-emerald-50 text-emerald-700 font-bold rounded text-[8px] uppercase tracking-wider">
+                  <span className="px-2 py-0.5 bg-emerald-50 text-emerald-700 font-bold rounded text-[11px] uppercase tracking-wider">
                     {tx.status}
                   </span>
                   <span className="text-xs md:text-sm font-black text-emerald-600 leading-none">
@@ -469,7 +469,7 @@ const CookEarnings: React.FC<CookEarningsProps> = ({ bookings }) => {
           ) : (
             <div className="p-12 text-center text-slate-400">
               <ICONS.FileText size={24} className="mx-auto text-slate-300 mb-2" />
-              <p className="text-[8.5px] font-bold uppercase tracking-wider">{tr("Ainda não existem transações concluídas neste período.")}</p>
+              <p className="text-[11px] font-bold uppercase tracking-wider">{tr("Ainda não existem transações concluídas neste período.")}</p>
             </div>
           )}
         </div>

@@ -244,7 +244,7 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
               className="relative flex flex-col items-center group disabled:cursor-default"
             >
               <div
-                className={`w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl flex items-center justify-center text-[10px] sm:text-[11px] font-black transition-all duration-500 ${
+                className={`w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl flex items-center justify-center text-[11px] sm:text-[11px] font-black transition-all duration-500 ${
                   step === s.id
                     ? "bg-orange-500 text-white shadow-lg shadow-orange-500/30 scale-105 rotate-3"
                     : step > s.id
@@ -255,7 +255,7 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
                 {step > s.id ? <ICONS.CheckCircle size={14} className="sm:size-4" /> : s.id}
               </div>
               <div
-                className={`absolute -bottom-5 text-[7px] font-black uppercase tracking-widest transition-opacity duration-300 whitespace-nowrap ${step === s.id ? "opacity-100 text-orange-500" : "opacity-0"}`}
+                className={`absolute -bottom-5 text-[11px] font-black uppercase tracking-widest transition-opacity duration-300 whitespace-nowrap ${step === s.id ? "opacity-100 text-orange-500" : "opacity-0"}`}
               >
                 {tr(s.label as any) as any}
               </div>
@@ -265,7 +265,7 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
 
         <div className="hidden sm:flex items-center gap-2">
           <span className="w-2 h-2 bg-orange-500 rounded-full animate-pulse" />
-          <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">{tr("Cliente")}</span>
+          <span className="text-[11px] font-black uppercase tracking-widest text-slate-400">{tr("Cliente")}</span>
         </div>
       </div>
 
@@ -307,7 +307,7 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-1.5 text-left">
-                      <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-2">
+                      <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-2">
                         {tr("Nome Completo")}
                       </label>
                       <input
@@ -324,7 +324,7 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
                       <FieldError show={!!touched.nome && !isValidName(formData.nome)} msg={tr("Indique o seu nome.")} />
                     </div>
                     <div className="space-y-1.5 text-left">
-                      <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-2">
+                      <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-2">
                         {tr("Telemóvel")}
                       </label>
                       <input
@@ -343,7 +343,7 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
                     </div>
                   </div>
                   <div className="space-y-1.5 text-left">
-                    <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-2">
+                    <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-2">
                       {tr("Email")}
                     </label>
                     <input
@@ -364,7 +364,7 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
                     <FieldError show={!!touched.email && !isValidEmail(formData.email)} msg={tr("Indique um email válido.")} />
                   </div>
                   <div className="space-y-1.5 text-left relative">
-                    <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-2">
+                    <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-2">
                       {tr("Palavra-passe")}
                     </label>
                     <input
@@ -397,7 +397,7 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
                 <button
                   onClick={() => setStep(2)}
                   disabled={!accountOk || !isPasswordStrong(formData.password)}
-                  className="w-full h-13 bg-slate-950 text-white rounded-xl font-black uppercase text-[10px] tracking-widest shadow-lg hover:bg-orange-500 disabled:bg-slate-100 disabled:text-slate-300 disabled:shadow-none transition-all active:scale-[0.98]"
+                  className="w-full h-13 bg-slate-950 text-white rounded-xl font-black uppercase text-[11px] tracking-widest shadow-lg hover:bg-orange-500 disabled:bg-slate-100 disabled:text-slate-300 disabled:shadow-none transition-all active:scale-[0.98]"
                 >
                   {tr("Continuar para Dados Fiscais")}
                 </button>
@@ -429,7 +429,7 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
                 <div className="space-y-4 text-left">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-2">
+                      <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-2">
                         {tr("NIF")}
                       </label>
                       <input
@@ -446,7 +446,7 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
                       <FieldError show={!!touched.nif && fiscalFilled && !isValidNIF(formData.nif)} msg={tr("NIF inválido. Confirme os 9 dígitos.")} />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-2">
+                      <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-2">
                         {tr("Nome Fiscal (Opcional)")}
                       </label>
                       <input
@@ -464,12 +464,12 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
                   </div>
 
                   <div className="space-y-3 pt-3 border-t border-slate-100">
-                    <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-2">
+                    <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-2">
                       {tr("Morada de Faturação Premium")}
                     </label>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                       <div className="md:col-span-2 space-y-1.5">
-                        <label className="text-[8px] font-black text-slate-300 uppercase tracking-widest ml-2">
+                        <label className="text-[11px] font-black text-slate-300 uppercase tracking-widest ml-2">
                           {tr("Rua / Avenida")}
                         </label>
                         <input
@@ -485,7 +485,7 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
                         />
                       </div>
                       <div className="space-y-1.5">
-                        <label className="text-[8px] font-black text-slate-300 uppercase tracking-widest ml-2">
+                        <label className="text-[11px] font-black text-slate-300 uppercase tracking-widest ml-2">
                           {tr("Nº / Porta")}
                         </label>
                         <input
@@ -504,7 +504,7 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                       <div className="space-y-1.5">
-                        <label className="text-[8px] font-black text-slate-300 uppercase tracking-widest ml-2">
+                        <label className="text-[11px] font-black text-slate-300 uppercase tracking-widest ml-2">
                           {tr("Andar / Apart.")}
                         </label>
                         <input
@@ -520,7 +520,7 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
                         />
                       </div>
                       <div className="space-y-1.5">
-                        <label className="text-[8px] font-black text-slate-300 uppercase tracking-widest ml-2">
+                        <label className="text-[11px] font-black text-slate-300 uppercase tracking-widest ml-2">
                           {tr("Cód. Postal")}
                         </label>
                         <input
@@ -539,7 +539,7 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
                         <FieldError show={!!touched.billing_zip && fiscalFilled && !isValidPostalCode(formData.billing_zip)} msg={tr("Formato 0000-000.")} />
                       </div>
                       <div className="space-y-1.5">
-                        <label className="text-[8px] font-black text-slate-300 uppercase tracking-widest ml-2">
+                        <label className="text-[11px] font-black text-slate-300 uppercase tracking-widest ml-2">
                           {tr("Cidade")}
                         </label>
                         <div className="relative">
@@ -568,7 +568,7 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-[8px] font-black text-slate-300 uppercase tracking-widest ml-2">
+                      <label className="text-[11px] font-black text-slate-300 uppercase tracking-widest ml-2">
                         {tr("País")}
                       </label>
                       <input
@@ -604,7 +604,7 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
                           <ICONS.Check className="text-white" size={12} />
                         )}
                       </div>
-                      <span className="text-[9px] font-black text-slate-500 uppercase tracking-widest">
+                      <span className="text-[11px] font-black text-slate-500 uppercase tracking-widest">
                         {tr("Usar como morada principal de serviço")}
                       </span>
                     </button>
@@ -614,7 +614,7 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
                 <div className="flex gap-4">
                   <button
                     onClick={() => setStep(1)}
-                    className="h-13 px-8 bg-white border border-slate-100 text-slate-400 rounded-xl font-black uppercase text-[10px] tracking-widest hover:bg-slate-50 transition-all cursor-pointer"
+                    className="h-13 px-8 bg-white border border-slate-100 text-slate-400 rounded-xl font-black uppercase text-[11px] tracking-widest hover:bg-slate-50 transition-all cursor-pointer"
                   >
                     {tr("Voltar")}
                   </button>
@@ -631,7 +631,7 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
                       setStep(3);
                     }}
                     disabled={!fiscalOk}
-                    className="flex-1 h-13 bg-slate-950 text-white rounded-xl font-black uppercase text-[10px] tracking-widest shadow-lg hover:bg-orange-500 disabled:bg-slate-100 disabled:text-slate-300 disabled:shadow-none transition-all cursor-pointer"
+                    className="flex-1 h-13 bg-slate-950 text-white rounded-xl font-black uppercase text-[11px] tracking-widest shadow-lg hover:bg-orange-500 disabled:bg-slate-100 disabled:text-slate-300 disabled:shadow-none transition-all cursor-pointer"
                   >
                     {fiscalFilled ? tr("Próximo Passo") : tr("Saltar por agora")}
                   </button>
@@ -664,7 +664,7 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
                 <div className="space-y-4 text-left">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-2">
+                      <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-2">
                         {tr("Cidade")}
                       </label>
                       <div className="relative">
@@ -688,7 +688,7 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
                       </div>
                     </div>
                     <div className="space-y-1.5">
-                      <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-2">
+                      <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-2">
                         {tr("Código Postal")}
                       </label>
                       <input
@@ -710,7 +710,7 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
                     </div>
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-2">
+                    <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-2">
                       {tr("Morada Principal")}
                     </label>
                     <input
@@ -728,14 +728,14 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
                 <div className="flex gap-4">
                   <button
                     onClick={() => setStep(2)}
-                    className="h-13 px-8 bg-white border border-slate-100 text-slate-400 rounded-xl font-black uppercase text-[10px] tracking-widest hover:bg-slate-50 transition-all cursor-pointer"
+                    className="h-13 px-8 bg-white border border-slate-100 text-slate-400 rounded-xl font-black uppercase text-[11px] tracking-widest hover:bg-slate-50 transition-all cursor-pointer"
                   >
                     {tr("Voltar")}
                   </button>
                   <button
                     onClick={() => setStep(4)}
                     disabled={!addressOk}
-                    className="flex-1 h-13 bg-slate-950 text-white rounded-xl font-black uppercase text-[10px] tracking-widest shadow-lg hover:bg-orange-500 disabled:bg-slate-100 disabled:text-slate-300 disabled:shadow-none transition-all cursor-pointer"
+                    className="flex-1 h-13 bg-slate-950 text-white rounded-xl font-black uppercase text-[11px] tracking-widest shadow-lg hover:bg-orange-500 disabled:bg-slate-100 disabled:text-slate-300 disabled:shadow-none transition-all cursor-pointer"
                   >
                     {tr("Personalizar Gostos")}
                   </button>
@@ -767,7 +767,7 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
 
                 <div className="space-y-5 text-left">
                   <div className="space-y-2">
-                    <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-2">
+                    <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-2">
                       {tr("Restrições Alimentares")}
                     </label>
                     <div className="grid grid-cols-2 gap-2">
@@ -784,7 +784,7 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
                               dietary_restrictions: updated,
                             });
                           }}
-                          className={`h-10 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all border ${
+                          className={`h-10 rounded-lg text-[11px] font-black uppercase tracking-widest transition-all border ${
                             formData.dietary_restrictions.includes(opt)
                               ? "bg-orange-500 text-white border-orange-500 shadow-md scale-[1.02]"
                               : "bg-white text-slate-400 border-slate-100 hover:border-slate-200 hover:bg-slate-50"
@@ -797,7 +797,7 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-2">
+                    <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-2">
                       {tr("Cozinhas Favoritas")}
                     </label>
                     <div className="grid grid-cols-2 gap-2">
@@ -814,7 +814,7 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
                               cuisine_preferences: updated,
                             });
                           }}
-                          className={`h-10 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all border ${
+                          className={`h-10 rounded-lg text-[11px] font-black uppercase tracking-widest transition-all border ${
                             formData.cuisine_preferences.includes(opt)
                               ? "bg-slate-950 text-white border-slate-950 shadow-md scale-[1.02]"
                               : "bg-white text-slate-400 border-slate-100 hover:border-slate-200 hover:bg-slate-50"
@@ -827,7 +827,7 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-2">
+                    <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-2">
                       {tr("Notas sobre a sua Cozinha")}
                     </label>
                     <textarea
@@ -849,14 +849,14 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
                 <div className="flex gap-4">
                   <button
                     onClick={() => setStep(3)}
-                    className="h-13 px-8 bg-white border border-slate-100 text-slate-400 rounded-xl font-black uppercase text-[10px] tracking-widest hover:bg-slate-50 transition-all cursor-pointer"
+                    className="h-13 px-8 bg-white border border-slate-100 text-slate-400 rounded-xl font-black uppercase text-[11px] tracking-widest hover:bg-slate-50 transition-all cursor-pointer"
                   >
                     {tr("Voltar")}
                   </button>
                   <button
                     onClick={() => setShowConfirmModal(true)}
                     disabled={isSubmitting || !consentsOk}
-                    className={`flex-1 h-13 rounded-xl font-black uppercase text-[10px] tracking-widest shadow-lg transition-all flex items-center justify-center gap-2.5 ${
+                    className={`flex-1 h-13 rounded-xl font-black uppercase text-[11px] tracking-widest shadow-lg transition-all flex items-center justify-center gap-2.5 ${
                       !isSubmitting && consentsOk
                         ? "bg-slate-950 text-white hover:bg-orange-500 active:scale-[0.98] cursor-pointer"
                         : "bg-slate-100 text-slate-300 cursor-not-allowed"
@@ -904,26 +904,26 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
 
                 <div className="p-5 rounded-2xl bg-slate-50 border border-slate-100 text-xs font-bold text-slate-600 space-y-2.5">
                   <div className="flex justify-between">
-                    <span className="uppercase text-[9px] tracking-wider text-slate-400">{tr("Nome")}</span>
+                    <span className="uppercase text-[11px] tracking-wider text-slate-400">{tr("Nome")}</span>
                     <span className="text-slate-950">{formData.nome}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="uppercase text-[9px] tracking-wider text-slate-400">{tr("E-mail")}</span>
+                    <span className="uppercase text-[11px] tracking-wider text-slate-400">{tr("E-mail")}</span>
                     <span className="text-slate-950 text-right break-all">{formData.email}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="uppercase text-[9px] tracking-wider text-slate-400">{tr("Telefone")}</span>
+                    <span className="uppercase text-[11px] tracking-wider text-slate-400">{tr("Telefone")}</span>
                     <span className="text-slate-950">{formData.telefone}</span>
                   </div>
                   {formData.nif && (
                     <div className="flex justify-between">
-                      <span className="uppercase text-[9px] tracking-wider text-slate-400">{tr("NIF")}</span>
+                      <span className="uppercase text-[11px] tracking-wider text-slate-400">{tr("NIF")}</span>
                       <span className="text-slate-950">{formData.nif}</span>
                     </div>
                   )}
                   {formData.billing_city && (
                     <div className="flex justify-between">
-                      <span className="uppercase text-[9px] tracking-wider text-slate-400">{tr("Cidade")}</span>
+                      <span className="uppercase text-[11px] tracking-wider text-slate-400">{tr("Cidade")}</span>
                       <span className="text-slate-950">{formData.billing_city}</span>
                     </div>
                   )}
@@ -933,7 +933,7 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
               <div className="flex gap-4">
                 <button
                   onClick={() => setShowConfirmModal(false)}
-                  className="flex-1 h-14 rounded-2xl border border-slate-100 text-slate-400 font-black uppercase text-[10px] tracking-widest hover:bg-slate-50 transition-all cursor-pointer"
+                  className="flex-1 h-14 rounded-2xl border border-slate-100 text-slate-400 font-black uppercase text-[11px] tracking-widest hover:bg-slate-50 transition-all cursor-pointer"
                 >
                   {tr("Rever Dados")}
                 </button>
@@ -942,7 +942,7 @@ const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
                     setShowConfirmModal(false);
                     await handleComplete();
                   }}
-                  className="flex-1 h-14 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-black uppercase text-[10px] tracking-widest transition-all shadow-xl shadow-orange-100 active:scale-95 cursor-pointer"
+                  className="flex-1 h-14 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-black uppercase text-[11px] tracking-widest transition-all shadow-xl shadow-orange-100 active:scale-95 cursor-pointer"
                 >
                   {tr("Sim, Registar")}
                 </button>

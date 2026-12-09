@@ -757,10 +757,10 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
         <div className="flex-1 space-y-4 md:space-y-4 relative z-10 w-full">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
-              <span className="px-3 py-1 bg-orange-500/10 text-orange-600 border border-orange-200/50 text-[9px] font-extrabold uppercase rounded-full tracking-wider">
+              <span className="px-3 py-1 bg-orange-500/10 text-orange-600 border border-orange-200/50 text-[11px] font-extrabold uppercase rounded-full tracking-wider">
                 {tr("Cliente Premium")}
               </span>
-              <div className="flex items-center gap-1.5 px-3 py-1 bg-slate-100 text-slate-800 border border-slate-200/50 text-[9px] font-extrabold uppercase rounded-full tracking-wider">
+              <div className="flex items-center gap-1.5 px-3 py-1 bg-slate-100 text-slate-800 border border-slate-200/50 text-[11px] font-extrabold uppercase rounded-full tracking-wider">
                 <ICONS.Zap size={9} className="text-orange-500 shrink-0" />
                 <span>{user.loyalty_points || 0} {tr("Pontos")}</span>
               </div>
@@ -775,45 +775,45 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
           <div className="flex bg-slate-100/80 p-1 rounded-xl border border-slate-200/40 w-full md:w-auto overflow-x-auto no-scrollbar gap-1">
             <button
               onClick={() => setActiveTab("bookings")}
-              className={`flex-1 md:flex-none px-4 sm:px-5 py-2 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${activeTab === "bookings" ? "bg-white text-slate-950 shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-slate-200/20" : "text-slate-500 hover:text-slate-700"}`}
+              className={`flex-1 md:flex-none px-4 sm:px-5 py-2 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${activeTab === "bookings" ? "bg-white text-slate-950 shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-slate-200/20" : "text-slate-500 hover:text-slate-700"}`}
             >
               {tr("Reservas")}
             </button>
             <button
               onClick={() => setActiveTab("favorites")}
-              className={`flex-1 md:flex-none px-4 sm:px-5 py-2 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${activeTab === "favorites" ? "bg-white text-slate-950 shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-slate-200/20" : "text-slate-500 hover:text-slate-700"}`}
+              className={`flex-1 md:flex-none px-4 sm:px-5 py-2 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${activeTab === "favorites" ? "bg-white text-slate-950 shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-slate-200/20" : "text-slate-500 hover:text-slate-700"}`}
             >
               {tr("Favoritos")}
             </button>
             <button
               onClick={() => setActiveTab("moradas")}
-              className={`flex-1 md:flex-none px-4 sm:px-5 py-2 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${activeTab === "moradas" ? "bg-white text-slate-950 shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-slate-200/20" : "text-slate-500 hover:text-slate-700"}`}
+              className={`flex-1 md:flex-none px-4 sm:px-5 py-2 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${activeTab === "moradas" ? "bg-white text-slate-950 shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-slate-200/20" : "text-slate-500 hover:text-slate-700"}`}
             >
               {tr("Moradas")}
             </button>
             <button
               onClick={() => setActiveTab("loyalty")}
-              className={`flex-1 md:flex-none px-4 sm:px-5 py-2 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${activeTab === "loyalty" ? "bg-white text-slate-950 shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-slate-200/20" : "text-slate-500 hover:text-slate-700"}`}
+              className={`flex-1 md:flex-none px-4 sm:px-5 py-2 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${activeTab === "loyalty" ? "bg-white text-slate-950 shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-slate-200/20" : "text-slate-500 hover:text-slate-700"}`}
             >
               {tr("Pontos")}
             </button>
 {GIFT_CARDS_ENABLED && (
             <button
               onClick={() => setActiveTab("giftcards")}
-              className={`flex-1 md:flex-none px-4 sm:px-5 py-2 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${activeTab === "giftcards" ? "bg-white text-slate-950 shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-slate-200/20" : "text-slate-500 hover:text-slate-700"}`}
+              className={`flex-1 md:flex-none px-4 sm:px-5 py-2 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${activeTab === "giftcards" ? "bg-white text-slate-950 shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-slate-200/20" : "text-slate-500 hover:text-slate-700"}`}
             >
               {tr("Vouchers")}
             </button>
 )}
             <button
               onClick={() => setActiveTab("settings")}
-              className={`flex-1 md:flex-none px-4 sm:px-5 py-2 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${activeTab === "settings" ? "bg-white text-slate-950 shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-slate-200/20" : "text-slate-500 hover:text-slate-700"}`}
+              className={`flex-1 md:flex-none px-4 sm:px-5 py-2 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${activeTab === "settings" ? "bg-white text-slate-950 shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-slate-200/20" : "text-slate-500 hover:text-slate-700"}`}
             >
               {tr("Informações")}
             </button>
             <button
               onClick={() => setActiveTab("definicoes")}
-              className={`flex-1 md:flex-none px-4 sm:px-5 py-2 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${activeTab === "definicoes" ? "bg-white text-slate-950 shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-slate-200/20" : "text-slate-500 hover:text-slate-700"}`}
+              className={`flex-1 md:flex-none px-4 sm:px-5 py-2 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${activeTab === "definicoes" ? "bg-white text-slate-950 shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-slate-200/20" : "text-slate-500 hover:text-slate-700"}`}
             >
               {tr("Definições")}
             </button>
@@ -830,7 +830,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
             </div>
             <div id="loyalty-widget-content" className="space-y-1.5 flex-1">
               <div id="loyalty-widget-meta" className="flex items-center gap-2 flex-wrap">
-                <span id="loyalty-badge-label" className="text-[10px] font-black uppercase tracking-wider text-orange-600 bg-orange-100/50 px-2.5 py-0.5 rounded-full border border-orange-200/30">
+                <span id="loyalty-badge-label" className="text-[11px] font-black uppercase tracking-wider text-orange-600 bg-orange-100/50 px-2.5 py-0.5 rounded-full border border-orange-200/30">
                   {tr("Fidelidade Cookr")}
                 </span>
                 <span id="loyalty-meta-divider" className="text-slate-300 text-xs font-semibold">•</span>
@@ -874,7 +874,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                       />
                     </div>
                     
-                    <p id="loyalty-incentive-text" className="text-[10px] text-slate-400 font-medium">
+                    <p id="loyalty-incentive-text" className="text-[11px] text-slate-400 font-medium">
                       {isMaxPoints 
                         ? tr("Parabéns! Desbloqueou todas as vantagens do clube de fidelidade Cookr.") 
                         : `Atingir os ${targetTier.targetPoints} pontos garante descontos automáticos e experiências gastronómicas premium.`}
@@ -891,7 +891,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
               id="loyalty-rewards-btn"
               type="button"
               onClick={() => setActiveTab("loyalty")}
-              className="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-slate-950 hover:bg-slate-900 active:scale-95 text-white text-[10px] font-black uppercase tracking-wider rounded-xl transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.1)] hover:shadow-[0_6px_20px_rgba(0,0,0,0.15)] cursor-pointer"
+              className="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-slate-950 hover:bg-slate-900 active:scale-95 text-white text-[11px] font-black uppercase tracking-wider rounded-xl transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.1)] hover:shadow-[0_6px_20px_rgba(0,0,0,0.15)] cursor-pointer"
             >
               <ICONS.Gift size={13} />
               {tr("Ver Recompensas")}
@@ -908,7 +908,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
             <h3 className="text-lg font-bold text-slate-900 uppercase tracking-tight">
               {tr("Histórico de Pedidos")}
             </h3>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200/50">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200/50">
               {filteredBookingsList.length} {filteredBookingsList.length === 1 ? tr("Operação") : tr("Operações")}
             </span>
           </div>
@@ -918,7 +918,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               {/* Type Filter */}
               <div className="space-y-1.5 flex-1">
-                <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest block">
+                <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block">
                   {tr("Filtrar por Categoria")}
                 </label>
                 <div className="flex flex-wrap gap-1.5">
@@ -931,7 +931,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                     <button
                       key={t.id}
                       onClick={() => setFilterType(t.id as any)}
-                      className={`px-3 py-1.5 rounded-lg text-[9px] font-bold uppercase tracking-wider border transition-all duration-300 flex items-center gap-1.5 ${
+                      className={`px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider border transition-all duration-300 flex items-center gap-1.5 ${
                         filterType === t.id
                           ? "bg-orange-500 border-orange-500 text-white shadow-sm"
                           : "bg-white border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-slate-100/50"
@@ -946,7 +946,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
 
               {/* Period Filter */}
               <div className="space-y-1.5 flex-1">
-                <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest block">
+                <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block">
                   {tr("Filtrar por Período")}
                 </label>
                 <div className="flex flex-wrap gap-1.5">
@@ -960,7 +960,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                     <button
                       key={p.id}
                       onClick={() => setFilterPeriod(p.id as any)}
-                      className={`px-3 py-1.5 rounded-lg text-[9px] font-bold uppercase tracking-wider border transition-all duration-300 ${
+                      className={`px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider border transition-all duration-300 ${
                         filterPeriod === p.id
                           ? "bg-orange-500 border-orange-500 text-white shadow-sm"
                           : "bg-white border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-slate-100/50"
@@ -977,7 +977,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
             {filterPeriod === "custom" && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 animate-in fade-in duration-300">
                 <div className="space-y-1">
-                  <span className="text-[8px] font-bold text-slate-400 uppercase tracking-wider block">{tr("De:")}</span>
+                  <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">{tr("De:")}</span>
                   <input
                     type="date"
                     className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-1 focus:ring-orange-500"
@@ -986,7 +986,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                   />
                 </div>
                 <div className="space-y-1">
-                  <span className="text-[8px] font-bold text-slate-400 uppercase tracking-wider block">{tr("Até:")}</span>
+                  <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">{tr("Até:")}</span>
                   <input
                     type="date"
                     className="w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-1 focus:ring-orange-500"
@@ -1008,7 +1008,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                   <div className="flex-1 text-left space-y-2.5">
                     <div className="flex items-center flex-wrap gap-2.5">
                       <span
-                        className={`px-2.5 py-0.5 rounded-md text-[8px] font-bold uppercase tracking-wider text-white shadow-sm ${
+                        className={`px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase tracking-wider text-white shadow-sm ${
                           b.status === BookingStatus.COMPLETED
                             ? "bg-emerald-500"
                             : b.status === BookingStatus.CANCELLED ||
@@ -1021,7 +1021,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                       </span>
                       <div className="flex items-center gap-1 text-slate-400">
                         <ICONS.Calendar size={11} className="text-slate-400 shrink-0" />
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
                           {b.data} {tr("às")} {b.hora}
                         </span>
                       </div>
@@ -1030,7 +1030,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                       <h4 className="text-lg md:text-xl font-bold text-slate-950 uppercase tracking-tight group-hover:text-orange-500 transition-colors leading-tight">
                         {b.menu_selected}
                       </h4>
-                      <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest">
+                      <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest">
                         {tr("Chef")} {b.cookName}
                       </p>
                     </div>
@@ -1038,7 +1038,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
 
                   <div className="flex flex-row md:flex-col items-center md:items-end justify-between w-full md:w-auto gap-4 shrink-0 pt-4 md:pt-0 border-t md:border-t-0 border-slate-100">
                     <div className="text-left md:text-right">
-                      <p className="text-[8px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">
+                      <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-0.5">
                         {tr("Total Pago")}
                       </p>
                       <p className="text-base md:text-lg font-black text-slate-950 tracking-tight">
@@ -1099,7 +1099,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                   <button
                     onClick={handleImportDemoBookings}
                     disabled={isImporting}
-                    className="mt-3 inline-flex items-center gap-2 h-10 px-5 bg-orange-500 hover:bg-orange-600 disabled:bg-orange-300 text-white rounded-xl font-extrabold text-[10px] uppercase tracking-wider transition-all shadow-md shadow-orange-500/10 active:scale-95 cursor-pointer"
+                    className="mt-3 inline-flex items-center gap-2 h-10 px-5 bg-orange-500 hover:bg-orange-600 disabled:bg-orange-300 text-white rounded-xl font-extrabold text-[11px] uppercase tracking-wider transition-all shadow-md shadow-orange-500/10 active:scale-95 cursor-pointer"
                   >
                     <RefreshCw size={12} className={isImporting ? "animate-spin" : ""} />
                     {isImporting ? tr("Sincronizando...") : tr("Sincronizar reservas demo")}
@@ -1157,14 +1157,14 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                   );
                 })}
                 {favorites.length > 3 && (
-                  <div className="w-8 h-8 rounded-full border-2 border-white bg-slate-950 flex items-center justify-center text-[9px] font-extrabold text-white shadow-sm z-0">
+                  <div className="w-8 h-8 rounded-full border-2 border-white bg-slate-950 flex items-center justify-center text-[11px] font-extrabold text-white shadow-sm z-0">
                     +{favorites.length - 3}
                   </div>
                 )}
               </div>
               <div className="h-6 w-px bg-slate-200 hidden sm:block" />
               <div className="px-3 py-1 bg-slate-50 border border-slate-100 rounded-lg flex items-center gap-2">
-                <span className="text-[10px] font-bold uppercase text-slate-500 tracking-wider">
+                <span className="text-[11px] font-bold uppercase text-slate-500 tracking-wider">
                   {tr("Total")}
                 </span>
                 <span className="text-xs font-black text-slate-800">
@@ -1217,7 +1217,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                         )}
 
                         {((chef.rating === undefined ? 5.0 : chef.rating) >= 4.7) && (
-                          <span className="px-1.5 py-0.5 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 text-[7px] font-black uppercase tracking-wider rounded-full shadow-sm flex items-center gap-0.5 border border-amber-200">
+                          <span className="px-1.5 py-0.5 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 text-[11px] font-black uppercase tracking-wider rounded-full shadow-sm flex items-center gap-0.5 border border-amber-200">
                             <ICONS.Star size={8} className="fill-slate-950 text-slate-950 shrink-0" />
                             <span>{tr("Top Chef")}</span>
                           </span>
@@ -1242,7 +1242,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                             fill="#fb923c"
                             className="text-orange-400"
                           />
-                          <span className="text-[10px] font-black text-white">
+                          <span className="text-[11px] font-black text-white">
                             {chef.rating?.toFixed(1) || "5.0"}
                           </span>
                         </div>
@@ -1258,7 +1258,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                         {chef.especialidades?.slice(0, 2).map((esp) => (
                           <span
                             key={esp}
-                            className="px-1.5 py-0.5 bg-slate-50 text-slate-500 text-[8px] font-medium uppercase tracking-wider rounded-md border border-slate-100"
+                            className="px-1.5 py-0.5 bg-slate-50 text-slate-500 text-[11px] font-medium uppercase tracking-wider rounded-md border border-slate-100"
                           >
                             {esp}
                           </span>
@@ -1269,7 +1269,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                         <button
                           onClick={() => handleOpenQuoteRequest(chef)}
                           disabled={isLoadingMenusForQuote}
-                          className="flex-grow min-w-0 h-11 bg-slate-950 hover:bg-orange-500 text-white rounded-xl text-[10px] sm:text-xs font-black uppercase tracking-wider transition-all duration-300 active:scale-[0.98] flex items-center justify-center gap-1.5 px-2.5 disabled:opacity-50 shadow-md hover:shadow-orange-500/10 cursor-pointer"
+                          className="flex-grow min-w-0 h-11 bg-slate-950 hover:bg-orange-500 text-white rounded-xl text-[11px] sm:text-xs font-black uppercase tracking-wider transition-all duration-300 active:scale-[0.98] flex items-center justify-center gap-1.5 px-2.5 disabled:opacity-50 shadow-md hover:shadow-orange-500/10 cursor-pointer"
                         >
                           {isLoadingMenusForQuote &&
                           selectedChefForQuote?.id === chef.id ? (
@@ -1321,7 +1321,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
         <div className="space-y-6 md:space-y-8 animate-in fade-in duration-500">
           <div className="flex items-center justify-between px-2 md:px-4">
             <div className="space-y-1">
-              <span className="text-[9px] font-extrabold text-orange-500 uppercase tracking-widest block">
+              <span className="text-[11px] font-extrabold text-orange-500 uppercase tracking-widest block">
                 Privacidade & Logística
               </span>
               <h3 className="text-2xl md:text-3xl font-black uppercase italic tracking-tighter text-slate-950 leading-none">
@@ -1334,7 +1334,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
               className="relative group overflow-hidden px-5 py-3 bg-slate-950 text-white rounded-2xl flex items-center gap-2 shadow-md hover:shadow-[0_12px_24px_-6px_rgba(249,115,22,0.35)] hover:bg-orange-500 transition-all duration-300 active:scale-95"
             >
               <ICONS.Plus size={14} className="group-hover:rotate-90 transition-transform duration-300" />
-              <span className="text-[10px] font-black uppercase tracking-widest">{tr("Nova Morada")}</span>
+              <span className="text-[11px] font-black uppercase tracking-widest">{tr("Nova Morada")}</span>
             </button>
           </div>
 
@@ -1349,7 +1349,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                 } duration-500`}
               >
                 {addr.isDefault && (
-                  <div className="absolute top-5 right-5 flex items-center gap-1.5 px-3 py-1 bg-orange-500/10 text-orange-600 border border-orange-200/40 text-[9px] font-extrabold uppercase rounded-full tracking-wider shadow-inner">
+                  <div className="absolute top-5 right-5 flex items-center gap-1.5 px-3 py-1 bg-orange-500/10 text-orange-600 border border-orange-200/40 text-[11px] font-extrabold uppercase rounded-full tracking-wider shadow-inner">
                     <ICONS.Sparkles size={10} className="text-orange-500 shrink-0" />
                     <span>{tr("Principal")}</span>
                   </div>
@@ -1380,7 +1380,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                           }
                           placeholder={tr("Ex: Casa / Escritório")}
                         />
-                        <p className="text-[8px] font-extrabold text-slate-400 uppercase tracking-widest block">
+                        <p className="text-[11px] font-extrabold text-slate-400 uppercase tracking-widest block">
                           {tr("Etiqueta da Morada")}
                         </p>
                       </div>
@@ -1390,7 +1390,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                       {!addr.isDefault && (
                         <button
                           onClick={() => setPrimaryAddress(addr.id!)}
-                          className="hidden md:flex px-5 py-2.5 bg-slate-950 hover:bg-orange-500 text-white text-[9px] font-black uppercase tracking-widest rounded-xl transition-all shadow-sm hover:shadow-[0_8px_20px_-6px_rgba(249,115,22,0.2)] active:scale-95 items-center gap-1.5"
+                          className="hidden md:flex px-5 py-2.5 bg-slate-950 hover:bg-orange-500 text-white text-[11px] font-black uppercase tracking-widest rounded-xl transition-all shadow-sm hover:shadow-[0_8px_20px_-6px_rgba(249,115,22,0.2)] active:scale-95 items-center gap-1.5"
                         >
                           <ICONS.Sparkles size={10} className="text-orange-400 shrink-0" />
                           <span>{tr("Definir Principal")}</span>
@@ -1409,7 +1409,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                   {!addr.isDefault && (
                     <button
                       onClick={() => setPrimaryAddress(addr.id!)}
-                      className="md:hidden w-full py-3 bg-slate-950 text-white text-[9px] font-black uppercase tracking-widest rounded-xl active:scale-95 transition-all shadow-sm hover:bg-orange-500"
+                      className="md:hidden w-full py-3 bg-slate-950 text-white text-[11px] font-black uppercase tracking-widest rounded-xl active:scale-95 transition-all shadow-sm hover:bg-orange-500"
                     >
                       {tr("Definir como Morada Principal")}
                     </button>
@@ -1417,7 +1417,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
 
                   <div className="grid grid-cols-2 md:grid-cols-12 gap-4 md:gap-6">
                     <div className="col-span-2 md:col-span-8 space-y-2">
-                      <label className="text-[8px] font-semibold text-slate-400 uppercase tracking-widest ml-1 block">
+                      <label className="text-[11px] font-semibold text-slate-400 uppercase tracking-widest ml-1 block">
                         {tr("Rua / Avenida")}
                       </label>
                       <div className="relative group/input flex items-center">
@@ -1456,7 +1456,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                     </div>
 
                     <div className="col-span-1 md:col-span-2 space-y-2">
-                      <label className="text-[8px] font-semibold text-slate-400 uppercase tracking-widest ml-1 block">
+                      <label className="text-[11px] font-semibold text-slate-400 uppercase tracking-widest ml-1 block">
                         Nº
                       </label>
                       <div className="relative group/input">
@@ -1476,7 +1476,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                     </div>
 
                     <div className="col-span-1 md:col-span-2 space-y-2">
-                      <label className="text-[8px] font-semibold text-slate-400 uppercase tracking-widest ml-1 block">
+                      <label className="text-[11px] font-semibold text-slate-400 uppercase tracking-widest ml-1 block">
                         {tr("Andar")}
                       </label>
                       <div className="relative group/input">
@@ -1492,7 +1492,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                     </div>
 
                     <div className="col-span-1 md:col-span-4 space-y-2">
-                      <label className="text-[8px] font-semibold text-slate-400 uppercase tracking-widest ml-1 block">
+                      <label className="text-[11px] font-semibold text-slate-400 uppercase tracking-widest ml-1 block">
                         {tr("Código Postal")}
                       </label>
                       <div className="relative group/input">
@@ -1515,7 +1515,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                     </div>
 
                     <div className="col-span-1 md:col-span-8 space-y-2">
-                      <label className="text-[8px] font-semibold text-slate-400 uppercase tracking-widest ml-1 block">
+                      <label className="text-[11px] font-semibold text-slate-400 uppercase tracking-widest ml-1 block">
                         {tr("Cidade / Distrito")}
                       </label>
                       <div className="relative group/select">
@@ -1548,7 +1548,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
             <button
               onClick={() => handleSaveProfile()}
               disabled={isSaving}
-              className="w-full h-14 relative group overflow-hidden bg-slate-950 text-white rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-orange-500 transition-all duration-500 ease-out shadow-lg hover:shadow-[0_12px_30px_-6px_rgba(249,115,22,0.4)] disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2"
+              className="w-full h-14 relative group overflow-hidden bg-slate-950 text-white rounded-2xl font-black text-[11px] uppercase tracking-widest hover:bg-orange-500 transition-all duration-500 ease-out shadow-lg hover:shadow-[0_12px_30px_-6px_rgba(249,115,22,0.4)] disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2"
             >
               {isSaving ? (
                 <>
@@ -1578,14 +1578,14 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                 <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
                   <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/10 backdrop-blur-md rounded-full border border-white/10">
                     <ICONS.Zap size={14} className="text-orange-500" />
-                    <span className="text-[10px] font-black uppercase tracking-widest">
+                    <span className="text-[11px] font-black uppercase tracking-widest">
                       {tr("Programa de Fidelidade")}
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={() => setShowPointsInfoModal(true)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-white/20 active:scale-95 transition-all duration-300 backdrop-blur-md rounded-full border border-white/15 text-[10px] font-black uppercase tracking-widest text-orange-400 hover:text-orange-300 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-white/20 active:scale-95 transition-all duration-300 backdrop-blur-md rounded-full border border-white/15 text-[11px] font-black uppercase tracking-widest text-orange-400 hover:text-orange-300 cursor-pointer"
                   >
                     <ICONS.Info size={14} />
                     <span>{tr("Como Funciona?")}</span>
@@ -1605,7 +1605,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
 
               <div className="flex flex-col gap-3 w-full md:w-auto">
                 <div className="p-6 bg-white/5 backdrop-blur-md rounded-3xl border border-white/5 space-y-2">
-                  <p className="text-[8px] font-black uppercase tracking-widest text-slate-500">
+                  <p className="text-[11px] font-black uppercase tracking-widest text-slate-500">
                     {(user.loyalty_points || 0) >= 500
                       ? tr("Nível Atual")
                       : tr("Próximo Nível")}
@@ -1643,7 +1643,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
               <h3 className="text-xl font-black uppercase italic tracking-tighter text-slate-950">
                 {tr("Histórico de Pontos.")}
               </h3>
-              <span className="text-[9px] font-black uppercase text-slate-300 tracking-widest">
+              <span className="text-[11px] font-black uppercase text-slate-300 tracking-widest">
                 {loyaltyHistory.length} {tr("Movimentos")}
               </span>
             </div>
@@ -1669,7 +1669,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                         <h4 className="text-sm font-black text-slate-950 uppercase italic tracking-tight">
                           {tr(item.description as any) as any}
                         </h4>
-                        <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">
+                        <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">
                           {new Date(item.created_at).toLocaleDateString(
                             trLocale(),
                           )}
@@ -1712,7 +1712,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                   <h4 className="text-sm font-black uppercase italic tracking-tight">
                     {tr("Taxa de Reserva Reduzida")}
                   </h4>
-                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                  <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">
                     {tr("Benefício VIP GOLD")}
                   </p>
                 </div>
@@ -1735,7 +1735,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                   <h4 className="text-sm font-black uppercase italic tracking-tight">
                     {tr("Acesso Prioritário")}
                   </h4>
-                  <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                  <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">
                     {tr("Benefício VIP GOLD")}
                   </p>
                 </div>
@@ -1755,7 +1755,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
             
             <div className="relative z-10 space-y-10">
               <div className="text-center max-w-xl mx-auto space-y-3">
-                <span className="px-3 py-1 bg-orange-500/10 text-orange-600 rounded-full text-[9px] font-black uppercase tracking-widest inline-block">
+                <span className="px-3 py-1 bg-orange-500/10 text-orange-600 rounded-full text-[11px] font-black uppercase tracking-widest inline-block">
                   {tr("Oferecer Cookr")}
                 </span>
                 <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">
@@ -1806,7 +1806,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                       <div className="w-full md:w-32 h-32 rounded-2xl overflow-hidden shrink-0 relative bg-slate-100">
                         <img src={exp.image} alt={exp.nome} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" referrerPolicy="no-referrer" />
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 to-transparent" />
-                        <div className="absolute bottom-2.5 left-2.5 px-2 py-0.5 bg-white/90 backdrop-blur rounded text-[8px] font-bold text-slate-800 uppercase">
+                        <div className="absolute bottom-2.5 left-2.5 px-2 py-0.5 bg-white/90 backdrop-blur rounded text-[11px] font-bold text-slate-800 uppercase">
                           {exp.pax} {tr("Pax")}
                         </div>
                       </div>
@@ -1825,7 +1825,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                           </span>
                           <button
                             onClick={() => setSelectedGiftExperience(exp)}
-                            className="h-8 px-4 bg-slate-950 hover:bg-orange-500 text-white rounded-lg text-[9px] font-bold uppercase tracking-wider transition-all active:scale-95 cursor-pointer"
+                            className="h-8 px-4 bg-slate-950 hover:bg-orange-500 text-white rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all active:scale-95 cursor-pointer"
                           >
                             {tr("Oferecer")}
                           </button>
@@ -1844,7 +1844,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                 {isLoadingGiftCards ? (
                   <div className="text-center py-10">
                     <div className="w-6 h-6 border-2 border-orange-500 border-t-transparent rounded-full animate-spin mx-auto" />
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-3">{tr("A carregar vouchers...")}</p>
+                    <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest mt-3">{tr("A carregar vouchers...")}</p>
                   </div>
                 ) : giftCards.length === 0 ? (
                   <div className="bg-slate-50 border border-dashed border-slate-200 rounded-3xl p-10 text-center space-y-3">
@@ -1852,7 +1852,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                       <ICONS.Gift size={18} />
                     </div>
                     <p className="text-xs font-semibold text-slate-500">{tr("Ainda não tem Vales de Oferta adquiridos ou recebidos.")}</p>
-                    <p className="text-[10px] text-slate-400 font-medium">{tr("Os vales que comprar ou que forem oferecidos para o seu email aparecerão listados aqui.")}</p>
+                    <p className="text-[11px] text-slate-400 font-medium">{tr("Os vales que comprar ou que forem oferecidos para o seu email aparecerão listados aqui.")}</p>
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -1866,7 +1866,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                           
                           <div className="flex justify-between items-start text-left">
                             <div className="space-y-2">
-                              <span className={`px-2 py-0.5 rounded text-[8px] font-black uppercase ${
+                              <span className={`px-2 py-0.5 rounded text-[11px] font-black uppercase ${
                                 card.status === 'active'
                                   ? 'bg-emerald-100 text-emerald-700'
                                   : 'bg-slate-100 text-slate-400 line-through'
@@ -1876,12 +1876,12 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                               <h4 className="text-base font-extrabold text-slate-800 leading-none pt-1">
                                 {card.experienceName}
                               </h4>
-                              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                              <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
                                 {tr("Valor:")} {formatPrice(card.value)}
                               </p>
                             </div>
                             <div className="text-right">
-                              <p className="text-[8px] font-black text-orange-500 uppercase tracking-widest leading-none mb-1">
+                              <p className="text-[11px] font-black text-orange-500 uppercase tracking-widest leading-none mb-1">
                                 {tr("Código do Vale")}
                               </p>
                               <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-100 px-2 py-1 rounded-lg">
@@ -1904,21 +1904,21 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
 
                           <div className="h-px bg-dashed border-t border-slate-200/50 my-4 relative z-0" />
 
-                          <div className="flex justify-between items-center text-[10px] font-bold uppercase tracking-wider text-slate-400 text-left">
+                          <div className="flex justify-between items-center text-[11px] font-bold uppercase tracking-wider text-slate-400 text-left">
                             <div>
-                              <p className="text-[7px] text-slate-300">{tr("Oferecido a")}</p>
+                              <p className="text-[11px] text-slate-300">{tr("Oferecido a")}</p>
                               <p className="text-slate-700">{card.recipientName} ({card.recipientEmail})</p>
                             </div>
                             <div className="text-right">
-                              <p className="text-[7px] text-slate-300">{tr("Tipo de Envio")}</p>
+                              <p className="text-[11px] text-slate-300">{tr("Tipo de Envio")}</p>
                               <p className="text-orange-500">{isBuyer ? tr("Comprado por Si") : tr("Recebido de Oferta")}</p>
                             </div>
                           </div>
 
                           {card.message && (
                             <div className="mt-3.5 bg-slate-50 rounded-xl p-3 text-left">
-                              <p className="text-[9px] text-slate-400 font-extrabold uppercase tracking-widest mb-1">{tr("Dedicatória")}</p>
-                              <p className="text-[10px] text-slate-600 font-medium italic">"{card.message}"</p>
+                              <p className="text-[11px] text-slate-400 font-extrabold uppercase tracking-widest mb-1">{tr("Dedicatória")}</p>
+                              <p className="text-[11px] text-slate-600 font-medium italic">"{card.message}"</p>
                             </div>
                           )}
                         </div>
@@ -1936,7 +1936,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
               <div className="bg-white rounded-3xl p-6 md:p-8 max-w-md w-full shadow-2xl border border-slate-100 animate-in zoom-in-95 duration-500 relative overflow-hidden my-auto text-left space-y-6">
                 <div className="flex justify-between items-start">
                   <div className="space-y-1">
-                    <span className="text-[8px] font-black text-orange-500 uppercase tracking-widest block">{tr("Adquirir Voucher")}</span>
+                    <span className="text-[11px] font-black text-orange-500 uppercase tracking-widest block">{tr("Adquirir Voucher")}</span>
                     <h3 className="text-xl font-bold text-slate-950">{selectedGiftExperience.nome}</h3>
                     <p className="text-xs font-semibold text-slate-500">{formatPrice(selectedGiftExperience.preco)} ({selectedGiftExperience.pax} {tr("Pax)")}</p>
                   </div>
@@ -1951,7 +1951,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                 <div className="space-y-4">
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-1.5">
-                      <label className="text-[8px] font-bold text-slate-400 uppercase tracking-wider ml-1">{tr("Nome do Destinatário")}</label>
+                      <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider ml-1">{tr("Nome do Destinatário")}</label>
                       <input
                         type="text"
                         placeholder={tr("Nome de quem recebe")}
@@ -1961,7 +1961,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="text-[8px] font-bold text-slate-400 uppercase tracking-wider ml-1">{tr("E-mail do Destinatário")}</label>
+                      <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider ml-1">{tr("E-mail do Destinatário")}</label>
                       <input
                         type="email"
                         placeholder={tr("email@exemplo.pt")}
@@ -1973,7 +1973,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-[8px] font-bold text-slate-400 uppercase tracking-wider ml-1">{tr("Dedicatória Especial")}</label>
+                    <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider ml-1">{tr("Dedicatória Especial")}</label>
                     <textarea
                       placeholder={tr("Escreva uma mensagem carinhosa...")}
                       value={giftMessage}
@@ -2002,7 +2002,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                 <button
                   onClick={handlePurchaseGiftCard}
                   disabled={isPurchasingGift}
-                  className="w-full h-12 bg-orange-500 hover:bg-orange-600 disabled:opacity-50 text-white rounded-xl font-bold text-[10px] uppercase tracking-wider transition-all flex items-center justify-center gap-2 active:scale-[0.98] cursor-pointer"
+                  className="w-full h-12 bg-orange-500 hover:bg-orange-600 disabled:opacity-50 text-white rounded-xl font-bold text-[11px] uppercase tracking-wider transition-all flex items-center justify-center gap-2 active:scale-[0.98] cursor-pointer"
                 >
                   {isPurchasingGift ? (
                     tr("A processar compra...")
@@ -2033,22 +2033,22 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
             <div className="relative z-10 space-y-12">
               <div className="flex flex-col md:flex-row justify-between items-center md:items-center gap-6 text-center md:text-left border-b border-slate-100 pb-8">
                 <div className="space-y-2">
-                  <span className="text-[9px] font-extrabold text-orange-500 uppercase tracking-[0.25em] block leading-none">
+                  <span className="text-[11px] font-extrabold text-orange-500 uppercase tracking-[0.25em] block leading-none">
                     {tr("Área de Cliente")}
                   </span>
                   <h3 className="text-3xl md:text-4xl font-black uppercase italic tracking-tighter text-slate-950 leading-none">
                     {tr("Informações de")}{" "}
                     <span className="text-orange-500">{tr("Perfil.")}</span>
                   </h3>
-                  <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-widest italic">
+                  <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-widest italic">
                     {tr("Gere as tuas informações e preferências gastronómicas.")}
                   </p>
                   <div className="flex items-center justify-center md:justify-start gap-2 mt-3">
-                    <span className="px-3 py-1 bg-slate-950 text-[#d4af37] border border-[#d4af37]/20 text-[8px] font-black uppercase rounded-full tracking-[0.2em] shadow-sm flex items-center gap-1.5">
+                    <span className="px-3 py-1 bg-slate-950 text-[#d4af37] border border-[#d4af37]/20 text-[11px] font-black uppercase rounded-full tracking-[0.2em] shadow-sm flex items-center gap-1.5">
                       <ICONS.Sparkles size={9} className="text-[#d4af37]" />
                       {tr("Cliente Premium")}
                     </span>
-                    <span className="px-3 py-1 bg-gradient-to-r from-orange-50 to-amber-50 text-orange-600 border border-orange-100/30 text-[8px] font-black uppercase rounded-full tracking-[0.15em] flex items-center gap-1 shadow-sm">
+                    <span className="px-3 py-1 bg-gradient-to-r from-orange-50 to-amber-50 text-orange-600 border border-orange-100/30 text-[11px] font-black uppercase rounded-full tracking-[0.15em] flex items-center gap-1 shadow-sm">
                       <ICONS.Zap size={10} className="text-orange-500" />
                       {user.loyalty_points || 0} {tr("Pontos acum.")}
                     </span>
@@ -2058,7 +2058,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                   onClick={() =>
                     isEditing ? handleSaveProfile() : setIsEditing(true)
                   }
-                  className={`w-full md:w-auto px-8 py-3.5 rounded-xl font-black text-[10px] uppercase tracking-[0.2em] transition-all duration-300 shadow-md active:scale-95 flex items-center justify-center gap-2.5 ${
+                  className={`w-full md:w-auto px-8 py-3.5 rounded-xl font-black text-[11px] uppercase tracking-[0.2em] transition-all duration-300 shadow-md active:scale-95 flex items-center justify-center gap-2.5 ${
                     isEditing
                       ? "bg-orange-500 text-white shadow-[0_10px_25px_-6px_rgba(249,115,22,0.45)] hover:bg-slate-950"
                       : "bg-slate-950 text-white shadow-[0_10px_25px_-6px_rgba(15,23,42,0.3)] hover:bg-orange-500 hover:shadow-[0_10px_25px_-6px_rgba(249,115,22,0.3)]"
@@ -2133,19 +2133,19 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                     )}
                   </div>
                   <div className="text-center md:text-left space-y-2">
-                    <span className="text-[8px] font-extrabold text-orange-500 uppercase tracking-widest block">
+                    <span className="text-[11px] font-extrabold text-orange-500 uppercase tracking-widest block">
                       {tr("Imagem de Apresentação")}
                     </span>
                     <h4 className="text-lg font-black uppercase italic tracking-tighter text-slate-950">
                       {tr("Foto de Perfil")}
                     </h4>
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-relaxed max-w-sm">
+                    <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest leading-relaxed max-w-sm">
                       {tr("Esta foto será visível para os Chefs e outros utilizadores na plataforma. Formatos suportados: JPG, PNG. Máx 2MB.")}
                     </p>
                     {isEditing && (
                       <button
                         onClick={() => fileInputRef.current?.click()}
-                        className="mt-2 text-[9px] font-black text-orange-500 hover:text-slate-950 uppercase tracking-[0.2em] transition-colors border-b border-dashed border-orange-500/40 pb-0.5"
+                        className="mt-2 text-[11px] font-black text-orange-500 hover:text-slate-950 uppercase tracking-[0.2em] transition-colors border-b border-dashed border-orange-500/40 pb-0.5"
                       >
                         {tr("Alterar Imagem")}
                       </button>
@@ -2159,14 +2159,14 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                     <div className="w-9 h-9 bg-slate-950 rounded-xl flex items-center justify-center text-white shadow-xs">
                       <ICONS.User size={15} />
                     </div>
-                    <h4 className="text-[10px] font-black uppercase tracking-widest text-slate-950">
+                    <h4 className="text-[11px] font-black uppercase tracking-widest text-slate-950">
                       {tr("Informação Base")}
                     </h4>
                   </div>
 
                   <div className="space-y-6">
                     <div className="space-y-2 text-left group">
-                      <label className="text-[9px] font-black text-slate-400 uppercase tracking-[0.2em] ml-1 group-focus-within:text-orange-500 transition-colors block">
+                      <label className="text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] ml-1 group-focus-within:text-orange-500 transition-colors block">
                         {tr("Nome Completo")}
                       </label>
                       <div className="relative flex items-center">
@@ -2184,7 +2184,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                           placeholder={tr("Teu nome completo")}
                         />
                         {!isEditing && (
-                          <div className="absolute right-5 flex items-center gap-1.5 px-2 py-1 bg-slate-100 border border-slate-200/20 rounded-md text-[8px] font-bold text-slate-400 uppercase tracking-widest shrink-0">
+                          <div className="absolute right-5 flex items-center gap-1.5 px-2 py-1 bg-slate-100 border border-slate-200/20 rounded-md text-[11px] font-bold text-slate-400 uppercase tracking-widest shrink-0">
                             <ICONS.Lock size={10} className="text-slate-350" />
                             <span>{tr("Bloqueado")}</span>
                           </div>
@@ -2193,7 +2193,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                     </div>
 
                     <div className="space-y-2 text-left group">
-                      <label className="text-[9px] font-black text-slate-400 uppercase tracking-[0.2em] ml-1 block">
+                      <label className="text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] ml-1 block">
                         {tr("Email de Contacto")}
                       </label>
                       <div className="relative flex items-center">
@@ -2203,7 +2203,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                           className="w-full h-13 md:h-14 pl-12 pr-6 bg-slate-50/30 rounded-2xl font-semibold text-xs md:text-sm outline-none border border-slate-200/40 text-slate-400 cursor-not-allowed italic"
                           value={editedUser.email || ""}
                         />
-                        <div className="absolute right-5 flex items-center gap-1.5 px-2 py-1 bg-slate-100/70 border border-slate-100 rounded-md text-[8px] font-bold text-slate-400 uppercase tracking-widest shrink-0">
+                        <div className="absolute right-5 flex items-center gap-1.5 px-2 py-1 bg-slate-100/70 border border-slate-100 rounded-md text-[11px] font-bold text-slate-400 uppercase tracking-widest shrink-0">
                           <ICONS.Lock size={10} className="text-slate-300" />
                           <span>{tr("Primário")}</span>
                         </div>
@@ -2218,14 +2218,14 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                     <div className="w-9 h-9 bg-orange-500 rounded-xl flex items-center justify-center text-white shadow-xs">
                       <ICONS.Heart size={15} />
                     </div>
-                    <h4 className="text-[10px] font-black uppercase tracking-widest text-slate-950">
+                    <h4 className="text-[11px] font-black uppercase tracking-widest text-slate-950">
                       {tr("Preferências")}
                     </h4>
                   </div>
 
                   <div className="space-y-8">
                     <div className="space-y-4 text-left">
-                      <span className="text-[9px] font-extrabold text-orange-500 uppercase tracking-wider block">
+                      <span className="text-[11px] font-extrabold text-orange-500 uppercase tracking-wider block">
                         {tr("Estilo de Vida")}
                       </span>
                       <label className="text-[11px] font-black text-slate-950 uppercase tracking-widest ml-0.5 block leading-none">
@@ -2246,7 +2246,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                             onClick={() =>
                               togglePreference("dietary_restrictions", pref)
                             }
-                            className={`px-4 py-2.5 rounded-xl text-[9px] font-extrabold uppercase tracking-wider transition-all duration-350 border ${
+                            className={`px-4 py-2.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wider transition-all duration-350 border ${
                               editedUser.dietary_restrictions?.includes(pref)
                                 ? "bg-orange-500 text-white border-orange-500 shadow-md shadow-orange-500/10 scale-102"
                                 : "bg-white text-slate-500 border-slate-200/60 hover:border-slate-350 hover:bg-slate-50/50"
@@ -2259,7 +2259,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                     </div>
 
                     <div className="space-y-4 text-left">
-                      <span className="text-[9px] font-extrabold text-orange-500 uppercase tracking-wider block">
+                      <span className="text-[11px] font-extrabold text-orange-500 uppercase tracking-wider block">
                         Paladar & Cozinhas
                       </span>
                       <label className="text-[11px] font-black text-slate-950 uppercase tracking-widest ml-0.5 block leading-none">
@@ -2280,7 +2280,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                             onClick={() =>
                               togglePreference("cuisine_preferences", pref)
                             }
-                            className={`px-4 py-2.5 rounded-xl text-[9px] font-extrabold uppercase tracking-wider transition-all duration-350 border ${
+                            className={`px-4 py-2.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wider transition-all duration-350 border ${
                               editedUser.cuisine_preferences?.includes(pref)
                                 ? "bg-slate-950 text-white border-slate-950 shadow-md shadow-slate-950/20 scale-102"
                                 : "bg-white text-slate-500 border-slate-200/60 hover:border-slate-350 hover:bg-slate-50/50"
@@ -2300,13 +2300,13 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                     <div className="w-9 h-9 bg-slate-950 rounded-xl flex items-center justify-center text-white shadow-xs">
                       <ICONS.Home size={15} />
                     </div>
-                    <h4 className="text-[10px] font-black uppercase tracking-widest text-slate-950">
+                    <h4 className="text-[11px] font-black uppercase tracking-widest text-slate-950">
                       {tr("Notas sobre a Cozinha")}
                     </h4>
                   </div>
 
                   <div className="space-y-2 text-left group">
-                    <label className="text-[9px] font-extrabold text-orange-500 uppercase tracking-[0.25em] ml-1 block leading-none">
+                    <label className="text-[11px] font-extrabold text-orange-500 uppercase tracking-[0.25em] ml-1 block leading-none">
                       {tr("Equipamento, Acessos e Detalhes Relevantes")}
                     </label>
                     <textarea
@@ -2341,7 +2341,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                   <h5 className="text-xs font-black uppercase italic tracking-tight text-slate-900 group-hover:text-orange-600 transition-colors">
                     {tr("Segurança da Conta")}
                   </h5>
-                  <p className="text-[8px] font-extrabold text-slate-400 uppercase tracking-widest">
+                  <p className="text-[11px] font-extrabold text-slate-400 uppercase tracking-widest">
                     {tr("Alterar palavra-passe e acessos")}
                   </p>
                 </div>
@@ -2364,7 +2364,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                   <h5 className="text-xs font-black uppercase italic tracking-tight text-slate-900 group-hover:text-red-650 transition-colors">
                     {tr("Eliminar Conta")}
                   </h5>
-                  <p className="text-[8px] md:text-[9px] font-bold text-red-300 uppercase tracking-widest">
+                  <p className="text-[11px] md:text-[11px] font-bold text-red-300 uppercase tracking-widest">
                     {tr("Apagar todos os dados permanentemente")}
                   </p>
                 </div>
@@ -2385,7 +2385,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
               <div className="w-8 h-8 rounded-lg bg-slate-50 flex items-center justify-center group-hover:bg-orange-50 group-hover:text-orange-500 transition-colors">
                 <ICONS.Shield size={14} />
               </div>
-              <span className="text-[9px] font-black uppercase tracking-[0.2em]">
+              <span className="text-[11px] font-black uppercase tracking-[0.2em]">
                 {tr("Privacidade")}
               </span>
             </button>
@@ -2396,7 +2396,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
               <div className="w-8 h-8 rounded-lg bg-slate-50 flex items-center justify-center group-hover:bg-orange-50 group-hover:text-orange-500 transition-colors">
                 <ICONS.FileText size={14} />
               </div>
-              <span className="text-[9px] font-black uppercase tracking-[0.2em]">
+              <span className="text-[11px] font-black uppercase tracking-[0.2em]">
                 {tr("Termos")}
               </span>
             </button>
@@ -2407,7 +2407,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
               <div className="w-8 h-8 rounded-lg bg-slate-50 flex items-center justify-center group-hover:bg-orange-50 group-hover:text-orange-500 transition-colors">
                 <ICONS.HelpCircle size={14} />
               </div>
-              <span className="text-[9px] font-black uppercase tracking-[0.2em]">
+              <span className="text-[11px] font-black uppercase tracking-[0.2em]">
                 {tr("Ajuda")}
               </span>
             </button>
@@ -2440,7 +2440,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
             <div className="space-y-6">
               <div className="p-5 bg-slate-950 text-white rounded-3xl relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500 rounded-full -mr-16 -mt-16 blur-[50px] opacity-20" />
-                <p className="text-[9px] font-black uppercase tracking-widest text-slate-400">{tr("O seu Saldo Atual")}</p>
+                <p className="text-[11px] font-black uppercase tracking-widest text-slate-400">{tr("O seu Saldo Atual")}</p>
                 <h4 className="text-3xl font-black italic uppercase tracking-tight mt-1 text-orange-500">
                   {user.loyalty_points || 0} {tr("Pontos")}
                 </h4>
@@ -2481,7 +2481,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                   <div>
                     <div className="flex items-center gap-2">
                       <h5 className="text-[11px] font-bold uppercase tracking-wider text-slate-900">{tr("3. Vantagens VIP Gold")}</h5>
-                      <span className="text-[8px] font-bold text-white bg-orange-500 px-1.5 py-0.5 rounded-md uppercase tracking-wider">{tr("Premium")}</span>
+                      <span className="text-[11px] font-bold text-white bg-orange-500 px-1.5 py-0.5 rounded-md uppercase tracking-wider">{tr("Premium")}</span>
                     </div>
                     <p className="text-[11px] text-slate-500 leading-relaxed mt-1">
                       {tr("Ao atingir os")} <strong className="text-slate-900 font-extrabold font-black">{tr("500 pontos")}</strong>{tr(", desbloqueia permanentemente o nível")} <strong className="text-orange-600 font-extrabold font-black">{tr("VIP Gold")}</strong>{tr(", garantindo uma")} <strong className="text-slate-900 font-extrabold font-black">{tr("Taxa de Serviço reduzida de apenas 5%")}</strong> {tr("(em vez de 10%) em todas as futuras reservas!")}
@@ -2495,7 +2495,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
               <button
                 type="button"
                 onClick={() => setShowPointsInfoModal(false)}
-                className="w-full bg-slate-950 hover:bg-slate-900 text-white font-bold py-4 rounded-2xl text-[10px] uppercase tracking-widest transition-all duration-200 cursor-pointer"
+                className="w-full bg-slate-950 hover:bg-slate-900 text-white font-bold py-4 rounded-2xl text-[11px] uppercase tracking-widest transition-all duration-200 cursor-pointer"
               >
                 {tr("Entendido, obrigado!")}
               </button>
@@ -2527,7 +2527,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
 
             <div className="space-y-6">
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase italic tracking-widest text-slate-400 ml-4">
+                <label className="text-[11px] font-black uppercase italic tracking-widest text-slate-400 ml-4">
                   {tr("Palavra-passe Atual")}
                 </label>
                 <div className="relative">
@@ -2562,7 +2562,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
               </div>
 
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase italic tracking-widest text-slate-400 ml-4">
+                <label className="text-[11px] font-black uppercase italic tracking-widest text-slate-400 ml-4">
                   {tr("Nova Palavra-passe")}
                 </label>
                 <div className="relative">
@@ -2597,7 +2597,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
               </div>
 
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase italic tracking-widest text-slate-400 ml-4">
+                <label className="text-[11px] font-black uppercase italic tracking-widest text-slate-400 ml-4">
                   {tr("Confirmar Nova Palavra-passe")}
                 </label>
                 <div className="relative">
@@ -2741,7 +2741,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
                     <span
-                      className={`px-3 py-1 rounded-lg text-[8px] font-black uppercase tracking-widest italic ${
+                      className={`px-3 py-1 rounded-lg text-[11px] font-black uppercase tracking-widest italic ${
                         viewingDetail.status === BookingStatus.ACCEPTED
                           ? "bg-emerald-500 text-white"
                           : viewingDetail.status === BookingStatus.PENDING
@@ -2752,7 +2752,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                       {viewingDetail.status}
                     </span>
                     {viewingDetail.is_meal_prep && (
-                      <span className="px-3 py-1 bg-blue-500 text-white rounded-lg text-[8px] font-black uppercase tracking-widest italic">
+                      <span className="px-3 py-1 bg-blue-500 text-white rounded-lg text-[11px] font-black uppercase tracking-widest italic">
                         {tr("Meal Prep")}
                       </span>
                     )}
@@ -2794,7 +2794,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                       })()}
                     </div>
                     <div className="text-left">
-                      <p className="text-[8px] font-black text-slate-400 uppercase tracking-widest mb-0.5 italic">
+                      <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-0.5 italic">
                         {tr("Chef")}
                       </p>
                       <p className="text-sm font-black text-slate-950 uppercase italic">
@@ -2802,7 +2802,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                       </p>
                       <button
                         onClick={() => onOpenChat(viewingDetail.cookId)}
-                        className="text-[8px] font-black text-orange-500 uppercase tracking-widest hover:underline mt-1"
+                        className="text-[11px] font-black text-orange-500 uppercase tracking-widest hover:underline mt-1"
                       >
                         {tr("Enviar Mensagem")}
                       </button>
@@ -2816,7 +2816,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                         <ICONS.Calendar size={13} />
                       </div>
                       <div className="text-left">
-                        <p className="text-[8px] font-black text-slate-400 uppercase tracking-widest mb-0.5 italic">
+                        <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-0.5 italic">
                           {tr("Data e Hora")}
                         </p>
                         <p className="text-xs font-bold text-slate-950 leading-none">
@@ -2831,7 +2831,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                         <ICONS.MapPin size={13} />
                       </div>
                       <div className="text-left">
-                        <p className="text-[8px] font-black text-slate-400 uppercase tracking-widest mb-0.5 italic">
+                        <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-0.5 italic">
                           {tr("Morada de Entrega/Serviço")}
                         </p>
                         <p className="text-xs font-bold text-slate-700 leading-normal">
@@ -2845,7 +2845,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                         <ICONS.Users size={13} />
                       </div>
                       <div className="text-left">
-                        <p className="text-[8px] font-black text-slate-400 uppercase tracking-widest mb-0.5 italic">
+                        <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-0.5 italic">
                           {tr("Número de Pessoas")}
                         </p>
                         <p className="text-xs font-bold text-slate-950 leading-none">
@@ -2857,7 +2857,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                     {/* Guest Profiler & Allergies Display */}
                     {viewingDetail.guestsSummary && (
                       <div className="pt-3 border-t border-slate-100 space-y-3">
-                        <p className="text-[8px] font-black text-slate-400 uppercase tracking-widest italic text-left">
+                        <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest italic text-left">
                           Resumo de Alergias & Convidados
                         </p>
                         <p className="text-[11px] font-semibold text-slate-700 leading-normal bg-orange-50/50 border border-orange-100/55 rounded-xl p-3 text-left italic">
@@ -2866,7 +2866,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                         {viewingDetail.guests && viewingDetail.guests.length > 0 && (
                           <div className="space-y-1.5 pl-2 text-left">
                             {viewingDetail.guests.map((guest: any, gIdx: number) => (
-                              <div key={gIdx} className="flex justify-between items-center text-[10px] font-bold text-slate-600">
+                              <div key={gIdx} className="flex justify-between items-center text-[11px] font-bold text-slate-600">
                                 <span>{guest.name || `Convidado ${gIdx + 1}`}</span>
                                 <div className="flex gap-1">
                                   {guest.allergies && guest.allergies.length > 0 ? (
@@ -2874,13 +2874,13 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                                       const isOutro = allergy === "Outro";
                                       const label = isOutro ? (guest.customAllergy || "Outro") : allergy;
                                       return (
-                                        <span key={aIdx} className="px-1.5 py-0.5 bg-red-50 text-red-600 rounded text-[8px] font-extrabold uppercase">
+                                        <span key={aIdx} className="px-1.5 py-0.5 bg-red-50 text-red-600 rounded text-[11px] font-extrabold uppercase">
                                           {label}
                                         </span>
                                       );
                                     })
                                   ) : (
-                                    <span className="text-emerald-600 text-[8px] font-extrabold uppercase">
+                                    <span className="text-emerald-600 text-[11px] font-extrabold uppercase">
                                       {tr("Sem restrições")}
                                     </span>
                                   )}
@@ -2900,7 +2900,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                   <div className="p-6 bg-slate-950 rounded-[2.5rem] text-white space-y-4 shadow-xl relative overflow-hidden">
                     <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/10 rounded-full -mr-16 -mt-16 blur-3xl" />
                     <div className="relative z-10">
-                      <p className="text-[8px] font-black text-white/30 uppercase tracking-widest mb-2 italic">
+                      <p className="text-[11px] font-black text-white/30 uppercase tracking-widest mb-2 italic">
                         {tr("Ritual Selecionado")}
                       </p>
                       <h4 className="text-xl font-black uppercase italic tracking-tight leading-tight">
@@ -2908,7 +2908,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                       </h4>
                       <div className="mt-4 pt-4 border-t border-white/10 flex justify-between items-end">
                         <div className="space-y-1">
-                          <p className="text-[8px] font-black text-white/30 uppercase tracking-widest italic">
+                          <p className="text-[11px] font-black text-white/30 uppercase tracking-widest italic">
                             {tr("Valor Total")}
                           </p>
                           <p className="text-lg font-black text-white italic">
@@ -2919,17 +2919,17 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
 
                       {viewingDetail.splitBill && (
                         <div className="mt-4 pt-4 border-t border-white/10 space-y-2">
-                          <p className="text-[8px] font-black text-white/30 uppercase tracking-widest italic">
+                          <p className="text-[11px] font-black text-white/30 uppercase tracking-widest italic">
                             {tr("Divisão de Conta (Split Bill)")}
                           </p>
                           <div className="bg-white/5 border border-white/10 rounded-xl p-3 space-y-1.5 text-left">
-                            <div className="flex justify-between items-center text-[10px] font-bold text-white/60">
+                            <div className="flex justify-between items-center text-[11px] font-bold text-white/60">
                               <span>{tr("Parcela por Email:")}</span>
                               <span className="text-orange-400">{formatPrice(viewingDetail.splitBill.shareAmount)}</span>
                             </div>
                             <div className="space-y-1">
                               {/* Buyer share */}
-                              <div className="flex justify-between items-center text-[9px] font-bold text-emerald-400">
+                              <div className="flex justify-between items-center text-[11px] font-bold text-emerald-400">
                                 <span>{user.email} {tr("(Comprador)")}</span>
                                 <span>{tr("Pago")}</span>
                               </div>
@@ -2937,7 +2937,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                               {viewingDetail.splitBill.emails.map((email: string, eIdx: number) => {
                                 const isPaid = viewingDetail.splitBill.paidEmails?.includes(email);
                                 return (
-                                  <div key={eIdx} className="flex justify-between items-center text-[9px] font-bold">
+                                  <div key={eIdx} className="flex justify-between items-center text-[11px] font-bold">
                                     <span className="text-white/70">{email}</span>
                                     <span className={isPaid ? "text-emerald-400" : "text-amber-400 animate-pulse"}>
                                       {isPaid ? tr("Pago") : tr("Pendente")}
@@ -2956,7 +2956,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                   <div className="space-y-4">
                     <div className="flex items-center gap-2">
                       <ICONS.Utensils size={14} className="text-orange-500" />
-                      <p className="text-[8px] font-black text-slate-400 uppercase tracking-widest italic">
+                      <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest italic">
                         {tr("Pratos do Ritual")}
                       </p>
                     </div>
@@ -2975,7 +2975,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                             key={idx}
                             className="p-4 bg-slate-50 border border-slate-100 rounded-2xl"
                           >
-                            <p className="text-[7px] font-black text-orange-500 uppercase tracking-widest mb-1">
+                            <p className="text-[11px] font-black text-orange-500 uppercase tracking-widest mb-1">
                               {course.tipo}
                             </p>
                             <p className="text-xs font-bold text-slate-950">
@@ -3002,7 +3002,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                           size={14}
                           className="text-orange-500"
                         />
-                        <p className="text-[8px] font-black text-slate-400 uppercase tracking-widest italic">
+                        <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest italic">
                           {tr("As tuas notas para o Chef")}
                         </p>
                       </div>
