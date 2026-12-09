@@ -8,6 +8,12 @@
       "includeFiles": "src/templates/**"
     }
   },
+  "crons": [
+    {
+      "path": "/api/cron/expire-pending",
+      "schedule": "0 6 * * *"
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/(.*)",
