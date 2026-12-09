@@ -5,10 +5,14 @@
 //  2. Quando o chef aceita a reserva, o servidor CAPTURA o pagamento.
 //  3. Depois do serviço (PIN validado), o servidor TRANSFERE ao chef: base do menu + gorjeta.
 //     A taxa de serviço (5% VIP / 10%) fica na Cookr.
-//  4. Cancelamentos/recusas: autorização libertada ou reembolso (50% se o cliente cancelar a <48h).
+//  4. Cancelamentos/recusas: autorização libertada ou reembolso (50% se o cliente cancelar a <48h;
+//     essa regra é imposta pela base de dados, ver migração 20261209000000_refund_rule_48h.sql).
+//  5. Reservas pendentes que o chef não aceita a tempo são canceladas e a autorização libertada
+//     (o Stripe só retém o valor 7 dias; ver /api/cron/expire-pending).
 //
 // O preço é SEMPRE calculado aqui, a partir do menu na base de dados. O valor enviado pelo browser é ignorado.
 import express from "express";
+import crypto from "crypto";
 import Stripe from "stripe";
 
 type Req = express.Request & { user?: any; accessToken?: string };
@@ -30,6 +34,9 @@ const ALLOWED_WINE_PRICES = [0, 15, 18, 22];
 const MIN_CHARGE_CENTS = 50;
 // Reservas criadas antes desta data (anteriores aos pagamentos) são aceites sem pagamento Stripe.
 const PAYMENTS_REQUIRED_FROM = new Date(process.env.PAYMENTS_REQUIRED_FROM || "2026-11-24T00:00:00Z").getTime();
+// Horas que o chef tem para aceitar. O Stripe liberta a autorização ao fim de 7 dias (168 h),
+// por isso o máximo é 144 h para deixar margem à periodicidade do cron.
+const PENDING_EXPIRY_HOURS = Math.max(1, Math.min(144, Number(process.env.PENDING_EXPIRY_HOURS || 72) || 72));
 
 const toCents = (n: number) => Math.round(Number(n) * 100);
 const isUuid = (v: any) =>
@@ -114,8 +121,86 @@ async function payoutBooking(admin: any, bookingId: string): Promise<{ ok: boole
   return { ok: true };
 }
 
+/**
+ * Liberta o dinheiro de uma reserva que nunca foi aceita: expira o checkout aberto ou cancela
+ * a autorização. Devolve true se havia algo para libertar.
+ */
+async function releaseAuthorization(admin: any, bookingId: string): Promise<boolean> {
+  if (!stripe) return false;
+  const { data: pay } = await admin.from("booking_payments").select("*").eq("booking_id", bookingId).maybeSingle();
+  if (!pay) return false;
+  if (pay.status === "checkout_created" && pay.checkout_session_id) {
+    await stripe.checkout.sessions.expire(pay.checkout_session_id).catch(() => {});
+    await setPayment(admin, bookingId, { status: "expired" });
+    return true;
+  }
+  if (pay.status === "authorized" && pay.payment_intent_id) {
+    await stripe.paymentIntents.cancel(pay.payment_intent_id, undefined, { idempotencyKey: `cancel_${bookingId}` });
+    await setPayment(admin, bookingId, { status: "released" });
+    return true;
+  }
+  return false;
+}
+
+/** Cancela as reservas pendentes que o chef não aceitou a tempo e liberta a autorização do cliente. */
+async function expireStalePending(admin: any) {
+  const now = new Date().toISOString();
+  const cutoff = new Date(Date.now() - PENDING_EXPIRY_HOURS * 3600 * 1000).toISOString();
+  const { data: stale, error } = await admin
+    .from("bookings")
+    .select("id")
+    .eq("status", "pending")
+    .lt("created_at", cutoff)
+    .limit(100);
+  if (error) throw error;
+
+  let cancelled = 0;
+  let released = 0;
+  for (const b of stale || []) {
+    // Só cancela se continuar pendente (o chef pode ter aceitado entretanto).
+    const { data: done } = await admin
+      .from("bookings")
+      .update({ status: "cancelled", cancelled_at: now, cancellation_reason: "O chef não respondeu a tempo." })
+      .eq("id", b.id)
+      .eq("status", "pending")
+      .select("id");
+    if (!done || done.length === 0) continue;
+    cancelled++;
+    try {
+      if (await releaseAuthorization(admin, b.id)) released++;
+    } catch (e: any) {
+      console.error("[Stripe cron] libertar", b.id, e?.message || e);
+    }
+  }
+  return { cancelled, released, expiryHours: PENDING_EXPIRY_HOURS };
+}
+
+function safeEqual(a: string, b: string): boolean {
+  const x = Buffer.from(a);
+  const y = Buffer.from(b);
+  return x.length === y.length && crypto.timingSafeEqual(x, y);
+}
+
 /** O webhook tem de ser registado ANTES do express.json() e da autenticação (usa o corpo em bruto e a assinatura do Stripe). */
 export function registerStripeWebhook(app: express.Express, deps: StripeDeps) {
+  // Cron diário da Vercel (vercel.json). Vem antes da autenticação de utilizadores:
+  // protegido pelo segredo CRON_SECRET que a Vercel envia em "Authorization: Bearer ...".
+  app.get("/api/cron/expire-pending", async (req, res) => {
+    const secret = process.env.CRON_SECRET || "";
+    if (!secret) return res.status(503).json({ error: "CRON_SECRET não configurado." });
+    if (!safeEqual(String(req.headers.authorization || ""), `Bearer ${secret}`)) {
+      return res.status(401).json({ error: "Não autorizado." });
+    }
+    const admin = deps.admin();
+    if (!stripe || !admin) return notConfigured(res);
+    try {
+      return res.json(await expireStalePending(admin));
+    } catch (e: any) {
+      console.error("[Stripe cron]", e?.message || e);
+      return res.status(500).json({ error: "Erro ao expirar reservas pendentes." });
+    }
+  });
+
   app.post("/api/stripe/webhook", express.raw({ type: "application/json", limit: "1mb" }), async (req, res) => {
     const whSecret = process.env.STRIPE_WEBHOOK_SECRET || "";
     const admin = deps.admin();
@@ -135,6 +220,28 @@ export function registerStripeWebhook(app: express.Express, deps: StripeDeps) {
           const bookingId = s.metadata?.booking_id;
           if (bookingId && isUuid(bookingId)) {
             const pi = typeof s.payment_intent === "string" ? s.payment_intent : s.payment_intent?.id;
+
+            // Pagamento duplicado: a reserva já tem outro pagamento ativo. Liberta/reembolsa este
+            // segundo para o cliente não ficar cobrado a mais nem com uma autorização esquecida.
+            const { data: cur } = await admin
+              .from("booking_payments")
+              .select("payment_intent_id, status")
+              .eq("booking_id", bookingId)
+              .maybeSingle();
+            if (
+              pi &&
+              cur?.payment_intent_id &&
+              cur.payment_intent_id !== pi &&
+              ["authorized", "captured", "paid_out"].includes(cur.status)
+            ) {
+              try {
+                await stripe.paymentIntents.cancel(pi);
+              } catch {
+                await stripe.refunds.create({ payment_intent: pi, metadata: { booking_id: bookingId, reason: "duplicate" } }).catch(() => {});
+              }
+              break;
+            }
+
             await setPayment(admin, bookingId, {
               status: s.payment_status === "paid" ? "captured" : "authorized",
               payment_intent_id: pi,
@@ -146,10 +253,13 @@ export function registerStripeWebhook(app: express.Express, deps: StripeDeps) {
           const s = event.data.object as Stripe.Checkout.Session;
           const bookingId = s.metadata?.booking_id;
           if (bookingId && isUuid(bookingId)) {
+            // Só conta se esta for a sessão atual da reserva (uma sessão antiga substituída por
+            // outra não pode cancelar a reserva).
             const { data: expired } = await admin
               .from("booking_payments")
               .update({ status: "expired", updated_at: new Date().toISOString() })
               .eq("booking_id", bookingId)
+              .eq("checkout_session_id", s.id)
               .eq("status", "checkout_created")
               .select("booking_id");
             // Pagamento nunca concluído: a reserva pendente deixa de ocupar o horário do chef
@@ -235,12 +345,28 @@ export function registerStripeRoutes(app: express.Express, deps: StripeDeps) {
       if (!b || b.client_id !== req.user.id) return res.status(403).json({ error: "Sem permissão para esta reserva." });
       if (b.status !== "pending") return res.status(409).json({ error: "Esta reserva já não aguarda pagamento." });
 
-      const { data: existing } = await admin.from("booking_payments").select("status").eq("booking_id", bookingId).maybeSingle();
+      const { data: existing } = await admin
+        .from("booking_payments")
+        .select("status, checkout_session_id")
+        .eq("booking_id", bookingId)
+        .maybeSingle();
       if (existing && ["authorized", "captured", "paid_out"].includes(existing.status)) {
         return res.status(409).json({ error: "Esta reserva já está paga.", code: "already_paid" });
       }
 
       const q = await computeQuote(admin, b);
+
+      // Já existe uma sessão de pagamento aberta para esta reserva: reutiliza-a se o valor for o
+      // mesmo; se mudou, será expirada DEPOIS de criar a nova. Assim nunca há duas pagáveis ao mesmo tempo.
+      let previousToExpire: string | null = null;
+      if (existing?.status === "checkout_created" && existing.checkout_session_id) {
+        const prev = await stripe.checkout.sessions.retrieve(existing.checkout_session_id).catch(() => null);
+        if (prev && prev.status === "open") {
+          if (prev.amount_total === q.totalCents && prev.url) return res.json({ url: prev.url });
+          previousToExpire = prev.id;
+        }
+      }
+
       // O valor da reserva passa a ser o calculado no servidor.
       await admin
         .from("bookings")
@@ -290,6 +416,11 @@ export function registerStripeRoutes(app: express.Express, deps: StripeDeps) {
         checkout_session_id: session.id,
         updated_at: new Date().toISOString(),
       });
+
+      // Só agora (a linha já aponta para a sessão nova) se expira a antiga; o webhook
+      // "checkout.session.expired" dela é ignorado porque o id já não coincide.
+      if (previousToExpire) await stripe.checkout.sessions.expire(previousToExpire).catch(() => {});
+
       return res.json({ url: session.url });
     } catch (e: any) {
       console.error("[Stripe checkout]", e?.message || e);
@@ -362,6 +493,8 @@ export function registerStripeRoutes(app: express.Express, deps: StripeDeps) {
         await stripe.paymentIntents.cancel(pay.payment_intent_id, undefined, { idempotencyKey: `cancel_${bookingId}` });
         await setPayment(admin, bookingId, { status: "released" });
       } else if (pay.status === "captured") {
+        // O estado "cancelled_partial_refund" é imposto pela base de dados (regra das 48 h),
+        // por isso o cliente já não o pode contornar escolhendo "cancelled".
         const partial = b.status === "cancelled_partial_refund";
         const amount = partial ? Math.floor(pay.amount_cents * 0.5) : pay.amount_cents;
         await stripe.refunds.create(
