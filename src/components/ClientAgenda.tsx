@@ -1068,8 +1068,8 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
             {/* Filters and Sort */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
               {/* Status Selector */}
-              <div className="relative flex-1 sm:flex-none">
-                <span className="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-slate-400">
+              <div className="relative h-11 w-full sm:w-auto shrink-0">
+                <span className="absolute left-3.5 top-0 h-11 flex items-center pointer-events-none text-slate-400">
                   <ICONS.Filter size={11} />
                 </span>
                 <select
@@ -1083,14 +1083,14 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                   <option value="pending_pin">{tr("Pendentes PIN")}</option>
                   <option value="expired_rejected">{tr("Expirados / Rejeitados")}</option>
                 </select>
-                <span className="absolute inset-y-0 right-3.5 flex items-center pointer-events-none text-slate-400">
+                <span className="absolute right-3.5 top-0 h-11 flex items-center pointer-events-none text-slate-400">
                   <ICONS.ChevronDown size={11} />
                 </span>
               </div>
 
               {/* Date Selector */}
-              <div className="relative flex-1 sm:flex-none">
-                <span className="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-slate-400 z-10">
+              <div className="relative h-11 w-full sm:w-auto shrink-0">
+                <span className="absolute left-3.5 top-0 h-11 flex items-center pointer-events-none text-slate-400 z-10">
                   <ICONS.Calendar size={11} className="text-slate-400" />
                 </span>
                 <div className="w-full sm:w-auto min-w-[150px] pl-8 pr-10 h-11 bg-white border border-slate-200 rounded-xl text-sm font-medium normal-case tracking-normal text-slate-800 shadow-sm flex items-center justify-between cursor-pointer">
@@ -1102,9 +1102,9 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                   type="date"
                   value={historyDate}
                   onChange={(e) => setHistoryDate(e.target.value)}
-                  className="absolute inset-0 opacity-0 cursor-pointer w-full h-full z-20"
+                  className="absolute inset-0 block w-full h-11 opacity-0 cursor-pointer z-20 appearance-none"
                 />
-                <span className="absolute inset-y-0 right-3.5 flex items-center text-slate-400 z-30">
+                <span className="absolute right-3.5 top-0 h-11 flex items-center text-slate-400 z-30">
                   {historyDate ? (
                     <button
                       onClick={(e) => {
@@ -1124,8 +1124,8 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
               </div>
 
               {/* Sort Order */}
-              <div className="relative flex-1 sm:flex-none">
-                <span className="absolute inset-y-0 left-3.5 flex items-center pointer-events-none text-slate-400">
+              <div className="relative h-11 w-full sm:w-auto shrink-0">
+                <span className="absolute left-3.5 top-0 h-11 flex items-center pointer-events-none text-slate-400">
                   <ICONS.Calendar size={11} className="text-slate-400" />
                 </span>
                 <select
@@ -1136,7 +1136,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                   <option value="newest">{tr("Mais Recentes Primeiro")}</option>
                   <option value="oldest">{tr("Mais Antigos Primeiro")}</option>
                 </select>
-                <span className="absolute inset-y-0 right-3.5 flex items-center pointer-events-none text-slate-400">
+                <span className="absolute right-3.5 top-0 h-11 flex items-center pointer-events-none text-slate-400">
                   <ICONS.ChevronDown size={11} />
                 </span>
               </div>
