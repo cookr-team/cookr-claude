@@ -2215,8 +2215,8 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                 {/* Preferences Section */}
                 <div className="space-y-8">
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="w-9 h-9 bg-orange-500 rounded-xl flex items-center justify-center text-white shadow-xs">
-                      <ICONS.Heart size={15} />
+                    <div className="w-10 h-10 shrink-0 bg-orange-500 rounded-2xl flex items-center justify-center text-white shadow-sm shadow-orange-500/20 [&>svg]:block">
+                      <ICONS.Heart size={16} />
                     </div>
                     <h4 className="text-[11px] font-black uppercase tracking-widest text-slate-950">
                       {tr("Preferências")}
@@ -2224,14 +2224,14 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                   </div>
 
                   <div className="space-y-8">
-                    <div className="space-y-4 text-left">
+                    <div className="space-y-4 text-left bg-slate-50/60 border border-slate-100 rounded-3xl p-5">
                       <span className="text-[11px] font-extrabold text-orange-500 uppercase tracking-wider block">
                         {tr("Estilo de Vida")}
                       </span>
                       <label className="text-[11px] font-black text-slate-950 uppercase tracking-widest ml-0.5 block leading-none">
                         {tr("Restrições Alimentares")}
                       </label>
-                      <div className="flex flex-wrap gap-2 pt-1">
+                      <div className="flex flex-wrap gap-2.5 pt-1">
                         {[
                           "Vegetariano",
                           "Vegan",
@@ -2246,26 +2246,29 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                             onClick={() =>
                               togglePreference("dietary_restrictions", pref)
                             }
-                            className={`px-4 py-2.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wider transition-all duration-350 border ${
+                            className={`inline-flex items-center gap-1.5 h-10 px-4 rounded-full text-[11px] font-extrabold uppercase tracking-wider transition-all duration-300 border ${
                               editedUser.dietary_restrictions?.includes(pref)
-                                ? "bg-orange-500 text-white border-orange-500 shadow-md shadow-orange-500/10 scale-102"
-                                : "bg-white text-slate-500 border-slate-200/60 hover:border-slate-350 hover:bg-slate-50/50"
+                                ? "bg-orange-500 text-white border-orange-500 shadow-md shadow-orange-500/20"
+                                : "bg-white text-slate-500 border-slate-200 hover:border-orange-300 hover:text-slate-700"
                             } disabled:opacity-60 disabled:pointer-events-none`}
                           >
-                            {pref}
+                            {editedUser.dietary_restrictions?.includes(pref) && (
+                              <ICONS.Check size={12} className="shrink-0 block" />
+                            )}
+                            <span className="leading-none">{pref}</span>
                           </button>
                         ))}
                       </div>
                     </div>
 
-                    <div className="space-y-4 text-left">
+                    <div className="space-y-4 text-left bg-slate-50/60 border border-slate-100 rounded-3xl p-5">
                       <span className="text-[11px] font-extrabold text-orange-500 uppercase tracking-wider block">
                         Paladar & Cozinhas
                       </span>
                       <label className="text-[11px] font-black text-slate-950 uppercase tracking-widest ml-0.5 block leading-none">
                         {tr("Cozinhas Favoritas")}
                       </label>
-                      <div className="flex flex-wrap gap-2 pt-1">
+                      <div className="flex flex-wrap gap-2.5 pt-1">
                         {[
                           "Portuguesa",
                           "Italiana",
@@ -2280,13 +2283,16 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                             onClick={() =>
                               togglePreference("cuisine_preferences", pref)
                             }
-                            className={`px-4 py-2.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wider transition-all duration-350 border ${
+                            className={`inline-flex items-center gap-1.5 h-10 px-4 rounded-full text-[11px] font-extrabold uppercase tracking-wider transition-all duration-300 border ${
                               editedUser.cuisine_preferences?.includes(pref)
-                                ? "bg-slate-950 text-white border-slate-950 shadow-md shadow-slate-950/20 scale-102"
-                                : "bg-white text-slate-500 border-slate-200/60 hover:border-slate-350 hover:bg-slate-50/50"
+                                ? "bg-slate-950 text-white border-slate-950 shadow-md shadow-slate-950/25"
+                                : "bg-white text-slate-500 border-slate-200 hover:border-orange-300 hover:text-slate-700"
                             } disabled:opacity-60 disabled:pointer-events-none`}
                           >
-                            {pref}
+                            {editedUser.cuisine_preferences?.includes(pref) && (
+                              <ICONS.Check size={12} className="shrink-0 block" />
+                            )}
+                            <span className="leading-none">{pref}</span>
                           </button>
                         ))}
                       </div>
@@ -2297,8 +2303,8 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                 {/* Kitchen Notes Section */}
                 <div className="md:col-span-2 space-y-6 pt-6 border-t border-slate-100">
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="w-9 h-9 bg-slate-950 rounded-xl flex items-center justify-center text-white shadow-xs">
-                      <ICONS.Home size={15} />
+                    <div className="w-10 h-10 shrink-0 bg-slate-950 rounded-2xl flex items-center justify-center text-white shadow-sm shadow-slate-950/20 [&>svg]:block">
+                      <ICONS.Home size={16} />
                     </div>
                     <h4 className="text-[11px] font-black uppercase tracking-widest text-slate-950">
                       {tr("Notas sobre a Cozinha")}
@@ -2311,7 +2317,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                     </label>
                     <textarea
                       disabled={!isEditing}
-                      className="w-full h-36 p-6 md:p-8 bg-slate-50/30 hover:bg-slate-50/60 focus:bg-white rounded-[2rem] font-medium text-xs md:text-sm outline-none border border-slate-200/50 focus:border-orange-500/60 transition-all duration-300 disabled:opacity-75 resize-none shadow-inner placeholder:text-slate-300 placeholder:italic placeholder:font-normal"
+                      className="w-full h-36 p-5 bg-slate-50/60 hover:bg-slate-50 focus:bg-white rounded-3xl font-medium text-sm leading-relaxed outline-none border border-slate-200 focus:border-orange-500/60 transition-all duration-300 disabled:opacity-75 resize-none placeholder:text-slate-400 placeholder:italic placeholder:font-normal"
                       value={editedUser.kitchenNotes || ""}
                       onChange={(e) =>
                         setEditedUser({
@@ -2331,10 +2337,10 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
           <div className="flex flex-col md:flex-row gap-6">
             <div
               onClick={() => setShowSecurityModal(true)}
-              className="flex-1 bg-white p-6 md:p-8 rounded-[2rem] border border-slate-200/60 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.015)] flex items-center justify-between group cursor-pointer hover:border-orange-500/35 hover:shadow-[0_15px_45px_-12px_rgba(249,115,22,0.05)] transition-all duration-500"
+              className="flex-1 bg-white p-5 md:p-7 rounded-3xl border border-slate-200/70 shadow-sm flex items-center justify-between gap-3 group cursor-pointer hover:border-orange-500/35 hover:shadow-[0_15px_45px_-12px_rgba(249,115,22,0.05)] transition-all duration-500"
             >
               <div className="flex items-center gap-4">
-                <div className="w-11 h-11 bg-slate-50 text-slate-400 group-hover:bg-orange-500 group-hover:text-white rounded-2xl flex items-center justify-center border border-slate-100 transition-all duration-500">
+                <div className="w-11 h-11 shrink-0 bg-slate-50 text-slate-500 group-hover:bg-orange-500 group-hover:text-white rounded-2xl flex items-center justify-center border border-slate-100 transition-all duration-500 [&>svg]:block">
                   <ICONS.Shield size={18} />
                 </div>
                 <div className="text-left space-y-0.5">
@@ -2354,24 +2360,24 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
 
             <div
               onClick={() => setShowDeleteModal(true)}
-              className="flex-1 bg-white p-6 md:p-8 rounded-[2rem] border border-slate-200/60 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.015)] flex items-center justify-between group cursor-pointer hover:border-red-500/35 hover:shadow-[0_15px_45px_-12px_rgba(239,68,68,0.05)] transition-all duration-500"
+              className="flex-1 bg-white p-5 md:p-7 rounded-3xl border border-slate-200/70 shadow-sm flex items-center justify-between gap-3 group cursor-pointer hover:border-red-500/35 hover:shadow-[0_15px_45px_-12px_rgba(239,68,68,0.05)] transition-all duration-500"
             >
               <div className="flex items-center gap-4">
-                <div className="w-11 h-11 bg-slate-50 text-slate-450 group-hover:bg-red-500 group-hover:text-white rounded-2xl flex items-center justify-center border border-slate-100 transition-all duration-500">
+                <div className="w-11 h-11 shrink-0 bg-slate-50 text-slate-500 group-hover:bg-red-500 group-hover:text-white rounded-2xl flex items-center justify-center border border-slate-100 transition-all duration-500 [&>svg]:block">
                   <ICONS.Trash2 size={18} />
                 </div>
                 <div className="text-left space-y-0.5">
                   <h5 className="text-xs font-black uppercase italic tracking-tight text-slate-900 group-hover:text-red-650 transition-colors">
                     {tr("Eliminar Conta")}
                   </h5>
-                  <p className="text-[11px] md:text-[11px] font-bold text-red-300 uppercase tracking-widest">
+                  <p className="text-[11px] font-extrabold text-red-400/80 uppercase tracking-widest">
                     {tr("Apagar todos os dados permanentemente")}
                   </p>
                 </div>
               </div>
               <ICONS.ChevronRight
-                size={18}
-                className="text-red-100 group-hover:text-red-500 transition-colors md:w-5 md:h-5"
+                size={16}
+                className="text-slate-300 group-hover:text-red-500 group-hover:translate-x-1 transition-all duration-300 shrink-0"
               />
             </div>
           </div>
