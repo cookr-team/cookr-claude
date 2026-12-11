@@ -1305,11 +1305,16 @@ const App: React.FC = () => {
         return;
       }
       // Link de confirmação de email aberto (neste ou noutro separador): entra na conta.
-      if (event === "SIGNED_IN" && session?.user?.email && !localStorage.getItem("cookr_user")) {
+      // (INITIAL_SESSION: o Supabase já leu o link antes de este listener existir.)
+      if ((event === "SIGNED_IN" || event === "INITIAL_SESSION") && session?.user?.email && !localStorage.getItem("cookr_user")) {
         if (confirmActiveRef.current) return; // o ecrã de confirmação trata da entrada
+        if (confirmLoginStartedRef.current) return;
         const fromSignupLink = /type=signup|type=email/.test(INITIAL_AUTH_URL);
         const hasPending = !!localStorage.getItem("cookr_pending_signup_" + session.user.email.toLowerCase());
-        if (!fromSignupLink && !hasPending) return;
+        const confirmedAt = session.user.email_confirmed_at ? Date.parse(session.user.email_confirmed_at) : 0;
+        const justConfirmed = confirmedAt > 0 && Date.now() - confirmedAt < 15 * 60 * 1000;
+        if (!fromSignupLink && !hasPending && !justConfirmed) return;
+        confirmLoginStartedRef.current = true;
         const authUser = session.user;
         setTimeout(async () => {
           try {
@@ -1318,6 +1323,7 @@ const App: React.FC = () => {
             if (user) await confirmedLoginRef.current(user);
           } catch (e) {
             console.warn("[App] Entrada após link de confirmação:", e);
+            confirmLoginStartedRef.current = false;
           }
         }, 0);
       }
@@ -1329,6 +1335,7 @@ const App: React.FC = () => {
   const [confirmEmail, setConfirmEmail] = useState<{ email: string; password: string; role: UserRole } | null>(null);
   const confirmedLoginRef = useRef<(user: User) => Promise<void>>(async () => {});
   const confirmActiveRef = useRef(false);
+  const confirmLoginStartedRef = useRef(false);
   confirmActiveRef.current = !!confirmEmail;
 
   // Depois do email confirmado: cliente entra logo; chef fica a aguardar curadoria.
