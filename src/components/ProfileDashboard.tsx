@@ -1319,8 +1319,8 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
 
       {activeTab === "moradas" && (
         <div className="space-y-6 md:space-y-8 animate-in fade-in duration-500">
-          <div className="flex items-center justify-between px-2 md:px-4">
-            <div className="space-y-1">
+          <div className="flex items-end justify-between gap-3 px-2 md:px-4">
+            <div className="space-y-1 min-w-0">
               <span className="text-[11px] font-extrabold text-orange-500 uppercase tracking-widest block">
                 Privacidade & Logística
               </span>
@@ -1331,12 +1331,35 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
             
             <button
               onClick={addAddress}
-              className="relative group overflow-hidden px-5 py-3 bg-slate-950 text-white rounded-2xl flex items-center gap-2 shadow-md hover:shadow-[0_12px_24px_-6px_rgba(249,115,22,0.35)] hover:bg-orange-500 transition-all duration-300 active:scale-95"
+              className="relative group overflow-hidden shrink-0 h-11 px-4 bg-slate-950 text-white rounded-2xl flex items-center justify-center gap-2 shadow-md hover:shadow-[0_12px_24px_-6px_rgba(249,115,22,0.35)] hover:bg-orange-500 transition-all duration-300 active:scale-95"
             >
-              <ICONS.Plus size={14} className="group-hover:rotate-90 transition-transform duration-300" />
-              <span className="text-[11px] font-black uppercase tracking-widest">{tr("Nova Morada")}</span>
+              <ICONS.Plus size={14} className="shrink-0 block group-hover:rotate-90 transition-transform duration-300" />
+              <span className="text-[11px] font-black uppercase tracking-widest whitespace-nowrap leading-none">{tr("Nova Morada")}</span>
             </button>
           </div>
+
+          {(editedUser.addresses || []).length === 0 && (
+            <div className="bg-white border border-dashed border-slate-200 rounded-3xl px-6 py-10 flex flex-col items-center text-center gap-4">
+              <div className="w-14 h-14 rounded-2xl bg-orange-50 text-orange-500 flex items-center justify-center [&>svg]:block">
+                <ICONS.MapPin size={22} />
+              </div>
+              <div className="space-y-1.5">
+                <h4 className="text-sm font-black uppercase tracking-tight text-slate-900">
+                  {tr("Ainda não tens moradas guardadas")}
+                </h4>
+                <p className="text-xs font-medium text-slate-400 max-w-xs">
+                  {tr("Adiciona a morada onde queres receber o chef. Podes ter várias e escolher a principal.")}
+                </p>
+              </div>
+              <button
+                onClick={addAddress}
+                className="h-11 px-5 bg-orange-500 text-white rounded-2xl text-[11px] font-black uppercase tracking-widest flex items-center justify-center gap-2 shadow-md shadow-orange-500/20 active:scale-95 transition-all"
+              >
+                <ICONS.Plus size={14} className="shrink-0 block" />
+                <span className="leading-none">{tr("Adicionar morada")}</span>
+              </button>
+            </div>
+          )}
 
           <div className="grid grid-cols-1 gap-6 md:gap-8">
             {(editedUser.addresses || []).map((addr) => (
@@ -1544,6 +1567,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
             ))}
           </div>
 
+          {(editedUser.addresses || []).length > 0 && (
           <div className="pt-4">
             <button
               onClick={() => handleSaveProfile()}
@@ -1563,6 +1587,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
               )}
             </button>
           </div>
+          )}
         </div>
       )}
 
