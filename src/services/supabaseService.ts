@@ -662,10 +662,11 @@ export const supabaseService = {
    * Autenticação e obtenção do perfil de utilizador com fallback resiliente para Supabase Auth,
    * perfis locais de registo e contas de demonstração.
    */
-  signIn: async (email: string, password?: string): Promise<User | null> => {
+  signIn: async (email: string, password?: string, existingAuthUser?: any): Promise<User | null> => {
     const sanitizedEmail = email.toLowerCase().trim();
 
-    let authUser: any = null;
+    // existingAuthUser: sessão já aberta (ex.: depois de clicar no link de confirmação do email).
+    let authUser: any = existingAuthUser || null;
     let authError: any = null;
 
     // 1. Tentar autenticar no Supabase Auth se fornecida password
