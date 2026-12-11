@@ -1834,5 +1834,16 @@
 "Perfis de Convidados & Alergias": "Guest profiles & allergies",
 "Sem gorjeta": "No tip",
 "Sem Porco": "Pork-free",
-"Diabético": "Diabetic-friendly"
+"Diabético": "Diabetic-friendly",
+"Email reenviado. Veja também a pasta de spam.": "Email sent again. Check your spam folder too.",
+"Não foi possível reenviar o email. Tente novamente daqui a pouco.": "Couldn't resend the email. Please try again shortly.",
+"Confirma o teu email": "Confirm your email",
+"Enviámos um link de confirmação para": "We sent a confirmation link to",
+"Clica no link para confirmar. Depois, a nossa equipa analisa a tua candidatura.": "Click the link to confirm. Then our team will review your application.",
+"Clica no link e entras automaticamente na tua conta. Esta página atualiza sozinha.": "Click the link and you'll be signed in automatically. This page updates by itself.",
+"A aguardar confirmação…": "Waiting for confirmation…",
+"A enviar…": "Sending…",
+"Reenviar email": "Resend email",
+"Voltar ao início": "Back to home",
+"Email confirmado! A tua candidatura está em análise. Avisamos-te por email.": "Email confirmed! Your application is under review. We'll let you know by email."
 }

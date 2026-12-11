@@ -76,6 +76,10 @@ import toast, { Toaster } from "react-hot-toast";
 import { PremiumToastContainer, Toast } from "./components/PremiumToast";
 
 import { tr } from "./lib/tr";
+import ConfirmEmailScreen from "./components/ConfirmEmailScreen";
+
+// URL com que a página abriu (o Supabase limpa o hash depois de ler a sessão).
+const INITIAL_AUTH_URL = typeof window !== "undefined" ? window.location.href : "";
 function cleanUserData(user: any): User | null {
   if (!user) return null;
   const sanitized = sanitizeUserUrls(user);
@@ -1294,14 +1298,72 @@ const App: React.FC = () => {
   // Link de recuperação de palavra-passe recebido por email: abre o ecrã para definir a nova.
   useEffect(() => {
     if (!isSupabaseConfigured()) return;
-    const { data } = supabase.auth.onAuthStateChange((event) => {
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
       if (event === "PASSWORD_RECOVERY") {
         setRecoveryError(null);
         setShowRecoveryModal(true);
+        return;
+      }
+      // Link de confirmação de email aberto (neste ou noutro separador): entra na conta.
+      if (event === "SIGNED_IN" && session?.user?.email && !localStorage.getItem("cookr_user")) {
+        if (confirmActiveRef.current) return; // o ecrã de confirmação trata da entrada
+        const fromSignupLink = /type=signup|type=email/.test(INITIAL_AUTH_URL);
+        const hasPending = !!localStorage.getItem("cookr_pending_signup_" + session.user.email.toLowerCase());
+        if (!fromSignupLink && !hasPending) return;
+        const authUser = session.user;
+        setTimeout(async () => {
+          try {
+            if (localStorage.getItem("cookr_user")) return;
+            const user = await supabaseService.signIn(authUser.email!, undefined, authUser);
+            if (user) await confirmedLoginRef.current(user);
+          } catch (e) {
+            console.warn("[App] Entrada após link de confirmação:", e);
+          }
+        }, 0);
       }
     });
     return () => data.subscription.unsubscribe();
   }, []);
+
+  // Registo a aguardar confirmação de email (a palavra-passe fica só em memória).
+  const [confirmEmail, setConfirmEmail] = useState<{ email: string; password: string; role: UserRole } | null>(null);
+  const confirmedLoginRef = useRef<(user: User) => Promise<void>>(async () => {});
+  const confirmActiveRef = useRef(false);
+  confirmActiveRef.current = !!confirmEmail;
+
+  // Depois do email confirmado: cliente entra logo; chef fica a aguardar curadoria.
+  const finishConfirmedLogin = async (user: User) => {
+    setConfirmEmail(null);
+    if (user.role === UserRole.COOK && (user.status === UserStatus.PENDING || user.status === UserStatus.UNDER_REVIEW)) {
+      await supabase.auth.signOut().catch(() => {});
+      localStorage.removeItem("cookr_user");
+      addToast(tr("Email confirmado! A tua candidatura está em análise. Avisamos-te por email."), "success");
+      navigateTo("landing");
+      return;
+    }
+    setSelectedRoleForAuth(user.role);
+    saveAndSetUser(user);
+    await refreshData(user);
+    navigateTo(user.role === UserRole.ADMIN ? "admin" : user.role === UserRole.COOK ? "search" : "home");
+    addToast(`${getLangText({ pt: "Email confirmado! Bem-vindo", es: "¡Email confirmado! Bienvenido", en: "Email confirmed! Welcome", fr: "E-mail confirmé ! Bienvenue" })}, ${user.nome}!`, "success");
+  };
+  confirmedLoginRef.current = finishConfirmedLogin;
+
+  const checkEmailConfirmed = useCallback(async (): Promise<boolean> => {
+    if (!confirmEmail) return false;
+    const { error } = await supabase.auth.signInWithPassword({ email: confirmEmail.email, password: confirmEmail.password });
+    if (error) return false; // ainda não confirmado
+    try {
+      const user = await supabaseService.signIn(confirmEmail.email, confirmEmail.password);
+      if (user) {
+        await confirmedLoginRef.current(user);
+        return true;
+      }
+    } catch (e) {
+      console.warn("[App] Entrada após confirmação:", e);
+    }
+    return false;
+  }, [confirmEmail]);
 
   const handleForgotPassword = async () => {
     const email = loginEmail.toLowerCase().trim();
@@ -1727,6 +1789,19 @@ const App: React.FC = () => {
         />
       );
 
+    if (currentView === "confirm-email" && confirmEmail)
+      return (
+        <ConfirmEmailScreen
+          email={confirmEmail.email}
+          isCook={confirmEmail.role === UserRole.COOK}
+          onCheckConfirmed={checkEmailConfirmed}
+          onBack={() => {
+            setConfirmEmail(null);
+            navigateTo("landing");
+          }}
+        />
+      );
+
     if (currentView === "register-client")
       return (
         <ClientOnboarding
@@ -1737,11 +1812,8 @@ const App: React.FC = () => {
                 UserRole.CLIENT,
               );
               if (user && (user as any).pendingEmailConfirmation) {
-                addToast(
-                  tr("Conta criada! Enviámos um email para confirmar o seu endereço. Confirme e depois entre com a sua palavra-passe."),
-                  "success",
-                );
-                setTimeout(() => navigateTo("login-selection"), 4000);
+                setConfirmEmail({ email: (user.email || d.email || "").toLowerCase().trim(), password: d.password || "", role: UserRole.CLIENT });
+                navigateTo("confirm-email");
                 return true;
               }
               if (user) {
@@ -1774,14 +1846,14 @@ const App: React.FC = () => {
                 d,
                 UserRole.COOK,
               );
+              if (user && (user as any).pendingEmailConfirmation) {
+                setConfirmEmail({ email: (user.email || d.email || "").toLowerCase().trim(), password: d.password || "", role: UserRole.COOK });
+                navigateTo("confirm-email");
+                return true;
+              }
               if (user) {
                 await refreshData();
-                addToast(
-                  (user as any).pendingEmailConfirmation
-                    ? tr("Candidatura recebida! Confirme primeiro o seu email (enviámos-lhe uma mensagem). Depois aguarde a nossa curadoria.")
-                    : tr("Candidatura submetida com sucesso! Aguarde a nossa curadoria."),
-                  "success",
-                );
+                addToast(tr("Candidatura submetida com sucesso! Aguarde a nossa curadoria."), "success");
                 setTimeout(() => navigateTo("landing"), 4000); // Redirect after overlay
                 return true;
               }
