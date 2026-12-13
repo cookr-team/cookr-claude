@@ -1880,5 +1880,19 @@
 "Aos 500 pontos, a taxa de serviço desce de 10% para 5% em todas as reservas. Faltam {v0} pontos.": "À 500 points, les frais de service passent de 10 % à 5 % sur toutes les réservations. Il vous manque {v0} points.",
 "Pontos automáticos": "Points automatiques",
 "Para todos os clientes": "Pour tous les clients",
-"Os pontos entram sozinhos quando o chef valida o PIN no fim do serviço. Não precisas de fazer nada.": "Les points sont crédités automatiquement quand le chef valide le PIN en fin de service. Rien à faire."
+"Os pontos entram sozinhos quando o chef valida o PIN no fim do serviço. Não precisas de fazer nada.": "Les points sont crédités automatiquement quand le chef valide le PIN en fin de service. Rien à faire.",
+"Verificados": "Vérifiés",
+"Sem cozinha": "Sans cuisine",
+"Sem surpresas": "Sans surprises",
+"Cada chef é avaliado um a um": "Chaque chef est évalué un par un",
+"O chef traz tudo e deixa limpo": "Le chef apporte tout et laisse propre",
+"Preço fechado antes de reservar": "Prix fixé avant de réserver",
+"Regras de segurança alimentar": "Règles de sécurité alimentaire",
+"Cada candidatura é avaliada à mão: experiência, testes práticos e higiene alimentar.": "Chaque candidature est évaluée à la main : expérience, tests pratiques et hygiène alimentaire.",
+"Avaliação à mão": "Évaluation à la main",
+"Escolhe um menu para continuar.": "Choisissez un menu pour continuer.",
+"Escolhe a data do serviço.": "Choisissez la date du service.",
+"Escolhe a hora do serviço.": "Choisissez l'heure du service.",
+"Indica a morada onde o chef vai cozinhar.": "Indiquez l'adresse où le chef va cuisiner.",
+"O número de pessoas tem de estar entre 1 e 50.": "Le nombre de personnes doit être entre 1 et 50."
 }
