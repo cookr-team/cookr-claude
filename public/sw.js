@@ -1,7 +1,7 @@
 // Cookr Native Service Worker - Offline & Cache Strategy (Self-contained, no external CDN dependencies)
 
-const CACHE_NAME = 'cookr-cache-v9';
-const IMAGES_CACHE_NAME = 'cookr-images-v9';
+const CACHE_NAME = 'cookr-cache-v10';
+const IMAGES_CACHE_NAME = 'cookr-images-v10';
 
 const PRECACHE_ASSETS = [
   '/manifest.json',
@@ -106,7 +106,14 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 2. Images (Unsplash, Supabase storage, avatars, static images)
+  // Imagens de outros domínios (Unsplash, Google avatars...): deixar o browser carregá-las diretamente.
+  // Se o service worker fizesse fetch() delas, a política CSP (connect-src) bloqueava-as no desktop.
+  const isCrossOrigin = url.origin !== self.location.origin;
+  if (isCrossOrigin && !url.hostname.endsWith('supabase.co') && request.destination === 'image') {
+    return;
+  }
+
+  // 2. Images (Supabase storage, static images)
   if (
     request.destination === 'image' ||
     url.hostname.includes('images.unsplash.com') ||
@@ -130,9 +137,7 @@ self.addEventListener('fetch', (event) => {
             });
           }
           return networkResponse;
-        }).catch(() => {
-          // Gracefully fail if offline and not cached
-        });
+        }).catch(() => Response.error());
       })
     );
     return;
