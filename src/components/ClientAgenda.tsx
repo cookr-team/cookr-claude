@@ -266,7 +266,7 @@ const HistoryBookingCard: React.FC<HistoryBookingCardProps> = React.memo(({
           <span
             className={`px-2 py-0.5 text-[11px] font-black uppercase rounded-md tracking-wider ${getStatusBadgeClass(b)}`}
           >
-            {getStatusLabel(b)}
+            {tr(getStatusLabel(b) as any)}
           </span>
           <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
             {b.data}
@@ -393,27 +393,6 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isImporting, setIsImporting] = useState(false);
-
-  const handleImportDemoBookings = async () => {
-    if (!user) return;
-    setIsImporting(true);
-    try {
-      const success = await supabaseService.importDemoBookingsForNewClient(user.id, user.nome);
-      if (success) {
-        if (onRefresh) onRefresh();
-        alert(tr("As suas reservas de demonstração foram sincronizadas com sucesso à sua nova conta Cookr!"));
-      } else {
-        alert(tr("Não encontrámos novas reservas de demonstração para sincronizar (ou estas já foram todas associadas)."));
-      }
-    } catch (err) {
-      console.error(err);
-      alert(tr("Ocorreu um erro ao sincronizar as reservas."));
-    } finally {
-      setIsImporting(false);
-    }
-  };
-
   const [historySearch, setHistorySearch] = useState("");
   const [historyStatus, setHistoryStatus] = useState<"all" | "completed" | "cancelled" | "pending_pin" | "expired_rejected">("all");
   const [historySort, setHistorySort] = useState<"newest" | "oldest">("newest");
@@ -612,7 +591,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
     }
     
     if (b.status === BookingStatus.PENDING) return "Pendente";
-    if (b.status === BookingStatus.ACCEPTED) return "Aceitar";
+    if (b.status === BookingStatus.ACCEPTED) return "Confirmado";
     if (b.status === BookingStatus.IN_PROGRESS) return "Em Preparação";
     if (b.status === BookingStatus.RESCHEDULE_REQUESTED) return "Reagendamento Solicitado";
     return b.status;
@@ -1002,15 +981,14 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                 <div className="space-y-1">
                   <h4 className="text-xs font-bold text-slate-800 uppercase tracking-widest">{tr("Nenhuma Atividade")}</h4>
                   <p className="text-[11px] text-slate-400 font-medium pb-2">
-                    {tr("Não tem agendamentos ativos para esta seleção de rituais.")}
+                    {tr("Ainda não tens reservas marcadas. Quando reservares um chef, a reserva aparece aqui com tudo o que precisas.")}
                   </p>
                   <button
-                    onClick={handleImportDemoBookings}
-                    disabled={isImporting}
-                    className="mt-3 inline-flex items-center gap-2 h-10 px-5 bg-orange-500 hover:bg-orange-600 disabled:bg-orange-300 text-white rounded-xl font-extrabold text-[11px] uppercase tracking-wider transition-all shadow-md shadow-orange-500/10 active:scale-95 cursor-pointer"
+                    onClick={() => onNavigate("home")}
+                    className="mt-3 inline-flex items-center gap-2 h-11 px-6 bg-slate-950 hover:bg-orange-500 text-white rounded-xl font-black text-[11px] uppercase tracking-wider transition-colors cursor-pointer"
                   >
-                    <RefreshCw size={12} className={isImporting ? "animate-spin" : ""} />
-                    {isImporting ? tr("Sincronizando...") : tr("Sincronizar reservas demo")}
+                    <ICONS.Search size={13} />
+                    {tr("Explorar chefs")}
                   </button>
                 </div>
               </div>

@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { User, MenuItem, UserStatus } from "../types";
+import { User, MenuItem, UserStatus, Review } from "../types";
 import {
   ICONS,
   formatPrice,
@@ -75,6 +75,7 @@ interface ChefSearchProps {
   allMenusList?: MenuItem[];
   collections: CookrCollection[];
   isLoading?: boolean;
+  reviews?: Review[];
 }
 
 const ChefCardSkeleton = () => (
@@ -155,6 +156,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
   allMenusList = [],
   collections = [],
   isLoading = false,
+  reviews = [],
 }) => {
   const { t, language } = useLanguage();
   const [searchTerm, setSearchTerm] = useState("");
@@ -488,6 +490,26 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
   maxDateObj.setMonth(new Date().getMonth() + 2);
   const maxDate = toLocalDateStr(maxDateObj);
 
+  const cityLabel = selectedCity === "Todas" ? "Portugal" : selectedCity;
+  const normCity = (v: string) =>
+    (v || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+
+  const hasActiveFilters =
+    !!searchTerm || !!selectedDate || !!selectedTime || selectedCuisine !== "all" ||
+    !!activeCollectionId || selectedDietary.length > 0 || selectedPriceRange !== "all" || selectedRating > 0;
+
+  const communityReviews = useMemo(() => {
+    return (reviews || [])
+      .filter((r) => !r.isHidden && !r.isFlagged && (r.rating || 0) >= 4 && (r.comment || "").trim().length >= 20)
+      .sort((a, b) => (b.created_at || "").localeCompare(a.created_at || ""))
+      .slice(0, 3)
+      .map((r) => {
+        const parts = (r.clientName || "").trim().split(/\s+/).filter(Boolean);
+        const name = parts.length > 1 ? `${parts[0]} ${parts[parts.length - 1][0]}.` : parts[0] || tr("Cliente Cookr");
+        return { name, text: r.comment.trim(), rating: Math.round(r.rating) };
+      });
+  }, [reviews]);
+
   const handleResetFilters = () => {
     setSearchTerm("");
     setSelectedCity("Todas");
@@ -699,8 +721,13 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
 
       const matchesCity =
         selectedCity === "Todas" ||
-        (cook.localizacao || "Lisboa").toLowerCase() ===
-          selectedCity.toLowerCase();
+        [cook.localizacao, (cook as any).distrito, cook.cidade]
+          .filter(Boolean)
+          .some((loc) => {
+            const a = normCity(String(loc));
+            const b = normCity(selectedCity);
+            return a === b || a.includes(b) || b.includes(a);
+          });
       if (!matchesCity) return false;
 
       if (selectedCuisine !== "all") {
@@ -1250,7 +1277,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-1">
             <div className="space-y-0.5 text-left">
               <h2 className="text-lg md:text-4xl font-black text-slate-950 tracking-tighter uppercase leading-none">
-                {language === "pt" ? tr("Chefs em") : language === "en" ? tr("Chefs in") : tr("Chefs à")} <span className="text-orange-500">{selectedCity}</span>
+                {language === "pt" ? tr("Chefs em") : language === "en" ? tr("Chefs in") : tr("Chefs à")} <span className="text-orange-500">{cityLabel}</span>
                 {activeCollectionId && (
                   <span className="text-slate-300 ml-2">
                     / {tr(activeCollection?.title as any) as any}
@@ -1499,21 +1526,40 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
               )}
             </>
           ) : (
-            <div className="py-20 text-center bg-white rounded-[2rem] border-2 border-dashed border-slate-100 flex flex-col items-center justify-center space-y-4">
-              <ICONS.ChefHat size={32} className="text-slate-100" />
-              <p className="text-[11px] font-black uppercase text-slate-300 tracking-widest italic">
-                {language === "pt" 
-                  ? `Nenhum chef corresponde ao mood de ${activeCollection?.title || "pesquisa"} em ${selectedCity}.`
-                  : language === "en"
-                  ? `No chefs match the mood of ${activeCollection?.title || "search"} in ${selectedCity}.`
-                  : `Aucun chef ne correspond à l'ambiance ${activeCollection?.title || "recherche"} à ${selectedCity}.`}
-              </p>
-              <button
-                onClick={handleResetFilters}
-                className="text-[11px] font-black uppercase text-orange-500 border-b border-orange-500"
-              >
-                {language === "pt" ? tr("Limpar Mood") : language === "en" ? tr("Clear Mood") : tr("Effacer l'Ambiance")}
-              </button>
+            <div className="py-14 md:py-20 px-6 text-center bg-white rounded-3xl md:rounded-[2.5rem] border border-slate-100 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)] flex flex-col items-center justify-center gap-4">
+              <div className="w-14 h-14 rounded-2xl bg-orange-50 text-orange-500 flex items-center justify-center">
+                <ICONS.ChefHat size={24} />
+              </div>
+              <div className="space-y-2 max-w-md">
+                <h3 className="text-base md:text-lg font-black uppercase tracking-tight text-slate-950">
+                  {hasActiveFilters
+                    ? tr("Nenhum chef corresponde a esta pesquisa")
+                    : tr("Os primeiros chefs estão a chegar a {v0}", { v0: cityLabel })}
+                </h3>
+                <p className="text-sm text-slate-500 leading-relaxed">
+                  {hasActiveFilters
+                    ? tr("Experimenta outra data, cozinha ou cidade, ou limpa os filtros para ver todos os chefs disponíveis.")
+                    : tr("Estamos a aprovar chefs um a um para garantir a qualidade. Experimenta procurar em todo o país.")}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                {hasActiveFilters && (
+                  <button
+                    onClick={handleResetFilters}
+                    className="h-11 px-5 rounded-xl bg-slate-950 text-white text-[11px] font-black uppercase tracking-wider hover:bg-orange-500 transition-colors"
+                  >
+                    {tr("Limpar filtros")}
+                  </button>
+                )}
+                {selectedCity !== "Todas" && (
+                  <button
+                    onClick={() => setSelectedCity("Todas")}
+                    className="h-11 px-5 rounded-xl border border-slate-200 text-slate-700 text-[11px] font-black uppercase tracking-wider hover:border-orange-300 hover:text-orange-600 transition-colors"
+                  >
+                    {tr("Ver todo o país")}
+                  </button>
+                )}
+              </div>
             </div>
           )}
         </div>
@@ -1702,7 +1748,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
             <div className="flex items-center gap-2 text-orange-500">
               <div className="w-6 h-0.5 bg-orange-500 rounded-full" />
               <span className="text-[11px] font-black uppercase tracking-widest italic">
-                {language === "pt" ? `Trending em ${selectedCity}` : language === "en" ? `Trending in ${selectedCity}` : `Populaire à ${selectedCity}`}
+                {language === "pt" ? `Trending em ${cityLabel}` : language === "en" ? `Trending in ${cityLabel}` : `Populaire à ${cityLabel}`}
               </span>
             </div>
             <h2 className="text-xl md:text-3xl lg:text-4xl font-black text-slate-950 tracking-tighter uppercase leading-none">
@@ -1760,7 +1806,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                     #{rit.tag || tr("Ritual")}
                   </div>
                   <div className="absolute top-4 right-4 bg-orange-500 text-white px-3 py-1 rounded-full text-[11px] font-black uppercase shadow-lg animate-in slide-in-from-right-2">
-                    Nº {idx + 1} {language === "pt" ? "em" : language === "en" ? "in" : "à"} {selectedCity}
+                    Nº {idx + 1} {language === "pt" ? "em" : language === "en" ? "in" : "à"} {cityLabel}
                   </div>
                 </div>
                 <div className="p-4 md:p-8 text-left space-y-4">
@@ -1791,7 +1837,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
             <div className="w-full py-20 text-center border-2 border-dashed border-slate-100 rounded-[3rem] flex flex-col items-center justify-center space-y-4">
               <ICONS.Inbox size={40} className="text-slate-100" />
               <p className="text-slate-300 font-black uppercase text-[11px] tracking-widest italic max-w-xs leading-relaxed">
-                {language === "pt" ? `Ainda sem rituais em tendência em ${selectedCity}.` : language === "en" ? `No trending rituals yet in ${selectedCity}.` : `Pas encore de rituels tendance à ${selectedCity}.`}
+                {language === "pt" ? `Ainda sem rituais em tendência em ${cityLabel}.` : language === "en" ? `No trending rituals yet in ${cityLabel}.` : `Pas encore de rituels tendance à ${cityLabel}.`}
               </p>
             </div>
           )}
@@ -1799,6 +1845,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
       </section>
 
       {/* 6. PREMIUM TESTIMONIALS */}
+      {communityReviews.length > 0 && (
       <section className="py-8 md:py-24 bg-slate-50 rounded-[2rem] md:rounded-[5rem] px-4 md:px-20 relative overflow-hidden">
         <div className="absolute top-0 left-0 p-10 opacity-[0.02] text-slate-950">
           <ICONS.Quote size={180} />
@@ -1815,43 +1862,12 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
               )}
             </h2>
             <p className="text-[11px] font-black uppercase tracking-widest text-slate-400">
-              {language === "pt" ? tr("Excelência validada por membros Platinum.") : language === "en" ? tr("Excellence validated by Platinum members.") : tr("Excellence validée par nos membres Platinum.")}
+              {tr("Avaliações reais de clientes após cada serviço.")}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-10">
-            {[
-              {
-                name: "Bernardo M.",
-                role: language === "pt" ? "Cliente Platinum" : language === "en" ? "Platinum Client" : "Client Platinum",
-                text: language === "pt" 
-                  ? "O Chef Ricardo transformou a nossa sala de jantar num restaurante Michelin por uma noite. Impecável."
-                  : language === "en"
-                  ? "Chef Ricardo transformed our dining room into a Michelin restaurant for one night. Flawless."
-                  : "Chef Ricardo a transformé notre salle à manger en restaurant Michelin pour une nuit. Impeccable.",
-                rating: 5,
-              },
-              {
-                name: "Sofia L.",
-                role: language === "pt" ? "Empresária" : language === "en" ? "Entrepreneur" : "Entrepreneuse",
-                text: language === "pt"
-                  ? "Fizemos um Business Lunch e o Concierge da Cookr tratou de tudo. A comida estava divina."
-                  : language === "en"
-                  ? "We hosted a Business Lunch and the Cookr Concierge took care of everything. The food was divine."
-                  : "Nous avons organisé un déjeuner d'affaires et le concierge de Cookr s'est occupé de tout. La nourriture était divine.",
-                rating: 5,
-              },
-              {
-                name: "Duarte P.",
-                role: language === "pt" ? "Cliente Gold" : language === "en" ? "Gold Client" : "Client Gold",
-                text: language === "pt"
-                  ? "Incrível o rigor e a limpeza. Não tive de me preocupar com nada, apenas com os convidados."
-                  : language === "en"
-                  ? "Incredible rigor and cleanliness. I didn't have to worry about anything, just the guests."
-                  : "Rigueur et propreté incroyables. Je n'ai eu à me soucier de rien, seulement des invités.",
-                rating: 5,
-              },
-            ].map((rev, i) => (
+            {communityReviews.map((rev, i) => (
               <div
                 key={i}
                 className="bg-white p-5 md:p-10 rounded-[1.5rem] md:rounded-[3.5rem] shadow-sm space-y-6 text-left border border-slate-100 flex flex-col justify-between hover:shadow-md transition-all"
@@ -1867,24 +1883,19 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                     ))}
                   </div>
                   <p className="text-[11px] md:text-base font-medium text-slate-600 leading-relaxed italic">
-                    "{tr(rev.text as any) as any}"
+                    "{rev.text}"
                   </p>
                 </div>
                 <div className="flex items-center gap-3 pt-4 border-t border-slate-50">
                   <div className="w-10 h-10 rounded-xl bg-slate-50 border overflow-hidden shrink-0">
-                    <img
-                      src={`https://i.pravatar.cc/100?u=${rev.name}`}
-                      className="w-full h-full object-cover"
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
-                    />
+                    <div className="w-full h-full flex items-center justify-center text-[13px] font-black text-orange-500">{rev.name.charAt(0)}</div>
                   </div>
                   <div className="space-y-0.5">
                     <p className="font-black text-[11px] uppercase tracking-tighter text-slate-950">
-                      {tr(rev.name as any) as any}
+                      {rev.name}
                     </p>
                     <p className="text-[11px] font-black text-orange-500 uppercase tracking-widest">
-                      {rev.role}
+                      {tr("Cliente Cookr")}
                     </p>
                   </div>
                 </div>
@@ -1893,6 +1904,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
           </div>
         </div>
       </section>
+      )}
 
       {/* 7. GALLERY / INSPIRATION */}
       <PremiumInteractiveGallery />
@@ -2165,7 +2177,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
             {[
               {
                 title: "Elite",
-                desc: "Apenas 10% aprovados.",
+                desc: "Chefs verificados um a um.",
                 icon: <ICONS.Award size={16} />,
               },
               {
