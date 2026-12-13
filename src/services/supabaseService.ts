@@ -330,7 +330,19 @@ function mapProfileRowToUser(profile: any, chef?: any): User {
     billing_zip: profile.billing_zip || profile.zip_code || '',
     billing_city: profile.billing_city || profile.cidade || '',
     billing_country: profile.billing_country || 'Portugal',
-    addresses: profile.addresses || [],
+    addresses: (Array.isArray(profile.addresses) && profile.addresses.length > 0)
+      ? profile.addresses
+      : (!isChef && profile.morada
+          ? [{
+              id: `primary-${profile.id}`,
+              label: 'Casa',
+              address: profile.morada,
+              city: profile.cidade || '',
+              zip_code: profile.zip_code || '',
+              isDefault: true,
+              notes: ''
+            }]
+          : []),
     dietary_restrictions: profile.dietary_restrictions || [],
     cuisine_preferences: profile.cuisine_preferences || [],
     favoriteChefIds: profile.favorite_chef_ids || [],
