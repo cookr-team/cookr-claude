@@ -697,211 +697,140 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
     setEditedUser({ ...editedUser, [field]: updated });
   };
 
+  const memberSince = (() => {
+    const raw = (user as any).created_at || (user as any).createdAt;
+    if (!raw) return "";
+    const d = new Date(raw);
+    if (isNaN(d.getTime())) return "";
+    return d.toLocaleDateString(undefined, { month: "short", year: "numeric" });
+  })();
+
+  const profileTabs: { id: typeof activeTab; label: string; icon: React.ReactNode; badge?: number }[] = [
+    { id: "bookings", label: tr("Reservas"), icon: <ICONS.Calendar size={14} /> },
+    { id: "favorites", label: tr("Favoritos"), icon: <ICONS.Heart size={14} />, badge: favorites.length },
+    { id: "moradas", label: tr("Moradas"), icon: <ICONS.MapPin size={14} />, badge: (editedUser.addresses || []).length },
+    { id: "loyalty", label: tr("Pontos"), icon: <ICONS.Zap size={14} /> },
+    ...(GIFT_CARDS_ENABLED ? [{ id: "giftcards" as const, label: tr("Vouchers"), icon: <ICONS.Gift size={14} /> }] : []),
+    { id: "settings", label: tr("Informações"), icon: <ICONS.User size={14} /> },
+    { id: "definicoes", label: tr("Definições"), icon: <ICONS.Settings size={14} /> },
+  ];
+
   return (
     <div className="max-w-4xl mx-auto space-y-6 md:space-y-10 pb-6 pt-2 md:pt-4 px-4 animate-in fade-in duration-700">
       {/* Profile Header */}
-      <header className="bg-white p-6 md:p-8 rounded-3xl border border-slate-100/80 shadow-[0_4px_30px_rgba(0,0,0,0.015)] hover:shadow-[0_4px_40px_rgba(0,0,0,0.03)] transition-all duration-500 flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-8 text-center md:text-left relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-48 h-48 md:w-64 md:h-64 bg-orange-50 rounded-full -mr-24 -mt-24 md:-mr-32 md:-mt-32 blur-3xl opacity-50" />
+      <header className="bg-white rounded-3xl border border-slate-100 shadow-[0_8px_40px_-12px_rgba(15,23,42,0.12)] relative overflow-hidden">
+        <div className="h-24 md:h-28 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 relative overflow-hidden">
+          <div className="absolute -top-16 -right-10 w-56 h-56 rounded-full bg-orange-500/25 blur-3xl" />
+          <div className="absolute -bottom-20 left-10 w-48 h-48 rounded-full bg-amber-400/10 blur-3xl" />
+        </div>
 
-        <div className="relative group shrink-0 z-10">
-          <div
-            onClick={() => !uploading && fileInputRef.current?.click()}
-            className="w-28 h-28 md:w-32 md:h-32 rounded-full bg-slate-50 border border-slate-100/80 shadow-[0_8px_24px_rgba(0,0,0,0.04)] overflow-hidden relative group cursor-pointer"
-          >
-            {editedUser.avatar_url && editedUser.avatar_url !== "" && !avatarError ? (
-              <img
-                src={editedUser.avatar_url}
-                onError={() => setAvatarError(true)}
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                referrerPolicy="no-referrer"
-                alt={tr("Avatar")}
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center font-extrabold text-slate-400 bg-slate-100 text-2xl md:text-3xl">
-                {(editedUser.nome || "U").charAt(0).toUpperCase()}
-              </div>
-            )}
-            <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-              <ICONS.Camera className="text-white" size={20} />
-            </div>
-            {uploading && (
-              <div className="absolute inset-0 bg-white/80 flex items-center justify-center">
-                <ICONS.Clock
-                  className="animate-spin text-orange-500"
-                  size={20}
+        <div className="px-5 md:px-8 pb-5 md:pb-6 -mt-12 md:-mt-14 flex flex-col md:flex-row items-center md:items-end gap-4 md:gap-6 text-center md:text-left">
+          <div className="relative group shrink-0 z-10">
+            <div
+              onClick={() => !uploading && fileInputRef.current?.click()}
+              className="w-24 h-24 md:w-28 md:h-28 rounded-full bg-slate-50 ring-4 ring-white shadow-[0_10px_30px_rgba(0,0,0,0.12)] overflow-hidden relative group cursor-pointer"
+            >
+              {editedUser.avatar_url && editedUser.avatar_url !== "" && !avatarError ? (
+                <img
+                  src={editedUser.avatar_url}
+                  onError={() => setAvatarError(true)}
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                  referrerPolicy="no-referrer"
+                  alt={tr("Avatar")}
                 />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center font-extrabold text-slate-400 bg-slate-100 text-2xl md:text-3xl">
+                  {(editedUser.nome || "U").charAt(0).toUpperCase()}
+                </div>
+              )}
+              <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                <ICONS.Camera className="text-white" size={20} />
               </div>
+              {uploading && (
+                <div className="absolute inset-0 bg-white/80 flex items-center justify-center">
+                  <ICONS.Clock
+                    className="animate-spin text-orange-500"
+                    size={20}
+                  />
+                </div>
+              )}
+            </div>
+            {editedUser.avatar_url && (
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleRemoveAvatar();
+                }}
+                className="absolute -top-1 -right-1 w-8 h-8 bg-white text-red-500 rounded-full flex items-center justify-center shadow-[0_4px_12px_rgba(0,0,0,0.08)] hover:bg-red-50 border border-slate-100 transition-all active:scale-90"
+                title={tr("Remover foto")}
+              >
+                <Trash2 size={13} />
+              </button>
             )}
           </div>
-          {editedUser.avatar_url && (
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                handleRemoveAvatar();
-              }}
-              className="absolute -top-1 -right-1 w-8 h-8 bg-white text-red-500 rounded-full flex items-center justify-center shadow-[0_4px_12px_rgba(0,0,0,0.08)] hover:bg-red-50 border border-slate-100 transition-all active:scale-90"
-              title={tr("Remover foto")}
-            >
-              <Trash2 size={13} />
-            </button>
-          )}
-        </div>
-        <input
-          type="file"
-          ref={fileInputRef}
-          onChange={handleAvatarUpload}
-          className="hidden"
-          accept="image/*"
-        />
+          <input
+            type="file"
+            ref={fileInputRef}
+            onChange={handleAvatarUpload}
+            className="hidden"
+            accept="image/*"
+          />
 
-        <div className="flex-1 space-y-4 md:space-y-4 relative z-10 w-full">
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
-              <span className="px-3 py-1 bg-orange-500/10 text-orange-600 border border-orange-200/50 text-[11px] font-extrabold uppercase rounded-full tracking-wider">
-                {tr("Cliente Premium")}
-              </span>
-              <div className="flex items-center gap-1.5 px-3 py-1 bg-slate-100 text-slate-800 border border-slate-200/50 text-[11px] font-extrabold uppercase rounded-full tracking-wider">
-                <ICONS.Zap size={9} className="text-orange-500 shrink-0" />
-                <span>{user.loyalty_points || 0} {tr("Pontos")}</span>
-              </div>
-            </div>
-            <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight uppercase">
+          <div className="flex-1 min-w-0 space-y-2 md:pb-1">
+            <h1 className="text-2xl md:text-3xl font-black text-slate-950 tracking-tight uppercase leading-tight truncate">
               {editedUser.nome}
             </h1>
-            <p className="text-xs text-slate-400 font-medium">
-              {editedUser.email}
-            </p>
-          </div>
-          <div className="flex bg-slate-100/80 p-1 rounded-xl border border-slate-200/40 w-full md:w-auto overflow-x-auto no-scrollbar gap-1">
-            <button
-              onClick={() => setActiveTab("bookings")}
-              className={`flex-1 md:flex-none px-4 sm:px-5 py-2 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${activeTab === "bookings" ? "bg-white text-slate-950 shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-slate-200/20" : "text-slate-500 hover:text-slate-700"}`}
-            >
-              {tr("Reservas")}
-            </button>
-            <button
-              onClick={() => setActiveTab("favorites")}
-              className={`flex-1 md:flex-none px-4 sm:px-5 py-2 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${activeTab === "favorites" ? "bg-white text-slate-950 shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-slate-200/20" : "text-slate-500 hover:text-slate-700"}`}
-            >
-              {tr("Favoritos")}
-            </button>
-            <button
-              onClick={() => setActiveTab("moradas")}
-              className={`flex-1 md:flex-none px-4 sm:px-5 py-2 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${activeTab === "moradas" ? "bg-white text-slate-950 shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-slate-200/20" : "text-slate-500 hover:text-slate-700"}`}
-            >
-              {tr("Moradas")}
-            </button>
-            <button
-              onClick={() => setActiveTab("loyalty")}
-              className={`flex-1 md:flex-none px-4 sm:px-5 py-2 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${activeTab === "loyalty" ? "bg-white text-slate-950 shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-slate-200/20" : "text-slate-500 hover:text-slate-700"}`}
-            >
-              {tr("Pontos")}
-            </button>
-{GIFT_CARDS_ENABLED && (
-            <button
-              onClick={() => setActiveTab("giftcards")}
-              className={`flex-1 md:flex-none px-4 sm:px-5 py-2 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${activeTab === "giftcards" ? "bg-white text-slate-950 shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-slate-200/20" : "text-slate-500 hover:text-slate-700"}`}
-            >
-              {tr("Vouchers")}
-            </button>
-)}
-            <button
-              onClick={() => setActiveTab("settings")}
-              className={`flex-1 md:flex-none px-4 sm:px-5 py-2 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${activeTab === "settings" ? "bg-white text-slate-950 shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-slate-200/20" : "text-slate-500 hover:text-slate-700"}`}
-            >
-              {tr("Informações")}
-            </button>
-            <button
-              onClick={() => setActiveTab("definicoes")}
-              className={`flex-1 md:flex-none px-4 sm:px-5 py-2 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer ${activeTab === "definicoes" ? "bg-white text-slate-950 shadow-[0_2px_8px_rgba(0,0,0,0.04)] border border-slate-200/20" : "text-slate-500 hover:text-slate-700"}`}
-            >
-              {tr("Definições")}
-            </button>
+            <p className="text-xs text-slate-400 font-medium truncate">{editedUser.email}</p>
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 pt-1">
+              <span className="inline-flex items-center gap-1.5 h-7 px-3 bg-slate-950 text-white text-[11px] font-extrabold uppercase rounded-full tracking-wider">
+                <ICONS.Sparkles size={10} className="text-orange-400 shrink-0 block" />
+                <span className="leading-none">{tr("Cliente Cookr")}</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 h-7 px-3 bg-orange-50 text-orange-600 border border-orange-100 text-[11px] font-extrabold uppercase rounded-full tracking-wider">
+                <ICONS.Zap size={10} className="shrink-0 block" />
+                <span className="leading-none">{user.loyalty_points || 0} {tr("Pontos")}</span>
+              </span>
+              {memberSince && (
+                <span className="inline-flex items-center gap-1.5 h-7 px-3 bg-slate-50 text-slate-500 border border-slate-100 text-[11px] font-bold uppercase rounded-full tracking-wider">
+                  <ICONS.Calendar size={10} className="shrink-0 block" />
+                  <span className="leading-none">{tr("Membro desde")} {memberSince}</span>
+                </span>
+              )}
+            </div>
           </div>
         </div>
+
+        <nav className="border-t border-slate-100 px-3 md:px-5" aria-label={tr("Perfil")}>
+          <div role="tablist" className="flex gap-1.5 overflow-x-auto no-scrollbar snap-x py-2.5">
+            {profileTabs.map((t) => {
+              const active = activeTab === t.id;
+              return (
+                <button
+                  key={t.id}
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveTab(t.id)}
+                  className={`snap-start shrink-0 inline-flex items-center gap-2 h-10 px-4 rounded-xl text-[11px] font-bold uppercase tracking-wider whitespace-nowrap cursor-pointer transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60 ${
+                    active
+                      ? "bg-slate-950 text-white shadow-md shadow-slate-950/15"
+                      : "text-slate-500 hover:bg-slate-50 hover:text-slate-800"
+                  }`}
+                >
+                  <span className={`shrink-0 block ${active ? "text-orange-400" : "text-slate-400"}`}>{t.icon}</span>
+                  <span className="leading-none">{t.label}</span>
+                  {typeof t.badge === "number" && t.badge > 0 && (
+                    <span className={`min-w-5 h-5 px-1.5 rounded-full text-[10px] font-black flex items-center justify-center leading-none ${active ? "bg-orange-500 text-white" : "bg-slate-100 text-slate-500"}`}>
+                      {t.badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </nav>
       </header>
 
       {/* NEW: Client Loyalty Points Progress Widget */}
-      {activeTab === "loyalty" && (
-        <div id="loyalty-points-widget-card" className="bg-gradient-to-r from-orange-500/5 via-amber-500/5 to-white border border-orange-100/60 rounded-3xl p-6 shadow-[0_4px_24px_rgba(249,115,22,0.02)] text-left flex flex-col md:flex-row md:items-center justify-between gap-6 transition-all duration-300 hover:shadow-[0_8px_30px_rgba(249,115,22,0.05)]">
-          <div id="loyalty-widget-main" className="flex items-start gap-4 flex-1">
-            <div id="loyalty-points-icon-ring" className="w-12 h-12 rounded-2xl bg-orange-500 text-white flex items-center justify-center shrink-0 shadow-[0_8px_16px_rgba(249,115,22,0.2)]">
-              <ICONS.Zap size={22} fill="currentColor" />
-            </div>
-            <div id="loyalty-widget-content" className="space-y-1.5 flex-1">
-              <div id="loyalty-widget-meta" className="flex items-center gap-2 flex-wrap">
-                <span id="loyalty-badge-label" className="text-[11px] font-black uppercase tracking-wider text-orange-600 bg-orange-100/50 px-2.5 py-0.5 rounded-full border border-orange-200/30">
-                  {tr("Fidelidade Cookr")}
-                </span>
-                <span id="loyalty-meta-divider" className="text-slate-300 text-xs font-semibold">•</span>
-                <span id="loyalty-meta-balance" className="text-xs font-bold text-slate-700">
-                  {tr("Saldo atual:")} <span id="loyalty-points-span" className="text-orange-600 font-extrabold">{user.loyalty_points || 0} {tr("Pts")}</span>
-                </span>
-              </div>
-              
-              {/* Dynamic tier calculation and progress bar */}
-              {(() => {
-                const currentPoints = user.loyalty_points || 0;
-                const LOYALTY_TIERS = [
-                  { name: "Bronze", targetPoints: 100, label: "Próximo nível: Silver (100 pts)" },
-                  { name: "Silver", targetPoints: 250, label: "Próximo nível: VIP Gold (250 pts)" },
-                  { name: "Gold", targetPoints: 500, label: "Próximo nível: VIP Gold Plus (500 pts)" },
-                  { name: "Platinum VIP", targetPoints: 1000, label: "Nível VIP Máximo (1000 pts)" }
-                ];
-                
-                // Find first target points that is greater than current points
-                const targetTier = LOYALTY_TIERS.find(t => currentPoints < t.targetPoints) || LOYALTY_TIERS[LOYALTY_TIERS.length - 1];
-                const isMaxPoints = currentPoints >= targetTier.targetPoints;
-                
-                const percent = isMaxPoints ? 100 : Math.min(100, (currentPoints / targetTier.targetPoints) * 100);
-                const pointsNeeded = targetTier.targetPoints - currentPoints;
-                
-                return (
-                  <div id="loyalty-bar-container" className="space-y-2">
-                    <div id="loyalty-bar-labels" className="flex items-baseline justify-between text-xs font-bold text-slate-800">
-                      <span id="loyalty-points-needed-text" className="text-slate-900 font-black tracking-tight text-xs uppercase italic">
-                        {isMaxPoints ? tr("Nível de Elite Alcançado!") : `Faltam ${pointsNeeded} pontos para o próximo nível (${targetTier.name})`}
-                      </span>
-                      <span id="loyalty-percentage-text" className="text-orange-600 text-xs font-extrabold">{Math.round(percent)}%</span>
-                    </div>
-                    
-                    {/* Progress bar */}
-                    <div id="loyalty-progress-track" className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/30">
-                      <div 
-                        id="loyalty-progress-fill" 
-                        className="h-full bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 transition-all duration-1000 shadow-[0_0_8px_rgba(249,115,22,0.3)]"
-                        style={{ width: `${percent}%` }}
-                      />
-                    </div>
-                    
-                    <p id="loyalty-incentive-text" className="text-[11px] text-slate-400 font-medium">
-                      {isMaxPoints 
-                        ? tr("Parabéns! Desbloqueou todas as vantagens do clube de fidelidade Cookr.") 
-                        : `Atingir os ${targetTier.targetPoints} pontos garante descontos automáticos e experiências gastronómicas premium.`}
-                    </p>
-                  </div>
-                );
-              })()}
-            </div>
-          </div>
-          
-          {/* Quick info actions */}
-          <div id="loyalty-widget-actions" className="flex md:flex-col gap-2 w-full md:w-auto shrink-0 border-t md:border-t-0 md:border-l border-slate-100 pt-4 md:pt-0 md:pl-6">
-            <button
-              id="loyalty-rewards-btn"
-              type="button"
-              onClick={() => setActiveTab("loyalty")}
-              className="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-slate-950 hover:bg-slate-900 active:scale-95 text-white text-[11px] font-black uppercase tracking-wider rounded-xl transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.1)] hover:shadow-[0_6px_20px_rgba(0,0,0,0.15)] cursor-pointer"
-            >
-              <ICONS.Gift size={13} />
-              {tr("Ver Recompensas")}
-            </button>
-          </div>
-        </div>
-      )}
-
-
-
       {activeTab === "bookings" && (
         <div className="space-y-6 animate-in fade-in">
           <div className="flex items-center justify-between px-2">
@@ -2071,7 +2000,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                   <div className="flex items-center justify-center md:justify-start gap-2 mt-3">
                     <span className="px-3 py-1 bg-slate-950 text-[#d4af37] border border-[#d4af37]/20 text-[11px] font-black uppercase rounded-full tracking-[0.2em] shadow-sm flex items-center gap-1.5">
                       <ICONS.Sparkles size={9} className="text-[#d4af37]" />
-                      {tr("Cliente Premium")}
+                      {tr("Cliente Cookr")}
                     </span>
                     <span className="px-3 py-1 bg-gradient-to-r from-orange-50 to-amber-50 text-orange-600 border border-orange-100/30 text-[11px] font-black uppercase rounded-full tracking-[0.15em] flex items-center gap-1 shadow-sm">
                       <ICONS.Zap size={10} className="text-orange-500" />
