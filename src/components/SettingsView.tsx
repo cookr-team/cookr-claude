@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { User, UserRole } from "../types";
 import { useLanguage } from "../contexts/LanguageContext";
-import { supabaseService } from "../services/supabaseService";
+import { supabaseService, signOutAndClearLocalData } from "../services/supabaseService";
 import { pushNotificationService } from "../services/pushNotificationService";
 import { motion, AnimatePresence } from "motion/react";
 import { 
@@ -314,11 +314,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   // 5. Sign Out
   const handleSignOut = async () => {
     try {
-      await supabaseService.signOut();
-      window.location.reload();
-    } catch {
-      window.location.href = "/";
+      await signOutAndClearLocalData();
+    } catch (e) {
+      console.warn("[Settings] signOut note:", e);
     }
+    window.location.href = "/";
   };
 
   return (
