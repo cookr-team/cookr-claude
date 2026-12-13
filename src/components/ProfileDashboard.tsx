@@ -776,7 +776,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
             accept="image/*"
           />
 
-          <div className="flex-1 min-w-0 space-y-2 md:pb-1">
+          <div className="flex-1 min-w-0 space-y-2 md:pt-14 md:pb-1">
             <h1 className="text-2xl md:text-3xl font-black text-slate-950 tracking-tight uppercase leading-tight truncate">
               {editedUser.nome}
             </h1>
