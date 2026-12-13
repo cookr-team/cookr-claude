@@ -1078,17 +1078,18 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                           ? new Date(selectedDate + "T12:00:00").toLocaleDateString(trLocale(), { day: "2-digit", month: "short", year: "numeric" })
                           : tr("Qualquer data")}
                       </span>
-                      <input
-                        type="date"
-                        min={today}
-                        max={maxDate}
-                        value={selectedDate || ""}
-                        onChange={(e) => onDateChange(e.target.value || null)}
-                        aria-label={t("date")}
-                        className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                      />
                     </div>
                   </div>
+                  <input
+                    type="date"
+                    min={today}
+                    max={maxDate}
+                    value={selectedDate || ""}
+                    onChange={(e) => onDateChange(e.target.value || null)}
+                    onClick={(e) => { try { (e.currentTarget as any).showPicker?.(); } catch (_) {} }}
+                    aria-label={t("date")}
+                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10 appearance-none"
+                  />
                 </div>
 
                 {/* 3. Seletor Hora */}
