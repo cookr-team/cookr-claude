@@ -215,19 +215,19 @@ const LandingPage: React.FC<LandingPageProps> = ({
             {[
               {
                 icon: ICONS.ChefHat,
-                value: "+150",
-                label: tx("chefs_cert"),
+                value: tr("Verificados"),
+                label: "Cada chef é avaliado um a um",
               },
               {
                 icon: ICONS.Utensils,
-                value: "+2.4k",
-                label: tx("eventos_realiz"),
+                value: tr("Sem cozinha"),
+                label: "O chef traz tudo e deixa limpo",
               },
-              { icon: ICONS.Star, value: "4.95", label: tx("rating_med") },
+              { icon: ICONS.Star, value: tr("Sem surpresas"), label: "Preço fechado antes de reservar" },
               {
                 icon: ICONS.ShieldCheck,
-                value: "100%",
-                label: tx("seguranca_tot"),
+                value: tr("HACCP"),
+                label: "Regras de segurança alimentar",
               },
             ].map((stat, i) => (
               <div key={i} className="text-center space-y-3 md:space-y-4">
@@ -235,7 +235,7 @@ const LandingPage: React.FC<LandingPageProps> = ({
                   <stat.icon size={20} className="md:w-5 md:h-5" />
                 </div>
                 <div className="space-y-1 md:space-y-2">
-                  <p className="text-2xl md:text-4xl font-black text-white tracking-tighter leading-none">
+                  <p className="text-base md:text-2xl font-black text-white tracking-tight leading-tight uppercase">
                     {stat.value}
                   </p>
                   <p className="text-[11px] md:text-[11px] font-black text-slate-600 uppercase tracking-[0.2em] md:tracking-[0.3em]">

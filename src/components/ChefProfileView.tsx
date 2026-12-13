@@ -18,6 +18,7 @@ import { formatPostalCode } from "../utils/formatters";
 import { toLocalDateStr } from "../lib/dateUtils";
 
 import { GIFT_CARDS_ENABLED } from "../config/features";
+import { menuUnitPrice, isWeekendDate } from "../../shared/pricing";
 import { tr, trLocale } from "../lib/tr";
 export interface WineOption {
   id: string;
@@ -728,15 +729,21 @@ const ChefProfileView: React.FC<ChefProfileViewProps> = ({
 
   if (!chef) return null;
 
+  const unitPrice = selectedMenu
+    ? menuUnitPrice(selectedMenu.preco, (selectedMenu as any).dynamic_pricing, selectedDate, numPessoas)
+    : 0;
+  const unitPriceDelta = selectedMenu ? Math.round((unitPrice - selectedMenu.preco) * 100) / 100 : 0;
+
   const handleBooking = async () => {
     if (!currentUser) {
       onNotify?.(tr("Por favor, faça login para reservar."), "error");
       return;
     }
-    if (!selectedMenu || !selectedDate || !selectedTime || !morada) {
-      onNotify?.(tr("Por favor, preencha todos os campos."), "error");
-      return;
-    }
+    if (!selectedMenu) { onNotify?.(tr("Escolhe um menu para continuar."), "error"); return; }
+    if (!selectedDate) { onNotify?.(tr("Escolhe a data do serviço."), "error"); return; }
+    if (!selectedTime) { onNotify?.(tr("Escolhe a hora do serviço."), "error"); return; }
+    if (!morada) { onNotify?.(tr("Indica a morada onde o chef vai cozinhar."), "error"); return; }
+    if (numPessoas < 1 || numPessoas > 50) { onNotify?.(tr("O número de pessoas tem de estar entre 1 e 50."), "error"); return; }
 
     setIsBooking(true);
     try {
@@ -745,7 +752,7 @@ const ChefProfileView: React.FC<ChefProfileViewProps> = ({
       
       const activeWine = translatedWineOptions.find(w => w.id === selectedWineId) || translatedWineOptions[2];
       const winePricePerPerson = addWinePairing ? activeWine.price : 0;
-      const totalMenuAndWine = (selectedMenu.preco + winePricePerPerson) * numPessoas;
+      const totalMenuAndWine = (unitPrice + winePricePerPerson) * numPessoas;
       
       const totalWithFee = totalMenuAndWine * (1 + feeRate);
       
@@ -1441,10 +1448,11 @@ const ChefProfileView: React.FC<ChefProfileViewProps> = ({
                       <input
                         type="number"
                         min="1"
+                        max="50"
                         className="w-full h-10 bg-white/5 border border-white/10 rounded-lg text-white font-semibold text-xs outline-none focus:border-orange-500 focus:bg-white/10 transition-all px-4"
                         value={numPessoas}
                         onChange={(e) =>
-                          setNumPessoas(parseInt(e.target.value) || 1)
+                          setNumPessoas(Math.min(50, Math.max(1, parseInt(e.target.value) || 1)))
                         }
                       />
                       <ICONS.Users
@@ -1720,8 +1728,15 @@ const ChefProfileView: React.FC<ChefProfileViewProps> = ({
                       {tr("Preço Base")}
                     </p>
                     <p className="text-[11px] font-bold text-white/60">
-                      {formatPrice(selectedMenu.preco)}/pax
+                      {formatPrice(unitPrice)}/pax
                     </p>
+                    {unitPriceDelta !== 0 && (
+                      <p className={`text-[11px] font-bold ${unitPriceDelta > 0 ? "text-amber-400" : "text-emerald-400"}`}>
+                        {unitPriceDelta > 0
+                          ? tr("Inclui sobretaxa de fim de semana")
+                          : tr("Inclui desconto de grupo")}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -1761,7 +1776,7 @@ const ChefProfileView: React.FC<ChefProfileViewProps> = ({
                     <span className="text-[11px] font-bold text-orange-400">
                       {(() => {
                         const activeWine = translatedWineOptions.find(w => w.id === selectedWineId) || translatedWineOptions[2];
-                        const base = (selectedMenu.preco + (addWinePairing ? activeWine.price : 0)) * numPessoas;
+                        const base = (unitPrice + (addWinePairing ? activeWine.price : 0)) * numPessoas;
                         const tip = tipPercentage === "custom"
                           ? (parseFloat(customTipValue) || 0)
                           : (base * (tipPercentage / 100));
@@ -1878,7 +1893,7 @@ const ChefProfileView: React.FC<ChefProfileViewProps> = ({
                     <span className="text-2xl md:text-3xl font-extrabold text-white tracking-tight leading-none">
                       {(() => {
                         const activeWine = translatedWineOptions.find(w => w.id === selectedWineId) || translatedWineOptions[2];
-                        const basePrice = (selectedMenu.preco + (addWinePairing ? activeWine.price : 0)) * numPessoas;
+                        const basePrice = (unitPrice + (addWinePairing ? activeWine.price : 0)) * numPessoas;
                         const feeRate = (currentUser?.loyalty_points || 0) >= 500 ? 1.05 : 1.1;
                         const totalWithFee = basePrice * feeRate;
                         const calculatedTip = tipPercentage === "custom"

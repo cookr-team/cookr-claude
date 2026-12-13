@@ -14,6 +14,7 @@
 import express from "express";
 import crypto from "crypto";
 import Stripe from "stripe";
+import { menuUnitPrice } from "../shared/pricing";
 
 type Req = express.Request & { user?: any; accessToken?: string };
 
@@ -65,7 +66,7 @@ async function loadBooking(deps: StripeDeps, req: Req, bookingId: string) {
 async function computeQuote(admin: any, b: any) {
   const { data: menu } = await admin
     .from("menus")
-    .select("preco")
+    .select("preco, dynamic_pricing")
     .eq("cook_id", b.cook_id)
     .eq("nome", b.menu_selected)
     .limit(1)
@@ -76,7 +77,8 @@ async function computeQuote(admin: any, b: any) {
   const winePerPerson = Number(b.wine_pairing?.preco_por_pessoa || 0);
   if (!ALLOWED_WINE_PRICES.includes(winePerPerson)) throw new Error("Harmonização de vinho inválida.");
 
-  const baseCents = toCents((Number(menu.preco) + winePerPerson) * guests);
+  const unitPrice = menuUnitPrice(Number(menu.preco), (menu as any).dynamic_pricing, b.data, guests);
+  const baseCents = toCents((unitPrice + winePerPerson) * guests);
   const { data: client } = await admin.from("profiles").select("loyalty_points").eq("id", b.client_id).maybeSingle();
   const feeRate = (client?.loyalty_points || 0) >= VIP_POINTS ? FEE_VIP : FEE_STANDARD;
   const feeCents = Math.round(baseCents * feeRate);
