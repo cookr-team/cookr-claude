@@ -2576,6 +2576,7 @@ const App: React.FC = () => {
         allMenusList={allMenus}
         collections={COOKR_COLLECTIONS}
         isLoading={isDataLoading}
+        reviews={reviews}
       />
     );
   };

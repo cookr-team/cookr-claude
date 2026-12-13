@@ -203,7 +203,7 @@ const Layout: React.FC<LayoutProps> = ({
   }, [isModalOpen]);
 
   return (
-    <div className="min-h-dvh bg-white flex flex-col md:flex-row w-full max-w-full overflow-x-hidden">
+    <div className="min-h-dvh bg-white flex flex-col md:flex-row w-full max-w-full overflow-x-clip">
       {/* Sidebar - Desktop & Tablet */}
       {user && (
         <aside className="hidden md:flex w-20 lg:w-72 bg-slate-950 border-r border-white/5 flex-col sticky top-0 h-dvh z-40 shrink-0 overflow-y-auto overflow-x-hidden select-none transition-all duration-200">
@@ -287,8 +287,9 @@ const Layout: React.FC<LayoutProps> = ({
             <div className="w-full">
               {/* Expanded on Large screens */}
               <div className="hidden lg:flex px-3 py-2 items-center justify-between bg-white/[0.02] border border-white/5 rounded-xl">
-                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider truncate mr-2">
-                  {t("select_language")}
+                <span className="flex items-center gap-1.5 text-[11px] font-bold text-slate-400 uppercase tracking-wider mr-2">
+                  <ICONS.Globe size={12} className="shrink-0" />
+                  {tr("Idioma")}
                 </span>
                 <div className="flex items-center gap-1 shrink-0">
                   {(["pt", "en", "fr", "es"] as const).map((lang) => (

@@ -110,7 +110,6 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [avatarError, setAvatarError] = useState(false);
   const [showPointsInfoModal, setShowPointsInfoModal] = useState(false);
-  const [isImporting, setIsImporting] = useState(false);
 
   const [selectedGiftExperience, setSelectedGiftExperience] = useState<any | null>(null);
   const [giftRecipientName, setGiftRecipientName] = useState("");
@@ -159,34 +158,19 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
     }
   };
 
-  const handleImportDemoBookings = async () => {
-    if (!user) return;
-    setIsImporting(true);
-    try {
-      const success = await supabaseService.importDemoBookingsForNewClient(user.id, user.nome);
-      if (success) {
-        if (onRefresh) onRefresh();
-        if (onNotify) {
-          onNotify(tr("Reservas de demonstração sincronizadas com sucesso!"), "success");
-        } else {
-          alert(tr("As suas reservas de demonstração foram sincronizadas com sucesso à sua nova conta Cookr!"));
-        }
-      } else {
-        if (onNotify) {
-          onNotify(tr("Nenhuma nova reserva encontrada para sincronizar."), "info");
-        } else {
-          alert(tr("Não encontrámos novas reservas de demonstração para sincronizar (ou estas já foram todas associadas)."));
-        }
-      }
-    } catch (err) {
-      console.error(err);
-      if (onNotify) {
-        onNotify(tr("Ocorreu um erro ao sincronizar as reservas."), "error");
-      } else {
-        alert(tr("Ocorreu um erro ao sincronizar as reservas."));
-      }
-    } finally {
-      setIsImporting(false);
+  const bookingStatusLabel = (st: string) => {
+    switch (st) {
+      case BookingStatus.PENDING: return tr("Pendente");
+      case BookingStatus.ACCEPTED: return tr("Confirmada");
+      case BookingStatus.IN_PROGRESS: return tr("Em curso");
+      case BookingStatus.COMPLETED: return tr("Concluída");
+      case BookingStatus.CANCELLED: return tr("Cancelada");
+      case BookingStatus.CANCELLED_PARTIAL_REFUND: return tr("Cancelada (reembolso parcial)");
+      case BookingStatus.REJECTED: return tr("Recusada");
+      case BookingStatus.RESCHEDULE_REQUESTED: return tr("Reagendamento pedido");
+      case BookingStatus.QUOTE_REQUESTED: return tr("Orçamento pedido");
+      case BookingStatus.EXPIRED: return tr("Expirada");
+      default: return st;
     }
   };
 
@@ -755,18 +739,18 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                 </div>
               )}
             </div>
-            {editedUser.avatar_url && (
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleRemoveAvatar();
-                }}
-                className="absolute -top-1 -right-1 w-8 h-8 bg-white text-red-500 rounded-full flex items-center justify-center shadow-[0_4px_12px_rgba(0,0,0,0.08)] hover:bg-red-50 border border-slate-100 transition-all active:scale-90"
-                title={tr("Remover foto")}
-              >
-                <Trash2 size={13} />
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                if (!uploading) fileInputRef.current?.click();
+              }}
+              className="absolute bottom-0.5 right-0.5 w-8 h-8 bg-slate-950 text-white rounded-full flex items-center justify-center ring-4 ring-white shadow-md hover:bg-orange-500 transition-colors active:scale-90"
+              title={tr("Alterar foto")}
+              aria-label={tr("Alterar foto")}
+            >
+              <ICONS.Camera size={13} />
+            </button>
           </div>
           <input
             type="file"
@@ -843,6 +827,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
           </div>
 
           {/* Elegant Filter Panel */}
+          {(bookings || []).length > 0 && (
           <div className="bg-slate-50 border border-slate-200/50 rounded-2xl p-4 md:p-5 space-y-4 text-left">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               {/* Type Filter */}
@@ -927,6 +912,8 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
             )}
           </div>
 
+          )}
+
           <div className="grid grid-cols-1 gap-4">
             {filteredBookingsList.length > 0 ? (
               filteredBookingsList.map((b) => (
@@ -946,7 +933,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                               : "bg-orange-500"
                         }`}
                       >
-                        {b.status}
+                        {bookingStatusLabel(b.status)}
                       </span>
                       <div className="flex items-center gap-1 text-slate-400">
                         <ICONS.Calendar size={11} className="text-slate-400 shrink-0" />
@@ -1016,24 +1003,36 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                 </div>
               ))
             ) : (
-              <div className="py-16 text-center bg-slate-50/50 rounded-2xl border border-slate-100/80 flex flex-col items-center justify-center gap-4 px-6 max-w-sm mx-auto">
-                <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-slate-300 border border-slate-100 shadow-sm">
-                  <ICONS.Calendar size={20} className="text-slate-400" />
+              <div className="py-14 text-center bg-white rounded-3xl border border-slate-100 shadow-[0_8px_30px_-12px_rgba(15,23,42,0.08)] flex flex-col items-center justify-center gap-4 px-6">
+                <div className="w-14 h-14 bg-orange-50 rounded-2xl flex items-center justify-center text-orange-500">
+                  <ICONS.Calendar size={22} />
                 </div>
-                <div className="space-y-1">
-                  <h4 className="text-xs font-bold text-slate-800 uppercase tracking-widest">{tr("Sem Registos")}</h4>
-                  <p className="text-[11px] text-slate-400 font-medium pb-2">
-                    {tr("Nenhum pedido encontrado no histórico para os filtros selecionados.")}
+                <div className="space-y-1.5 max-w-sm">
+                  <h4 className="text-sm font-black text-slate-950 uppercase tracking-tight">
+                    {(bookings || []).length === 0 ? tr("Ainda não fizeste nenhuma reserva") : tr("Sem resultados para estes filtros")}
+                  </h4>
+                  <p className="text-xs text-slate-500 leading-relaxed">
+                    {(bookings || []).length === 0
+                      ? tr("Escolhe um chef, o menu e a data. Tudo o que reservares aparece aqui, com o estado e o recibo.")
+                      : tr("Experimenta outro período ou categoria.")}
                   </p>
-                  <button
-                    onClick={handleImportDemoBookings}
-                    disabled={isImporting}
-                    className="mt-3 inline-flex items-center gap-2 h-10 px-5 bg-orange-500 hover:bg-orange-600 disabled:bg-orange-300 text-white rounded-xl font-extrabold text-[11px] uppercase tracking-wider transition-all shadow-md shadow-orange-500/10 active:scale-95 cursor-pointer"
-                  >
-                    <RefreshCw size={12} className={isImporting ? "animate-spin" : ""} />
-                    {isImporting ? tr("Sincronizando...") : tr("Sincronizar reservas demo")}
-                  </button>
                 </div>
+                {(bookings || []).length === 0 ? (
+                  <button
+                    onClick={() => onNavigate("home")}
+                    className="h-11 px-6 bg-slate-950 hover:bg-orange-500 text-white rounded-xl font-black text-[11px] uppercase tracking-wider transition-colors inline-flex items-center gap-2"
+                  >
+                    <ICONS.Search size={13} />
+                    {tr("Explorar chefs")}
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => { setFilterType("all"); setFilterPeriod("all"); setFilterStartDate(""); setFilterEndDate(""); }}
+                    className="h-11 px-6 border border-slate-200 text-slate-700 hover:border-orange-300 hover:text-orange-600 rounded-xl font-black text-[11px] uppercase tracking-wider transition-colors"
+                  >
+                    {tr("Limpar filtros")}
+                  </button>
+                )}
               </div>
             )}
           </div>
@@ -1551,8 +1550,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                     <span className="text-orange-500">{tr("Pts.")}</span>
                   </h3>
                   <p className="text-xs md:text-sm font-medium text-slate-400 italic">
-                    {tr("Equivalente a")}{" "}
-                    {formatPrice((user.loyalty_points || 0) * 0.01)} {tr("em descontos.")}
+                    {tr("Ganhas 1 ponto por cada 1 € em reservas concluídas.")}
                   </p>
                 </div>
               </div>
@@ -1654,7 +1652,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
           {/* Perks Section */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div
-              className={`p-6 rounded-[2rem] border transition-all ${(user.loyalty_points || 0) >= 500 ? "bg-emerald-50 border-emerald-100" : "bg-white border-slate-100 opacity-60"}`}
+              className={`p-6 rounded-[2rem] border transition-all ${(user.loyalty_points || 0) >= 500 ? "bg-emerald-50 border-emerald-100" : "bg-white border-slate-100"}`}
             >
               <div className="flex items-center gap-4 mb-4">
                 <div
@@ -1672,30 +1670,32 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                 </div>
               </div>
               <p className="text-[11px] text-slate-600 font-medium italic leading-relaxed">
-                {tr("Como membro VIP GOLD, usufruis de taxas de serviço reduzidas em todas as tuas reservas.")}
+                {(user.loyalty_points || 0) >= 500
+                  ? tr("Benefício ativo: pagas 5% de taxa de serviço em vez de 10% em todas as reservas.")
+                  : tr("Aos 500 pontos, a taxa de serviço desce de 10% para 5% em todas as reservas. Faltam {v0} pontos.", { v0: String(500 - (user.loyalty_points || 0)) })}
               </p>
             </div>
 
             <div
-              className={`p-6 rounded-[2rem] border transition-all ${(user.loyalty_points || 0) >= 500 ? "bg-blue-50 border-blue-100" : "bg-white border-slate-100 opacity-60"}`}
+              className="p-6 rounded-[2rem] border transition-all bg-blue-50 border-blue-100"
             >
               <div className="flex items-center gap-4 mb-4">
                 <div
-                  className={`w-12 h-12 rounded-2xl flex items-center justify-center ${(user.loyalty_points || 0) >= 500 ? "bg-blue-500 text-white" : "bg-slate-100 text-slate-400"}`}
+                  className="w-12 h-12 rounded-2xl flex items-center justify-center bg-blue-500 text-white"
                 >
-                  <ICONS.ChefHat size={24} />
+                  <ICONS.Zap size={24} />
                 </div>
                 <div>
                   <h4 className="text-sm font-black uppercase italic tracking-tight">
-                    {tr("Acesso Prioritário")}
+                    {tr("Pontos automáticos")}
                   </h4>
                   <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">
-                    {tr("Benefício VIP GOLD")}
+                    {tr("Para todos os clientes")}
                   </p>
                 </div>
               </div>
               <p className="text-[11px] text-slate-600 font-medium italic leading-relaxed">
-                {tr("Acesso exclusivo e antecipado a menus sazonais de Chefs Michelin e eventos gastronómicos de elite.")}
+                {tr("Os pontos entram sozinhos quando o chef valida o PIN no fim do serviço. Não precisas de fazer nada.")}
               </p>
             </div>
           </div>
