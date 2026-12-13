@@ -3051,35 +3051,6 @@ export const supabaseService = {
   // DADOS DE DEMONSTRAÇÃO E SEEDING
   // ===========================================================================
 
-  importDemoBookingsForNewClient: async (newClientId: string, newClientName: string): Promise<boolean> => {
-    if (!newClientId || !isValidUUID(newClientId)) return false;
-    try {
-      const demoBookings = [
-        {
-          id: crypto.randomUUID(),
-          cook_id: '22222222-2222-2222-2222-222222222222',
-          client_id: newClientId,
-          client_name: newClientName,
-          cook_name: 'Chef Maria Santos',
-          menu_selected: 'Menu Degustação Atlântico',
-          menu_type: 'experience',
-          data: '2026-10-15',
-          hora: '20:00',
-          num_pessoas: 4,
-          morada: 'Rua do Alecrim, 12, Lisboa',
-          valor_total: 340.0,
-          status: BookingStatus.ACCEPTED,
-          service_pin: '4821',
-        },
-      ];
-
-      await supabase.from('bookings').insert(demoBookings);
-      return true;
-    } catch (e) {
-      console.warn('[Supabase] importDemoBookingsForNewClient note:', e);
-      return false;
-    }
-  },
 
   importDemoDataForNewChef: async (newCookId: string, newCookName: string): Promise<boolean> => {
     if (!newCookId || !isValidUUID(newCookId)) return false;
