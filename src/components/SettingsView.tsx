@@ -363,17 +363,17 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         {/* ================================================================= */}
         {/* 1. DADOS PESSOAIS / CONTA */}
         {/* ================================================================= */}
-        <section className="bg-white p-5 sm:p-7 md:p-8 rounded-2xl border border-slate-200/80 shadow-xs space-y-6">
+        <section className="bg-white p-5 sm:p-6 md:p-7 rounded-3xl border border-slate-100 shadow-[0_8px_30px_-16px_rgba(15,23,42,0.12)] space-y-6">
           <div className="flex items-center justify-between gap-4 border-b border-slate-100 pb-4">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 bg-orange-50 text-orange-600 rounded-xl flex items-center justify-center border border-orange-100">
+              <div className="w-9 h-9 shrink-0 bg-slate-950 text-white rounded-xl flex items-center justify-center [&>svg]:block">
                 <UserIcon size={18} />
               </div>
               <div>
-                <h2 className="text-sm font-black uppercase tracking-wider text-slate-900">
+                <h2 className="text-[13px] font-black uppercase tracking-wide text-slate-950 leading-none">
                   {t("settings.personal_section")}
                 </h2>
-                <p className="text-[11px] text-slate-500 font-normal">
+                <p className="text-xs text-slate-500 leading-snug mt-1.5">
                   {t("settings.personal_desc")}
                 </p>
               </div>
@@ -476,16 +476,16 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         {/* ================================================================= */}
         {/* 2. DADOS DE FATURAÇÃO */}
         {/* ================================================================= */}
-        <section className="bg-white p-5 sm:p-7 md:p-8 rounded-2xl border border-slate-200/80 shadow-xs space-y-6">
+        <section className="bg-white p-5 sm:p-6 md:p-7 rounded-3xl border border-slate-100 shadow-[0_8px_30px_-16px_rgba(15,23,42,0.12)] space-y-6">
           <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
-            <div className="w-9 h-9 bg-orange-50 text-orange-600 rounded-xl flex items-center justify-center border border-orange-100">
+            <div className="w-9 h-9 shrink-0 bg-slate-950 text-white rounded-xl flex items-center justify-center [&>svg]:block">
               <FileText size={18} />
             </div>
             <div>
-              <h2 className="text-sm font-black uppercase tracking-wider text-slate-900">
+              <h2 className="text-[13px] font-black uppercase tracking-wide text-slate-950 leading-none">
                 {t("settings.billing_section")}
               </h2>
-              <p className="text-[11px] text-slate-500 font-normal">
+              <p className="text-xs text-slate-500 leading-snug mt-1.5">
                 {t("settings.billing_desc")}
               </p>
             </div>
@@ -624,16 +624,16 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
         {/* 3. PREFERÊNCIAS DE NOTIFICAÇÕES */}
         {/* ================================================================= */}
-        <section className="bg-white p-5 sm:p-7 md:p-8 rounded-2xl border border-slate-200/80 shadow-xs space-y-6">
+        <section className="bg-white p-5 sm:p-6 md:p-7 rounded-3xl border border-slate-100 shadow-[0_8px_30px_-16px_rgba(15,23,42,0.12)] space-y-6">
           <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
-            <div className="w-9 h-9 bg-orange-50 text-orange-600 rounded-xl flex items-center justify-center border border-orange-100">
+            <div className="w-9 h-9 shrink-0 bg-slate-950 text-white rounded-xl flex items-center justify-center [&>svg]:block">
               <Bell size={18} />
             </div>
             <div>
-              <h2 className="text-sm font-black uppercase tracking-wider text-slate-900">
+              <h2 className="text-[13px] font-black uppercase tracking-wide text-slate-950 leading-none">
                 {t("settings.notifications_section")}
               </h2>
-              <p className="text-[11px] text-slate-500 font-normal">
+              <p className="text-xs text-slate-500 leading-snug mt-1.5">
                 {t("settings.notifications_desc")}
               </p>
             </div>
@@ -827,16 +827,16 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         {/* ================================================================= */}
         {/* 4. PRIVACIDADE E SEGURANÇA */}
         {/* ================================================================= */}
-        <section className="bg-white p-5 sm:p-7 md:p-8 rounded-2xl border border-slate-200/80 shadow-xs space-y-6">
+        <section className="bg-white p-5 sm:p-6 md:p-7 rounded-3xl border border-slate-100 shadow-[0_8px_30px_-16px_rgba(15,23,42,0.12)] space-y-6">
           <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
-            <div className="w-9 h-9 bg-orange-50 text-orange-600 rounded-xl flex items-center justify-center border border-orange-100">
+            <div className="w-9 h-9 shrink-0 bg-slate-950 text-white rounded-xl flex items-center justify-center [&>svg]:block">
               <Lock size={18} />
             </div>
             <div>
-              <h2 className="text-sm font-black uppercase tracking-wider text-slate-900">
+              <h2 className="text-[13px] font-black uppercase tracking-wide text-slate-950 leading-none">
                 Privacidade &amp; Segurança
               </h2>
-              <p className="text-[11px] text-slate-500 font-normal">
+              <p className="text-xs text-slate-500 leading-snug mt-1.5">
                 {tr("Proteção de credenciais, sessão de utilizador e conformidade com o RGPD")}
               </p>
             </div>

@@ -1917,5 +1917,16 @@
 "Notas sobre a cozinha": "Kitchen notes",
 "Equipamento, acessos e tudo o que o chef deve saber à chegada.": "Equipment, access and anything the chef should know on arrival.",
 "Ex.: forno a gás, placa de indução de 4 zonas, elevador até ao 3.º andar, estacionamento à porta.": "E.g.: gas oven, 4-zone induction hob, lift to the 3rd floor, parking at the door.",
-"Alergia a Frutos Secos": "Nut allergy"
+"Alergia a Frutos Secos": "Nut allergy",
+"Tudo o que reservaste, com o estado e o recibo de cada serviço.": "Everything you've booked, with the status and receipt for each service.",
+"reserva": "booking",
+"reservas": "bookings",
+"Os chefs que guardaste para reservares mais depressa.": "The chefs you saved to book faster.",
+"chef": "chef",
+"chefs": "chefs",
+"Onde o chef vai cozinhar. Podes ter várias e escolher a principal.": "Where the chef will cook. You can have several and pick the main one.",
+"Nova morada": "New address",
+"Ganhas pontos em cada serviço concluído e descem a taxa de serviço.": "You earn points on every completed service, which lowers the service fee.",
+"pontos": "points",
+"Conta, notificações, faturação, privacidade e segurança.": "Account, notifications, billing, privacy and security."
 }

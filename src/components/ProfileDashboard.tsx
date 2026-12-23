@@ -71,11 +71,36 @@ export const PanelCard: React.FC<{
         <h4 className="text-[13px] font-black uppercase tracking-wide text-slate-950 leading-none">{title}</h4>
         {subtitle && <p className="text-xs text-slate-500 leading-snug mt-1.5">{subtitle}</p>}
       </div>
-      {action}
+      {action && <div className="shrink-0">{action}</div>}
     </header>
     <div className="px-5 md:px-6 pb-5 md:pb-6">{children}</div>
   </section>
 );
+
+export const TabHeading: React.FC<{
+  title: string;
+  subtitle?: string;
+  action?: React.ReactNode;
+}> = ({ title, subtitle, action }) => (
+  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <div className="space-y-1.5 min-w-0">
+      <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tight text-slate-950 leading-none">
+        {title}
+      </h3>
+      {subtitle && <p className="text-sm text-slate-500 leading-snug">{subtitle}</p>}
+    </div>
+    {action && <div className="shrink-0 flex items-center gap-3">{action}</div>}
+  </div>
+);
+
+export const CountChip: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <span className="inline-flex items-center h-7 px-3 rounded-lg bg-slate-50 border border-slate-100 text-[11px] font-bold uppercase tracking-wide text-slate-500 whitespace-nowrap">
+    {children}
+  </span>
+);
+
+export const PRIMARY_BTN =
+  "inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-slate-950 text-white text-[11px] font-black uppercase tracking-wider hover:bg-orange-500 transition-colors active:scale-[0.98] outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2";
 
 export const FieldLabel: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">{children}</label>
@@ -858,7 +883,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveTab(t.id)}
-                  className={`snap-start shrink-0 inline-flex items-center gap-2 h-10 px-4 rounded-xl text-[11px] font-bold uppercase tracking-wider whitespace-nowrap cursor-pointer transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60 ${
+                  className={`snap-start shrink-0 inline-flex items-center gap-2 h-10 px-4 rounded-xl text-[11px] font-bold uppercase tracking-wider whitespace-nowrap cursor-pointer transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 ${
                     active
                       ? "bg-slate-950 text-white shadow-md shadow-slate-950/15"
                       : "text-slate-500 hover:bg-slate-50 hover:text-slate-800"
@@ -881,14 +906,15 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
       {/* NEW: Client Loyalty Points Progress Widget */}
       {activeTab === "bookings" && (
         <div className="space-y-6 animate-in fade-in">
-          <div className="flex items-center justify-between px-2">
-            <h3 className="text-lg font-bold text-slate-900 uppercase tracking-tight">
-              {tr("Histórico de Pedidos")}
-            </h3>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200/50">
-              {filteredBookingsList.length} {filteredBookingsList.length === 1 ? tr("Operação") : tr("Operações")}
-            </span>
-          </div>
+          <TabHeading
+            title={tr("Reservas")}
+            subtitle={tr("Tudo o que reservaste, com o estado e o recibo de cada serviço.")}
+            action={
+              <CountChip>
+                {filteredBookingsList.length} {filteredBookingsList.length === 1 ? tr("reserva") : tr("reservas")}
+              </CountChip>
+            }
+          />
 
           {/* Elegant Filter Panel */}
           {(bookings || []).length > 0 && (
@@ -1106,17 +1132,12 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
       {activeTab === "favorites" && (
         <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 bg-orange-500/10 text-orange-600 border border-orange-200/50 rounded-lg flex items-center justify-center shadow-sm">
-                  <ICONS.Heart size={16} className="fill-orange-600 text-orange-600" />
-                </div>
-                <h3 className="text-xl font-extrabold tracking-tight text-slate-900 uppercase">
-                  {tr("Meus")} <span className="text-orange-500">{tr("Favoritos")}</span>
-                </h3>
-              </div>
-              <p className="text-xs text-slate-400 font-medium">
-                {tr("A tua curadoria pessoal dos melhores talentos gastronómicos.")}
+            <div className="space-y-1.5 min-w-0">
+              <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tight text-slate-950 leading-none">
+                {tr("Favoritos")}
+              </h3>
+              <p className="text-sm text-slate-500 leading-snug">
+                {tr("Os chefs que guardaste para reservares mais depressa.")}
               </p>
             </div>
 
@@ -1155,14 +1176,9 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                 )}
               </div>
               <div className="h-6 w-px bg-slate-200 hidden sm:block" />
-              <div className="px-3 py-1 bg-slate-50 border border-slate-100 rounded-lg flex items-center gap-2">
-                <span className="text-[11px] font-bold uppercase text-slate-500 tracking-wider">
-                  {tr("Total")}
-                </span>
-                <span className="text-xs font-black text-slate-800">
-                  {favorites.length}
-                </span>
-              </div>
+              <CountChip>
+                {favorites.length} {favorites.length === 1 ? tr("chef") : tr("chefs")}
+              </CountChip>
             </div>
           </div>
 
@@ -1288,7 +1304,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
               })
             ) : (
               <div className="col-span-full py-12 md:py-16 text-center bg-slate-50/50 rounded-2xl border border-slate-100/80 flex flex-col items-center justify-center gap-4 px-6 max-w-sm mx-auto">
-                <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-slate-300 border border-slate-100 shadow-sm">
+                <div className="w-14 h-14 rounded-2xl bg-orange-50 text-orange-500 flex items-center justify-center [&>svg]:block">
                   <ICONS.Heart size={20} className="text-slate-400" />
                 </div>
                 <div className="space-y-1">
@@ -1311,22 +1327,19 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
 
       {activeTab === "moradas" && (
         <div className="space-y-6 md:space-y-8 animate-in fade-in duration-500">
-          <div className="flex items-end justify-between gap-3 px-2 md:px-4">
-            <div className="space-y-1 min-w-0">
-              <span className="text-[11px] font-extrabold text-orange-500 uppercase tracking-widest block">
-                Privacidade & Logística
-              </span>
-              <h3 className="text-2xl md:text-3xl font-black uppercase italic tracking-tighter text-slate-950 leading-none">
-                {tr("Gestão de Moradas.")}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-1.5 min-w-0">
+              <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tight text-slate-950 leading-none">
+                {tr("Moradas")}
               </h3>
+              <p className="text-sm text-slate-500 leading-snug">
+                {tr("Onde o chef vai cozinhar. Podes ter várias e escolher a principal.")}
+              </p>
             </div>
-            
-            <button
-              onClick={addAddress}
-              className="relative group overflow-hidden shrink-0 h-11 px-4 bg-slate-950 text-white rounded-2xl flex items-center justify-center gap-2 shadow-md hover:shadow-[0_12px_24px_-6px_rgba(249,115,22,0.35)] hover:bg-orange-500 transition-all duration-300 active:scale-95"
-            >
-              <ICONS.Plus size={14} className="shrink-0 block group-hover:rotate-90 transition-transform duration-300" />
-              <span className="text-[11px] font-black uppercase tracking-widest whitespace-nowrap leading-none">{tr("Nova Morada")}</span>
+
+            <button onClick={addAddress} className={`shrink-0 ${PRIMARY_BTN}`}>
+              <ICONS.Plus size={14} className="shrink-0 block" />
+              {tr("Nova morada")}
             </button>
           </div>
 
@@ -1584,9 +1597,15 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
       )}
 
       {activeTab === "loyalty" && (
-        <div className="space-y-6 md:space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
+        <div className="space-y-5 animate-in fade-in slide-in-from-bottom-4 duration-500">
+          <TabHeading
+            title={tr("Pontos")}
+            subtitle={tr("Ganhas pontos em cada serviço concluído e descem a taxa de serviço.")}
+            action={<CountChip>{user.loyalty_points || 0} {tr("pontos")}</CountChip>}
+          />
+
           {/* Points Overview Card */}
-          <div className="bg-slate-950 p-6 md:p-12 rounded-[2.5rem] md:rounded-[3rem] text-white relative overflow-hidden shadow-2xl shadow-slate-950/20">
+          <div className="bg-slate-950 p-6 md:p-10 rounded-3xl text-white relative overflow-hidden shadow-[0_18px_50px_-20px_rgba(15,23,42,0.6)]">
             <div className="absolute top-0 right-0 w-64 h-64 bg-orange-500 rounded-full -mr-32 -mt-32 blur-[100px] opacity-20" />
             <div className="absolute bottom-0 left-0 w-48 h-48 bg-blue-500 rounded-full -ml-24 -mb-24 blur-[80px] opacity-10" />
 
@@ -1609,11 +1628,11 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                   </button>
                 </div>
                 <div className="space-y-1">
-                  <h3 className="text-5xl md:text-7xl font-black italic uppercase tracking-tighter leading-none">
+                  <h3 className="text-5xl md:text-7xl font-black uppercase tracking-tight leading-none">
                     {user.loyalty_points || 0}{" "}
                     <span className="text-orange-500">{tr("Pts.")}</span>
                   </h3>
-                  <p className="text-xs md:text-sm font-medium text-slate-400 italic">
+                  <p className="text-sm text-slate-400">
                     {tr("Ganhas 1 ponto por cada 1 € em reservas concluídas.")}
                   </p>
                 </div>
@@ -1627,7 +1646,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                       : tr("Próximo Nível")}
                   </p>
                   <div className="flex items-center justify-between gap-8">
-                    <span className="text-sm font-black italic uppercase">
+                    <span className="text-sm font-black uppercase tracking-wide">
                       {tr("VIP Gold")}
                     </span>
                     {(user.loyalty_points || 0) < 500 ? (
@@ -2038,7 +2057,13 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
       )}
 
       {activeTab === "definicoes" && (
-        <SettingsView user={user} onRefresh={onRefresh} onNavigate={onNavigate} onNotify={onNotify} embedded />
+        <div className="space-y-5 animate-in fade-in slide-in-from-bottom-4 duration-500">
+          <TabHeading
+            title={tr("Definições")}
+            subtitle={tr("Conta, notificações, faturação, privacidade e segurança.")}
+          />
+          <SettingsView user={user} onRefresh={onRefresh} onNavigate={onNavigate} onNotify={onNotify} embedded />
+        </div>
       )}
 
       {activeTab === "settings" && (
@@ -2047,7 +2072,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-1.5 min-w-0">
               <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tight text-slate-950 leading-none">
-                {tr("Informações de perfil")}
+                {tr("Informações")}
               </h3>
               <p className="text-sm text-slate-500 leading-snug">
                 {tr("Os teus dados e as preferências que o chef vê quando reservas.")}
@@ -2055,7 +2080,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
             </div>
             <button
               onClick={() => (isEditing ? handleSaveProfile() : setIsEditing(true))}
-              className={`shrink-0 inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl font-black text-[11px] uppercase tracking-wider transition-colors active:scale-[0.98] outline-none focus-visible:ring-2 focus-visible:ring-orange-500/50 ${
+              className={`shrink-0 inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl font-black text-[11px] uppercase tracking-wider transition-colors active:scale-[0.98] outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 ${
                 isEditing
                   ? "bg-orange-500 text-white hover:bg-orange-600 shadow-sm shadow-orange-500/30"
                   : "bg-slate-950 text-white hover:bg-orange-500"
@@ -2174,8 +2199,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
             <div className="lg:col-span-7 space-y-5">
               <PanelCard
                 icon={<ICONS.Heart size={15} />}
-                accent="orange"
-                title={tr("Preferências")}
+                        title={tr("Preferências")}
                 subtitle={tr("O chef usa isto para adaptar o menu antes do serviço.")}
                 action={
                   <span className="shrink-0 h-6 px-2.5 rounded-lg bg-slate-50 border border-slate-100 text-[10px] font-bold uppercase tracking-wide text-slate-500 inline-flex items-center">
@@ -2552,7 +2576,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
               <button
                 onClick={handleUpdatePassword}
                 disabled={isSaving}
-                className="w-full bg-black text-white rounded-2xl py-4 font-black uppercase italic tracking-widest text-xs hover:bg-orange-600 transition-all shadow-lg hover:shadow-orange-500/20 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="w-full bg-black text-white rounded-2xl py-4 font-black uppercase tracking-widest text-xs hover:bg-orange-600 transition-all shadow-lg hover:shadow-orange-500/20 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {isSaving ? (
                   <ICONS.RefreshCw className="animate-spin" size={16} />
