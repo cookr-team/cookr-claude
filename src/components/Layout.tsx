@@ -260,9 +260,9 @@ const Layout: React.FC<LayoutProps> = ({
                   onClick={() => onNavigate(item.id)}
                   title={item.label}
                   className={`w-full flex items-center justify-center lg:justify-start gap-3.5 px-2.5 lg:px-4 py-3 rounded-xl transition-all duration-200 group relative cursor-pointer
-                    ${isActive 
-                      ? "bg-white/5 text-orange-500 font-bold border-l-2 border-orange-500 md:border-l-0 lg:border-l-2" 
-                      : "text-slate-400 hover:bg-white/[0.03] hover:text-slate-200"
+                    ${isActive
+                      ? "bg-white/[0.07] text-white font-bold ring-1 ring-inset ring-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+                      : "text-slate-400 hover:bg-white/[0.04] hover:text-slate-200"
                     }`}
                 >
                   <item.icon
@@ -504,8 +504,8 @@ const Layout: React.FC<LayoutProps> = ({
                         setIsMobileMenuOpen(false);
                       }}
                       className={`w-full flex items-center gap-3.5 px-4 py-3 rounded-xl transition-all duration-200 cursor-pointer
-                        ${isActive 
-                          ? "bg-white/10 text-orange-500 border-l-2 border-orange-500 font-bold" 
+                        ${isActive
+                          ? "bg-white/[0.08] text-white font-bold ring-1 ring-inset ring-white/10"
                           : "text-slate-300 hover:text-white active:bg-white/[0.05]"
                         }`}
                     >
@@ -569,7 +569,7 @@ const Layout: React.FC<LayoutProps> = ({
                   {isActive && (
                     <motion.div
                       layoutId="activeMobileTabDot"
-                      className="absolute -bottom-1 w-1.5 h-1.5 bg-orange-500 rounded-full shadow-[0_0_8px_rgba(249,115,22,0.8)]"
+                      className="absolute -bottom-0.5 w-4 h-[3px] bg-orange-500/80 rounded-full"
                       transition={{ type: "spring", stiffness: 380, damping: 28 }}
                     />
                   )}
