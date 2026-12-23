@@ -12,14 +12,14 @@ import {
   getBookingCancellationTemplate,
   getBookingReminderTemplate,
   type BookingEmailData
-} from "./src/templates/emailTemplates.ts";
+} from "./src/templates/emailTemplates";
 import {
   dispatchTransactionalEmail,
   getEmailEvents,
   retryEmailEvent,
   sendTestEmail,
   getEmailConfigStatus,
-} from "./src/services/emailBackend.ts";
+} from "./src/services/emailBackend";
 
 dotenv.config();
 
