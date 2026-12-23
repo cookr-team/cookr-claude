@@ -71,7 +71,7 @@ export const PanelCard: React.FC<{
         <h4 className="text-[13px] font-black uppercase tracking-wide text-slate-950 leading-none">{title}</h4>
         {subtitle && <p className="text-xs text-slate-500 leading-snug mt-1.5">{subtitle}</p>}
       </div>
-      {action}
+      {action && <div className="shrink-0">{action}</div>}
     </header>
     <div className="px-5 md:px-6 pb-5 md:pb-6">{children}</div>
   </section>
@@ -1304,7 +1304,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
               })
             ) : (
               <div className="col-span-full py-12 md:py-16 text-center bg-slate-50/50 rounded-2xl border border-slate-100/80 flex flex-col items-center justify-center gap-4 px-6 max-w-sm mx-auto">
-                <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-slate-300 border border-slate-100 shadow-sm">
+                <div className="w-14 h-14 rounded-2xl bg-orange-50 text-orange-500 flex items-center justify-center [&>svg]:block">
                   <ICONS.Heart size={20} className="text-slate-400" />
                 </div>
                 <div className="space-y-1">
@@ -2199,8 +2199,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
             <div className="lg:col-span-7 space-y-5">
               <PanelCard
                 icon={<ICONS.Heart size={15} />}
-                accent="orange"
-                title={tr("Preferências")}
+                        title={tr("Preferências")}
                 subtitle={tr("O chef usa isto para adaptar o menu antes do serviço.")}
                 action={
                   <span className="shrink-0 h-6 px-2.5 rounded-lg bg-slate-50 border border-slate-100 text-[10px] font-bold uppercase tracking-wide text-slate-500 inline-flex items-center">
@@ -2577,7 +2576,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
               <button
                 onClick={handleUpdatePassword}
                 disabled={isSaving}
-                className="w-full bg-black text-white rounded-2xl py-4 font-black uppercase italic tracking-widest text-xs hover:bg-orange-600 transition-all shadow-lg hover:shadow-orange-500/20 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="w-full bg-black text-white rounded-2xl py-4 font-black uppercase tracking-widest text-xs hover:bg-orange-600 transition-all shadow-lg hover:shadow-orange-500/20 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {isSaving ? (
                   <ICONS.RefreshCw className="animate-spin" size={16} />
