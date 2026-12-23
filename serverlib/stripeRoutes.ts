@@ -14,7 +14,7 @@
 import express from "express";
 import crypto from "crypto";
 import Stripe from "stripe";
-import { menuUnitPrice } from "../shared/pricing";
+import { menuUnitPrice } from "../shared/pricing.js";
 
 type Req = express.Request & { user?: any; accessToken?: string };
 
