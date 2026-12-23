@@ -2593,6 +2593,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             <label className="text-[11px] text-slate-500 uppercase font-bold">Endereço de Email</label>
                             <input
                               type="email"
+                  autoComplete="email"
                               name="email"
                               defaultValue={selectedUser.email}
                               required
@@ -4452,6 +4453,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
                     <input
                       type="email"
+                  autoComplete="email"
                       placeholder="destinatario@dominio.pt"
                       value={testEmailAddress}
                       onChange={(e) => setTestEmailAddress(e.target.value)}

@@ -2031,6 +2031,7 @@ const App: React.FC = () => {
                 </label>
                 <input
                   type="email"
+                  autoComplete="email"
                   required
                   className="w-full h-11 px-5 bg-slate-50 border-2 border-transparent rounded-xl focus:border-orange-500 focus:bg-white outline-none font-bold text-xs transition-all"
                   placeholder={tr("exemplo@cookr.pt")}

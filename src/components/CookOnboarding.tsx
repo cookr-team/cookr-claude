@@ -409,6 +409,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                     <div className="relative text-left space-y-1.5">
                       <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-2">
                         {tr("Password de Acesso")}
+                        autoComplete="new-password"
                       </label>
                       <input
                         type={showPassword ? "text" : "password"}

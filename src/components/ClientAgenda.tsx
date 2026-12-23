@@ -1351,7 +1351,8 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                             src={avatarUrl}
                             className="w-full h-full object-cover"
                             referrerPolicy="no-referrer"
-                          />
+                      alt=""
+                    />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center bg-slate-100">
                             <ICONS.Users size={18} className="text-slate-300" />
