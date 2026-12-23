@@ -814,7 +814,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                 <button
                   key={addr.id}
                   onClick={() => handleGoOnline(addr.id)}
-                  className="w-full p-3.5 bg-slate-50 hover:bg-orange-500 hover:text-white rounded-xl border border-slate-100 hover:border-orange-450 transition-all text-left group flex items-center justify-between"
+                  className="w-full p-3.5 bg-slate-50 hover:bg-orange-500 hover:text-white rounded-xl border border-slate-100 hover:border-orange-400 transition-all text-left group flex items-center justify-between"
                 >
                   <div className="space-y-0.5">
                     <p className="font-bold text-xs uppercase tracking-wider">
@@ -1122,7 +1122,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
 
               <button
                 onClick={toggleAvailability}
-                className={`w-full h-9 rounded-lg font-bold text-[11px] uppercase tracking-wider transition-all active:scale-95 shadow-sm ${editedUser.isAvailable ? "bg-emerald-500 text-white hover:bg-emerald-400" : "bg-slate-950 text-white hover:bg-slate-850"}`}
+                className={`w-full h-9 rounded-lg font-bold text-[11px] uppercase tracking-wider transition-all active:scale-95 shadow-sm ${editedUser.isAvailable ? "bg-emerald-500 text-white hover:bg-emerald-400" : "bg-slate-950 text-white hover:bg-slate-800"}`}
               >
                 {editedUser.isAvailable ? tr("Ficar Offline") : tr("Ficar Online")}
               </button>
@@ -1765,7 +1765,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                                 <div className="space-y-0.5 flex-1 min-w-0">
                                   <input
                                     disabled={!isEditing}
-                                    className="bg-transparent font-extrabold text-lg text-slate-950 outline-none w-full focus:text-orange-500 border-b border-transparent focus:border-slate-150 transition-all truncate pb-0.5 disabled:opacity-100"
+                                    className="bg-transparent font-extrabold text-lg text-slate-950 outline-none w-full focus:text-orange-500 border-b border-transparent focus:border-slate-100 transition-all truncate pb-0.5 disabled:opacity-100"
                                     value={addr.label}
                                     onChange={(e) =>
                                       updateAddressField(

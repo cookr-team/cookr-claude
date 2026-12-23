@@ -202,7 +202,7 @@ const PublicMenuCard: React.FC<PublicMenuCardProps> = React.memo(({
                 type: typeLabel,
               });
             }}
-            className="absolute top-2 left-2 w-6 h-6 bg-slate-900/85 backdrop-blur-md rounded text-white hover:text-red-550 hover:bg-white transition-all flex items-center justify-center shadow-md z-20"
+            className="absolute top-2 left-2 w-6 h-6 bg-slate-900/85 backdrop-blur-md rounded text-white hover:text-red-500 hover:bg-white transition-all flex items-center justify-center shadow-md z-20"
           >
             <ICONS.XCircle size={11} />
           </button>
@@ -2861,7 +2861,7 @@ const ChefProfileView: React.FC<ChefProfileViewProps> = ({
                   <div className="flex flex-wrap gap-1.5">
                     {chef.idiomas && chef.idiomas.length > 0 ? (
                       chef.idiomas.map((lg) => (
-                        <span key={lg} className="px-2.5 py-1 bg-slate-100 text-slate-700 font-semibold rounded-md text-[11px] uppercase border border-slate-205/30">{lg}</span>
+                        <span key={lg} className="px-2.5 py-1 bg-slate-100 text-slate-700 font-semibold rounded-md text-[11px] uppercase border border-slate-200/30">{lg}</span>
                       ))
                     ) : (
                       <>

@@ -1054,7 +1054,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                     <div className="flex flex-wrap items-center gap-2">
                       <button
                         onClick={() => setViewingDetail(b)}
-                        className="h-11 px-5 bg-slate-50 border border-slate-250 hover:bg-orange-50 hover:text-orange-600 hover:border-orange-200 text-slate-800 rounded-xl font-extrabold text-xs uppercase tracking-wider transition-all duration-300 shadow-sm"
+                        className="h-11 px-5 bg-slate-50 border border-slate-200 hover:bg-orange-50 hover:text-orange-600 hover:border-orange-200 text-slate-800 rounded-xl font-extrabold text-xs uppercase tracking-wider transition-all duration-300 shadow-sm"
                       >
                         {tr("Detalhes")}
                       </button>
@@ -1397,7 +1397,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                       </div>
                       <div className="space-y-0.5 md:space-y-1 flex-1 min-w-0">
                         <input
-                          className="bg-transparent font-black text-lg md:text-2xl text-slate-950 uppercase italic tracking-tighter outline-none w-full focus:text-orange-500 border-b border-transparent focus:border-slate-150 transition-all truncate pb-0.5"
+                          className="bg-transparent font-black text-lg md:text-2xl text-slate-950 uppercase italic tracking-tighter outline-none w-full focus:text-orange-500 border-b border-transparent focus:border-slate-100 transition-all truncate pb-0.5"
                           value={addr.label}
                           onChange={(e) =>
                             updateAddressField(
@@ -2304,7 +2304,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                   <ICONS.Trash2 size={18} />
                 </div>
                 <div className="text-left space-y-0.5">
-                  <h5 className="text-xs font-black uppercase italic tracking-tight text-slate-900 group-hover:text-red-650 transition-colors">
+                  <h5 className="text-xs font-black uppercase italic tracking-tight text-slate-900 group-hover:text-red-600 transition-colors">
                     {tr("Eliminar Conta")}
                   </h5>
                   <p className="text-[11px] font-extrabold text-red-400/80 uppercase tracking-widest">
@@ -2720,7 +2720,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                 {/* Left Column: Chef & Logistics */}
                 <div className="space-y-6">
                   {/* Chef Info */}
-                  <div className="flex items-center gap-3.5 p-3.5 bg-slate-50 border border-slate-150 rounded-2xl">
+                  <div className="flex items-center gap-3.5 p-3.5 bg-slate-50 border border-slate-100 rounded-2xl">
                     <div className="w-11 h-11 rounded-xl bg-white border border-slate-200/80 overflow-hidden shrink-0 shadow-xs">
                       {(() => {
                         const avatarUrl = allUsers.find(

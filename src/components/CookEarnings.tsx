@@ -222,7 +222,7 @@ const CookEarnings: React.FC<CookEarningsProps> = ({ bookings }) => {
             </button>
 
             {showFilterDropdown && (
-              <div className="absolute right-0 top-full mt-1.5 w-44 bg-white border border-slate-150 rounded-xl shadow-xl z-50 py-1 text-left animate-in fade-in slide-in-from-top-1 duration-200">
+              <div className="absolute right-0 top-full mt-1.5 w-44 bg-white border border-slate-100 rounded-xl shadow-xl z-50 py-1 text-left animate-in fade-in slide-in-from-top-1 duration-200">
                 {["Este Mês", "Últimos 30 Dias", "Este Ano", "Intervalo Customizado"].map((opt) => (
                   <button
                     key={opt}
@@ -353,7 +353,7 @@ const CookEarnings: React.FC<CookEarningsProps> = ({ bookings }) => {
       </div>
 
       {/* Evolução dos Ganhos Line Chart */}
-      <div className="bg-white p-4 md:p-6 rounded-xl border border-slate-150 shadow-xs text-left space-y-4">
+      <div className="bg-white p-4 md:p-6 rounded-xl border border-slate-100 shadow-xs text-left space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div className="space-y-0.5">
             <h3 className="text-xs md:text-sm font-extrabold text-slate-900 uppercase tracking-tight">
@@ -435,7 +435,7 @@ const CookEarnings: React.FC<CookEarningsProps> = ({ bookings }) => {
         </div>
 
         {/* Unified clean minimalist list table with fine dividing lines */}
-        <div className="bg-white rounded-xl border border-slate-150 shadow-xs overflow-hidden divide-y divide-slate-100 animate-in fade-in duration-300">
+        <div className="bg-white rounded-xl border border-slate-100 shadow-xs overflow-hidden divide-y divide-slate-100 animate-in fade-in duration-300">
           {filteredTransactions.length > 0 ? (
             filteredTransactions.map((tx) => (
               <div 

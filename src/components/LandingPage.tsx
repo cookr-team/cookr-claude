@@ -449,7 +449,7 @@ const LandingPage: React.FC<LandingPageProps> = ({
                 </button>
                 <button
                   onClick={onLogin}
-                  className="h-11 px-5 sm:h-12 sm:px-6 bg-white border border-slate-200 text-slate-950 rounded-lg font-bold uppercase text-[11px] sm:text-[11px] tracking-wider hover:bg-slate-50 hover:border-slate-450 transition-all cursor-pointer relative before:absolute before:-inset-2 before:content-['']"
+                  className="h-11 px-5 sm:h-12 sm:px-6 bg-white border border-slate-200 text-slate-950 rounded-lg font-bold uppercase text-[11px] sm:text-[11px] tracking-wider hover:bg-slate-50 hover:border-slate-400 transition-all cursor-pointer relative before:absolute before:-inset-2 before:content-['']"
                 >
                   {tx("entrar")}
                 </button>

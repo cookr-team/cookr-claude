@@ -1923,7 +1923,7 @@ const App: React.FC = () => {
                   setSelectedRoleForAuth(UserRole.CLIENT);
                   navigateTo("login-form");
                 }}
-                className="group relative flex-1 p-3.5 sm:p-6 bg-white rounded-xl sm:rounded-2xl border border-slate-150/80 hover:border-orange-500 transition-all shadow-md hover:shadow-orange-500/5 flex flex-col items-center justify-between gap-2.5 text-center overflow-hidden cursor-pointer min-h-[125px] sm:min-h-[160px] md:min-h-[180px]"
+                className="group relative flex-1 p-3.5 sm:p-6 bg-white rounded-xl sm:rounded-2xl border border-slate-100/80 hover:border-orange-500 transition-all shadow-md hover:shadow-orange-500/5 flex flex-col items-center justify-between gap-2.5 text-center overflow-hidden cursor-pointer min-h-[125px] sm:min-h-[160px] md:min-h-[180px]"
               >
                 <div className="absolute top-0 right-0 w-16 h-16 bg-orange-500/5 rounded-full -mr-8 -mt-8 group-hover:scale-150 transition-transform duration-700" />
                 <div className="w-8 h-8 sm:w-12 sm:h-12 bg-orange-500/10 text-orange-500 rounded-lg sm:rounded-xl flex items-center justify-center group-hover:scale-105 group-hover:bg-orange-500 group-hover:text-white transition-all duration-500 shadow-inner">
@@ -2178,7 +2178,7 @@ const App: React.FC = () => {
             <div className="action-button-group flex flex-row gap-2.5 sm:gap-4 w-full max-w-md mx-auto items-stretch">
               <button
                 onClick={() => navigateTo("register-client")}
-                className="group relative flex-1 p-3.5 sm:p-6 bg-white rounded-xl sm:rounded-2xl border border-slate-150/80 hover:border-orange-500 transition-all shadow-md hover:shadow-orange-500/5 flex flex-col items-center justify-between gap-2.5 text-center overflow-hidden cursor-pointer min-h-[125px] sm:min-h-[160px] md:min-h-[180px]"
+                className="group relative flex-1 p-3.5 sm:p-6 bg-white rounded-xl sm:rounded-2xl border border-slate-100/80 hover:border-orange-500 transition-all shadow-md hover:shadow-orange-500/5 flex flex-col items-center justify-between gap-2.5 text-center overflow-hidden cursor-pointer min-h-[125px] sm:min-h-[160px] md:min-h-[180px]"
               >
                 <div className="absolute top-0 right-0 w-16 h-16 bg-orange-500/5 rounded-full -mr-8 -mt-8 group-hover:scale-150 transition-transform duration-700" />
                 <div className="w-8 h-8 sm:w-12 sm:h-12 bg-orange-500/10 text-orange-500 rounded-lg sm:rounded-xl flex items-center justify-center group-hover:scale-105 group-hover:bg-orange-500 group-hover:text-white transition-all duration-500 shadow-inner">
@@ -2361,7 +2361,7 @@ const App: React.FC = () => {
               </button>
               <button
                 onClick={handleLogout}
-                className="w-full py-3 bg-slate-100 hover:bg-slate-200 text-slate-750 font-bold uppercase text-xs rounded-xl transition-all"
+                className="w-full py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold uppercase text-xs rounded-xl transition-all"
               >
                 {tr("Terminar Sessão")}
               </button>

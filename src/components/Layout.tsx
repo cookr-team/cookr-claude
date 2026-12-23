@@ -389,7 +389,7 @@ const Layout: React.FC<LayoutProps> = ({
                 {/* Notification Bell Mobile */}
                 <button
                   onClick={() => setIsNotifCenterOpen(true)}
-                  className="relative w-9 h-9 sm:w-10 sm:h-10 bg-slate-50 border border-slate-150 hover:bg-slate-100 text-slate-700 rounded-xl flex items-center justify-center transition-all cursor-pointer active:scale-95 shrink-0"
+                  className="relative w-9 h-9 sm:w-10 sm:h-10 bg-slate-50 border border-slate-100 hover:bg-slate-100 text-slate-700 rounded-xl flex items-center justify-center transition-all cursor-pointer active:scale-95 shrink-0"
                   aria-label={tr("Notificações")}
                 >
                   <Bell size={17} className="shrink-0" />
@@ -402,7 +402,7 @@ const Layout: React.FC<LayoutProps> = ({
 
                 <div
                   onClick={() => onNavigate("profile")}
-                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-50 overflow-hidden border border-slate-150 shrink-0 cursor-pointer flex items-center justify-center"
+                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-50 overflow-hidden border border-slate-100 shrink-0 cursor-pointer flex items-center justify-center"
                 >
                   {user.avatar_url && user.avatar_url !== "" && user.avatar_url !== brokenAvatar ? (
                     <img

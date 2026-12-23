@@ -2284,7 +2284,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                           className={`py-3 px-4 rounded-xl text-[11px] font-extrabold uppercase tracking-wider text-center transition-all cursor-pointer border ${
                             isSelected
                               ? "bg-orange-500 border-orange-500 text-white shadow-md shadow-orange-500/10"
-                              : "bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-350 hover:bg-slate-100"
+                              : "bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-slate-100"
                           }`}
                         >
                           {tr(range.label as any) as any}
@@ -2347,7 +2347,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                           className={`py-3 px-4 rounded-xl text-[11px] font-extrabold uppercase tracking-wider text-center transition-all cursor-pointer border ${
                             isSelected
                               ? "bg-orange-500 border-orange-500 text-white shadow-md shadow-orange-500/10"
-                              : "bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-350 hover:bg-slate-100"
+                              : "bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-slate-100"
                           }`}
                         >
                           {tr(opt.label as any) as any}
@@ -2408,7 +2408,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                     handleResetFilters();
                     setIsFilterDrawerOpen(false);
                   }}
-                  className="flex-1 py-3 px-4 bg-white border border-slate-200 hover:bg-slate-50 hover:border-slate-300 text-slate-650 rounded-xl font-extrabold text-[11px] uppercase tracking-wider transition-all active:scale-95 cursor-pointer text-center"
+                  className="flex-1 py-3 px-4 bg-white border border-slate-200 hover:bg-slate-50 hover:border-slate-300 text-slate-600 rounded-xl font-extrabold text-[11px] uppercase tracking-wider transition-all active:scale-95 cursor-pointer text-center"
                 >
                   {language === "pt" ? tr("Limpar Filtros") : tr("Clear Filters")}
                 </button>

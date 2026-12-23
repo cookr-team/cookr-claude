@@ -2362,7 +2362,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
           {filteredItems.map((item) => (
             <div
               key={item.id}
-              className="bg-white overflow-hidden rounded-2xl md:rounded-[2rem] border border-slate-150 shadow-xs flex flex-col group hover:shadow-lg transition-all duration-500"
+              className="bg-white overflow-hidden rounded-2xl md:rounded-[2rem] border border-slate-100 shadow-xs flex flex-col group hover:shadow-lg transition-all duration-500"
             >
               <div className="h-24 md:h-36 relative overflow-hidden shrink-0">
                 {item.imageUrl && item.imageUrl !== "" ? (
@@ -2668,7 +2668,7 @@ const BookingCalendarWidget: React.FC<{
   }, [bookings]);
 
   return (
-    <div className="bg-white p-4 rounded-3xl border border-slate-150 shadow-xs space-y-4 text-left">
+    <div className="bg-white p-4 rounded-3xl border border-slate-100 shadow-xs space-y-4 text-left">
       {/* Title */}
       <div className="flex items-center gap-1.5 text-left border-b border-slate-100 pb-2">
         <ICONS.Calendar size={13} className="text-orange-500" />
@@ -2891,7 +2891,7 @@ const BookingCalendarWidget: React.FC<{
                           {b.data.substring(5).replace("-", "/")} {tr("às")} {b.hora}
                         </span>
                       </div>
-                      <p className="text-[11px] font-medium text-slate-450 truncate italic">
+                      <p className="text-[11px] font-medium text-slate-400 truncate italic">
                         "{b.menu_selected}"
                       </p>
                     </div>
@@ -3080,7 +3080,7 @@ const CookBookingCard: React.FC<CookBookingCardProps> = React.memo(({
               </button>
               <button
                 onClick={() => onStatusChange(b.id, BookingStatus.REJECTED)}
-                className="flex-1 md:flex-none h-11 px-5 bg-white border border-slate-250 text-slate-600 rounded-xl font-extrabold text-xs uppercase tracking-wider hover:bg-slate-50 transition-all shadow-sm"
+                className="flex-1 md:flex-none h-11 px-5 bg-white border border-slate-200 text-slate-600 rounded-xl font-extrabold text-xs uppercase tracking-wider hover:bg-slate-50 transition-all shadow-sm"
               >
                 {tr("Recusar")}
               </button>
@@ -3102,7 +3102,7 @@ const CookBookingCard: React.FC<CookBookingCardProps> = React.memo(({
                 </button>
                 <button
                   onClick={() => onStatusChange(b.id, BookingStatus.REJECTED)}
-                  className="flex-1 md:flex-none h-11 px-5 bg-white border border-slate-250 text-slate-600 rounded-xl font-extrabold text-xs uppercase tracking-wider hover:bg-slate-50 transition-all shadow-sm"
+                  className="flex-1 md:flex-none h-11 px-5 bg-white border border-slate-200 text-slate-600 rounded-xl font-extrabold text-xs uppercase tracking-wider hover:bg-slate-50 transition-all shadow-sm"
                 >
                   {tr("Recusar")}
                 </button>
@@ -4018,7 +4018,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                 {/* Left Column: Client & Logistics */}
                 <div className="space-y-6">
                   {/* Client Info */}
-                  <div className="flex items-center gap-3.5 p-3.5 bg-slate-50 border border-slate-150 rounded-2xl">
+                  <div className="flex items-center gap-3.5 p-3.5 bg-slate-50 border border-slate-100 rounded-2xl">
                     <div className="w-11 h-11 rounded-xl bg-white border border-slate-200/80 overflow-hidden shrink-0 shadow-xs">
                       {allUsers.find((u) => u.id === viewingDetail.clientId)
                         ?.avatar_url ? (

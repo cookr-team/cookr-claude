@@ -282,7 +282,7 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
                 <div className="flex items-center justify-between mb-3">
                   <div className="w-9 h-9 rounded-lg bg-slate-100" />
                   <div className="flex flex-col items-end gap-1.5">
-                    <div className="w-16 h-4 bg-slate-150 rounded-full" />
+                    <div className="w-16 h-4 bg-slate-100 rounded-full" />
                     <div className="w-10 h-2 bg-slate-100 rounded-full" />
                   </div>
                 </div>
@@ -335,8 +335,8 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
               <div className="space-y-2">
                 <div className="w-12 h-3 bg-slate-800 rounded-full" />
                 <div className="w-4/5 h-4 bg-slate-800 rounded-full" />
-                <div className="w-full h-2.5 bg-slate-805/80 rounded-full" />
-                <div className="w-2/3 h-2.5 bg-slate-805/80 rounded-full" />
+                <div className="w-full h-2.5 bg-slate-800/80 rounded-full" />
+                <div className="w-2/3 h-2.5 bg-slate-800/80 rounded-full" />
               </div>
               <div className="w-full h-8 bg-white/10 rounded-lg animate-pulse" />
               <div className="pt-3 border-t border-slate-800/80 space-y-2.5">
@@ -387,7 +387,7 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
               <h1 className="text-2xl md:text-4xl font-black text-white tracking-tight leading-tight">
                 {tr("Como Otimizar o seu Menu para o Verão")}
               </h1>
-              <p className="text-sm md:text-lg font-medium text-slate-450 italic leading-relaxed">
+              <p className="text-sm md:text-lg font-medium text-slate-400 italic leading-relaxed">
                 {tr("Descubra quais os ingredientes que os clientes mais procuram nesta estação e aumente as suas margens de lucro.")}
               </p>
             </div>
@@ -441,7 +441,7 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
               </div>
             </div>
 
-            <div className="w-full h-[1px] bg-gray-805/80 my-8" />
+            <div className="w-full h-[1px] bg-gray-800/80 my-8" />
 
             {/* 3. COMPONENTES EXTRA (OBRIGATÓRIOS NO FUNDO DA PÁGINA) */}
             <div className="space-y-5 text-left text-gray-300">
@@ -457,7 +457,7 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <button
                   onClick={() => setShowBillingModal(true)}
-                  className="flex items-center gap-3 bg-gray-850 hover:bg-gray-800 p-4 rounded-xl text-left cursor-pointer transition-all group border border-gray-800/60"
+                  className="flex items-center gap-3 bg-gray-800 hover:bg-gray-800 p-4 rounded-xl text-left cursor-pointer transition-all group border border-gray-800/60"
                 >
                   <div className="w-10 h-10 bg-orange-500/10 text-orange-400 group-hover:bg-orange-500 group-hover:text-white rounded-lg flex items-center justify-center transition-all shrink-0">
                     <ICONS.FileText size={18} />
@@ -474,7 +474,7 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
 
                 <button
                   onClick={() => setShowHygieneModal(true)}
-                  className="flex items-center gap-3 bg-gray-850 hover:bg-gray-800 p-4 rounded-xl text-left cursor-pointer transition-all group border border-gray-800/60"
+                  className="flex items-center gap-3 bg-gray-800 hover:bg-gray-800 p-4 rounded-xl text-left cursor-pointer transition-all group border border-gray-800/60"
                 >
                   <div className="w-10 h-10 bg-orange-500/10 text-orange-400 group-hover:bg-orange-500 group-hover:text-white rounded-lg flex items-center justify-center transition-all shrink-0">
                     <ICONS.ChefHat size={18} />
@@ -541,7 +541,7 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
             <div className="bg-[#11141D] border border-gray-800 rounded-2xl max-w-lg w-full p-6 md:p-8 space-y-6 shadow-2xl relative text-left">
               <button
                 onClick={() => setShowHygieneModal(false)}
-                className="absolute top-4 right-4 text-slate-450 hover:text-white transition-colors cursor-pointer"
+                className="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors cursor-pointer"
               >
                 <ICONS.X size={20} />
               </button>
@@ -695,7 +695,7 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
                         size={10}
                         className="text-orange-500"
                       />
-                      <span className="text-[11px] font-bold text-slate-450 uppercase tracking-wider">
+                      <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
                         {cook.orders}
                       </span>
                     </div>

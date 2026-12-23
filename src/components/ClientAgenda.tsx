@@ -934,7 +934,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                     <div className="space-y-2">
                       <div className="h-6 w-3/4 bg-slate-200 rounded-full" />
                       <div className="flex items-center gap-2">
-                        <div className="w-[18px] h-[18px] rounded-full bg-slate-250 animate-pulse" />
+                        <div className="w-[18px] h-[18px] rounded-full bg-slate-200 animate-pulse" />
                         <div className="w-24 h-2.5 bg-slate-100 rounded-full animate-pulse" />
                       </div>
                     </div>
@@ -1136,7 +1136,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                     <div className="space-y-1.5">
                       <div className="h-4.5 w-1/2 bg-slate-200 rounded-full animate-pulse" />
                       <div className="flex items-center gap-1.5">
-                        <div className="w-[14px] h-[14px] rounded-full bg-slate-150 animate-pulse" />
+                        <div className="w-[14px] h-[14px] rounded-full bg-slate-100 animate-pulse" />
                         <div className="w-20 h-2.5 bg-slate-100 rounded-full animate-pulse" />
                       </div>
                     </div>
@@ -1144,7 +1144,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                   <div className="flex items-center justify-between md:justify-end gap-4">
                     <div className="w-14 h-5 bg-slate-200 rounded-full animate-pulse" />
                     <div className="flex items-center gap-1.5">
-                      <div className="h-10 w-20 bg-white border border-slate-150 rounded-xl" />
+                      <div className="h-10 w-20 bg-white border border-slate-100 rounded-xl" />
                     </div>
                   </div>
                 </div>
@@ -1340,7 +1340,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                 {/* Left Column: Chef & Logistics */}
                 <div className="space-y-6">
                   {/* Chef Info */}
-                  <div className="flex items-center gap-3.5 p-3.5 bg-slate-50 border border-slate-150 rounded-2xl">
+                  <div className="flex items-center gap-3.5 p-3.5 bg-slate-50 border border-slate-100 rounded-2xl">
                     <div className="w-11 h-11 rounded-xl bg-white border border-slate-200/80 overflow-hidden shrink-0 shadow-xs">
                       {(() => {
                         const avatarUrl = cooks?.find(

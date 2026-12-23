@@ -56,7 +56,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
   onImpersonateUser,
 }) => {
   const [activeTab, setActiveTab] = useState<
-    "overview" | "users" | "support" | "menus" | "reviews" | "bookings" | "community" | "financial" | "logs" | "settings" | "backstage"
+   "overview" | "users" | "support" | "menus" | "reviews" | "bookings" | "community" | "financial" | "logs" | "settings" | "backstage"
   >("overview");
 
   const [isSeeding, setIsSeeding] = useState(false);
@@ -886,7 +886,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
         admin_notes: notes,
       });
       await supabaseService.createAdminLog(
-        "ADMIN",
+       "ADMIN",
         `STATUS_CHANGE_${status}`,
         userId,
         `Alterado para ${status}. Notas: ${notes}`
@@ -931,8 +931,8 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
         admin_notes: "",
       });
       await supabaseService.createAdminLog(
-        "ADMIN",
-        "CHEF_APPROVED",
+       "ADMIN",
+       "CHEF_APPROVED",
         target.id,
         `Candidatura de chef aprovada: ${target.nome} (${target.email}).`
       );
@@ -985,10 +985,10 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
       await supabaseService.deleteReview(reviewId);
       setChefReviews((prev) => prev.filter((r) => r.id !== reviewId));
       await supabaseService.createAdminLog(
-        "ADMIN",
-        "DELETE_REVIEW",
+       "ADMIN",
+       "DELETE_REVIEW",
         reviewId,
-        "Avaliação moderada/eliminada pelo Administrador."
+       "Avaliação moderada/eliminada pelo Administrador."
       );
       onNotify("Avaliação eliminada com sucesso.", "success");
       onRefresh();
@@ -1040,8 +1040,8 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
     try {
       await supabaseService.updateUserProfile(userId, updatedFields);
       await supabaseService.createAdminLog(
-        "ADMIN",
-        "EDIT_USER_PROFILE_DIRECT",
+       "ADMIN",
+       "EDIT_USER_PROFILE_DIRECT",
         userId,
         `Perfil editado diretamente. Campos: ${Object.keys(updatedFields).join(", ")}`
       );
@@ -1058,40 +1058,13 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
     }
   };
 
-  const handleResetPasswordDirect = async (userId: string, newPassword: string) => {
-    if (!newPassword || newPassword.trim().length < 6) {
-      onNotify("A palavra-passe deve ter pelo menos 6 caracteres.", "error");
-      return;
-    }
-    setIsActionPending("reset_pass_" + userId);
-    try {
-      const targetUser = users.find((u) => u.id === userId) || selectedUser;
-      if (targetUser?.email) {
-        await supabaseService.resetPasswordForEmail(targetUser.email);
-      }
-      await supabaseService.createAdminLog(
-        "ADMIN",
-        "RESET_USER_PASSWORD",
-        userId,
-        `Email de redefinição segura de palavra-passe disparado via Supabase Auth para ${targetUser?.email || userId}.`
-      );
-      onNotify("Email de redefinição segura de palavra-passe enviado com sucesso!", "success");
-      onRefresh();
-    } catch (e: any) {
-      console.error(e);
-      onNotify("Erro ao disparar redefinição de palavra-passe: " + (e?.message || ""), "error");
-    } finally {
-      setIsActionPending(null);
-    }
-  };
-
   // Envia o email oficial de recuperação (link real, gerado e assinado pelo Supabase Auth).
   const handleGenerateRecoveryLink = async (user: User) => {
     try {
       await supabaseService.resetPasswordForEmail(user.email);
       await supabaseService.createAdminLog(
-        "ADMIN",
-        "SEND_RESET_EMAIL",
+       "ADMIN",
+       "SEND_RESET_EMAIL",
         user.id,
         `Email de recuperação de palavra-passe enviado para ${user.email}`
       );
@@ -1185,9 +1158,9 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
         }
       }
       await supabaseService.createAdminLog(
-        "ADMIN",
-        "BULK_MENU_ACTION",
-        "MULTIPLE",
+       "ADMIN",
+       "BULK_MENU_ACTION",
+       "MULTIPLE",
         `Modificação em massa de ${count} menus. Desconto: ${bulkDiscount}%, Culinária: ${bulkCategory}`
       );
       onNotify(`Alterações em bloco aplicadas a ${count} menus!`, "success");
@@ -1213,10 +1186,10 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
     try {
       await supabaseService.updateBookingStatus(bId, status);
       await supabaseService.createAdminLog(
-        "ADMIN",
+       "ADMIN",
         `FORCE_BOOKING_${status.toUpperCase()}`,
         bId,
-        "Intervenção de disputa forçada pelo Administrador."
+       "Intervenção de disputa forçada pelo Administrador."
       );
       onNotify(`Reserva atualizada para ${status}!`, "success");
       onRefresh();
@@ -1239,8 +1212,8 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
         hora: rescheduleTime || "20:00",
       });
       await supabaseService.createAdminLog(
-        "ADMIN",
-        "RESCHEDULE_BOOKING",
+       "ADMIN",
+       "RESCHEDULE_BOOKING",
         bId,
         `Reagendado para ${rescheduleDate} às ${rescheduleTime}`
       );
@@ -1261,10 +1234,10 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
     try {
       await supabaseService.createMenu(editingMenu);
       await supabaseService.createAdminLog(
-        "ADMIN",
-        "EDIT_CHEF_MENU_DIRECT",
+       "ADMIN",
+       "EDIT_CHEF_MENU_DIRECT",
         editingMenu.id,
-        "Alteração de Menu de Chef efetuada via Drawer de Administrador."
+       "Alteração de Menu de Chef efetuada via Drawer de Administrador."
       );
       onNotify("Menu de Chef atualizado!", "success");
       onRefresh();
@@ -1285,17 +1258,17 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
       // Headers of the CSV
       const headers = [
-        "ID",
-        "Nome do Prato",
-        "Descricao",
-        "Tipo",
-        "Preco",
-        "Chef ID",
-        "Nome do Chef",
-        "Disponivel",
-        "Categoria/Cuisine",
-        "Min Pax",
-        "Max Pax"
+       "ID",
+       "Nome do Prato",
+       "Descricao",
+       "Tipo",
+       "Preco",
+       "Chef ID",
+       "Nome do Chef",
+       "Disponivel",
+       "Categoria/Cuisine",
+       "Min Pax",
+       "Max Pax"
       ];
 
       // Convert rows to arrays of escaped strings
@@ -1362,21 +1335,21 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
       }
 
       const headers = [
-        "ID",
-        "Nome",
-        "Email",
-        "Telefone",
-        "Papel (Role)",
-        "Estado (Status)",
-        "Aprovado Admin",
-        "Bypass HACCP",
-        "Cidade / Localizacao",
-        "Volume Vendas (EUR)",
-        "Classificacao (Rating)",
-        "Total Reservas",
-        "NIF",
-        "IBAN",
-        "Data Registo"
+       "ID",
+       "Nome",
+       "Email",
+       "Telefone",
+       "Papel (Role)",
+       "Estado (Status)",
+       "Aprovado Admin",
+       "Bypass HACCP",
+       "Cidade / Localizacao",
+       "Volume Vendas (EUR)",
+       "Classificacao (Rating)",
+       "Total Reservas",
+       "NIF",
+       "IBAN",
+       "Data Registo"
       ];
 
       const rows = listToExport.map((user) => {
@@ -1439,22 +1412,22 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
       }
 
       const headers = [
-        "ID Reserva",
-        "Cliente ID",
-        "Nome do Cliente",
-        "Chef ID",
-        "Nome do Chef",
-        "Data do Servico",
-        "Hora",
-        "Menu Selecionado",
-        "Numero de Pessoas",
-        "Valor Total (EUR)",
-        "Gorjeta (EUR)",
-        "Estado da Reserva",
-        "Morada / Local do Evento",
-        "Possui Harmonizacao Vinhos",
-        "PIN de Servico",
-        "Data de Criacao"
+       "ID Reserva",
+       "Cliente ID",
+       "Nome do Cliente",
+       "Chef ID",
+       "Nome do Chef",
+       "Data do Servico",
+       "Hora",
+       "Menu Selecionado",
+       "Numero de Pessoas",
+       "Valor Total (EUR)",
+       "Gorjeta (EUR)",
+       "Estado da Reserva",
+       "Morada / Local do Evento",
+       "Possui Harmonizacao Vinhos",
+       "PIN de Servico",
+       "Data de Criacao"
       ];
 
       const rows = listToExport.map((b) => {
@@ -1592,44 +1565,35 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
       <div className="border-b border-slate-200/60 bg-white/70 backdrop-blur-md sticky top-0 z-40 shadow-sm transition-all duration-300">
         <div className="max-w-7xl mx-auto px-3.5 sm:px-6 py-3.5 sm:py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-orange-500 flex items-center justify-center border border-orange-400 shadow-md shadow-orange-500/10">
-              <ICONS.ShieldCheck className="text-white animate-pulse" size={22} />
+            <div className="w-10 h-10 rounded-xl bg-slate-950 text-white flex items-center justify-center [&>svg]:block">
+              <ICONS.ShieldCheck size={20} />
             </div>
-            <div>
-              <div className="flex items-center gap-2.5">
-                <h1 className="text-sm sm:text-base font-extrabold tracking-tight uppercase italic text-orange-600 font-sans">
-                  Cookr Command Center
-                </h1>
-                <span className="px-2 py-0.5 bg-indigo-50 text-indigo-600 text-[11px] font-extrabold border border-indigo-150 uppercase tracking-widest rounded-md">
-                  Enterprise v3.4
-                </span>
-                <span className="flex items-center gap-1 px-2 py-0.5 bg-emerald-50 text-emerald-600 text-[11px] font-extrabold border border-emerald-150 uppercase tracking-widest rounded-md">
-                  <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-ping" />
-                  Realtime
-                </span>
-              </div>
-              <p className="text-[11px] text-slate-400 tracking-wide mt-0.5">
-                Sessão Segura: Administrador Consolidado • Infraestrutura Cloud Supabase Ativa
+            <div className="min-w-0">
+              <h1 className="text-base font-black tracking-tight uppercase text-slate-950 leading-none">
+                Administração
+              </h1>
+              <p className="text-xs text-slate-500 mt-1 leading-snug">
+                Utilizadores, reservas, menus e finanças da plataforma.
               </p>
             </div>
           </div>
 
           {/* Quick Stats overview */}
-          <div className="flex items-center gap-4 text-xs font-mono">
-            <div className="px-3.5 py-1.5 bg-white/80 border border-slate-200/80 rounded-xl shadow-xs">
-              <span className="text-slate-400 text-[11px] font-sans font-bold uppercase tracking-wider mr-1.5">Volume GMV:</span>{" "}
-              <span className="text-emerald-600 font-black tracking-tight">{formatPrice(stats.totalVolume)}</span>
+          <div className="flex items-center gap-3 text-xs">
+            <div className="px-3.5 h-9 flex items-center bg-white border border-slate-200 rounded-xl">
+              <span className="text-slate-400 text-[11px] font-bold uppercase tracking-wide mr-1.5">Volume</span>{" "}
+              <span className="text-slate-950 font-black tracking-tight">{formatPrice(stats.totalVolume)}</span>
             </div>
-            <div className="px-3.5 py-1.5 bg-white/80 border border-slate-200/80 rounded-xl shadow-xs hidden md:block">
-              <span className="text-slate-400 text-[11px] font-sans font-bold uppercase tracking-wider mr-1.5">Faturação Host:</span>{" "}
-              <span className="text-orange-600 font-black tracking-tight">{formatPrice(stats.platformRevenue)}</span>
+            <div className="px-3.5 h-9 items-center bg-white border border-slate-200 rounded-xl hidden md:flex">
+              <span className="text-slate-400 text-[11px] font-bold uppercase tracking-wide mr-1.5">Comissão</span>{" "}
+              <span className="text-slate-950 font-black tracking-tight">{formatPrice(stats.platformRevenue)}</span>
             </div>
             <button
               onClick={onRefresh}
-              className="relative p-2 bg-orange-50 hover:bg-orange-500 text-orange-600 hover:text-white rounded-xl border border-orange-100/80 transition-all duration-200 shadow-xs focus:ring-2 focus:ring-orange-500/20"
+              className="w-9 h-9 flex items-center justify-center bg-white hover:bg-slate-950 text-slate-500 hover:text-white rounded-xl border border-slate-200 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2"
               title="Sincronizar dados"
             >
-              <ICONS.RefreshCw className="animate-spin-slow" size={15} />
+              <ICONS.RefreshCw size={15} />
             </button>
           </div>
         </div>
@@ -1640,17 +1604,17 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
         <div className="flex mb-8 pb-3 border-b border-slate-200/50 overflow-x-auto scrollbar-none">
           <div className="flex gap-1.5 p-1.5 bg-slate-100/60 rounded-2xl border border-slate-200/55 max-w-full overflow-x-auto shrink-0">
             {[
-              { id: "overview", label: "Painel Geral", icon: ICONS.LayoutDashboard },
-              { id: "users", label: "Cockpit Perfis", icon: ICONS.Users },
-              { id: "support", label: "Suporte & Interceptação", icon: ICONS.MessageSquare },
-              { id: "menus", label: "Triagem Menus", icon: ICONS.Utensils },
-              { id: "reviews", label: "Reviews Denunciadas", icon: ICONS.AlertTriangle },
-              { id: "bookings", label: "Reservas & Kanban", icon: ICONS.Calendar },
-              { id: "community", label: "Bulletins Coletivos", icon: ICONS.Megaphone },
-              { id: "financial", label: "Finanças & GMV", icon: ICONS.CreditCard },
-              { id: "settings", label: "Definições Sistema", icon: ICONS.Settings },
-              { id: "logs", label: "Rastreios Audit", icon: ICONS.List },
-              { id: "backstage", label: "Sandboxes DevOps", icon: ICONS.Database },
+              { id: "overview", label: "Resumo", icon: ICONS.LayoutDashboard },
+              { id: "users", label: "Utilizadores", icon: ICONS.Users },
+              { id: "support", label: "Suporte", icon: ICONS.MessageSquare },
+              { id: "menus", label: "Menus", icon: ICONS.Utensils },
+              { id: "reviews", label: "Avaliações", icon: ICONS.AlertTriangle },
+              { id: "bookings", label: "Reservas", icon: ICONS.Calendar },
+              { id: "community", label: "Comunicações", icon: ICONS.Megaphone },
+              { id: "financial", label: "Finanças", icon: ICONS.CreditCard },
+              { id: "settings", label: "Definições", icon: ICONS.Settings },
+              { id: "logs", label: "Registo", icon: ICONS.List },
+              { id: "backstage", label: "Dev", icon: ICONS.Database },
             ].filter((tab) => tab.id !== "backstage" || import.meta.env.DEV).map((tab) => {
               const isTabActive = activeTab === tab.id;
               return (
@@ -1659,11 +1623,11 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   onClick={() => setActiveTab(tab.id as any)}
                   className={`relative flex items-center gap-2 px-3.5 py-2 rounded-xl font-bold text-[11px] sm:text-[11px] uppercase tracking-wider transition-all duration-200 cursor-pointer whitespace-nowrap ${
                     isTabActive
-                      ? "bg-white text-orange-600 shadow-xs border border-slate-200/80"
-                      : "text-slate-500 hover:text-slate-800 hover:bg-white/40"
+                      ? "bg-slate-950 text-white"
+                      : "text-slate-500 hover:text-slate-900 hover:bg-white"
                   }`}
                 >
-                  <tab.icon size={13} className={isTabActive ? "text-orange-500" : "text-slate-400"} />
+                  <tab.icon size={13} className={isTabActive ? "text-orange-400" : "text-slate-400"} />
                   <span>{tab.label}</span>
                 </button>
               );
@@ -1679,21 +1643,21 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
             {/* Top Stat Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {[
-                { label: "GMV Transacionado", val: formatPrice(stats.totalVolume), pct: "Geral", icon: ICONS.TrendingUp, color: "text-emerald-600", bg: "bg-emerald-500/5", border: "border-emerald-500/10" },
-                { label: "Comissão Plataforma", val: formatPrice(stats.platformRevenue), pct: `${( (settings.commission_rate || COMMISSION_RATE) * 100 ).toFixed(0)}% Taxa Retida`, icon: ICONS.Percent, color: "text-orange-600", bg: "bg-orange-500/5", border: "border-orange-500/10" },
-                { label: "Chefs Registados", val: `${users.filter(u=>u.role===UserRole.COOK).length} chefs`, pct: `${stats.activeCooks} ativos atualmente`, icon: ICONS.ChefHat, color: "text-indigo-600", bg: "bg-indigo-500/5", border: "border-indigo-500/10" },
-                { label: "Rituais de Vendas", val: stats.totalBookings, pct: `${stats.completedBookings} concluídas com sucesso`, icon: ICONS.Calendar, color: "text-amber-600", bg: "bg-amber-500/5", border: "border-amber-500/10" },
+                { label: "Volume transacionado", val: formatPrice(stats.totalVolume), pct: "Desde o início", icon: ICONS.TrendingUp },
+                { label: "Comissão da plataforma", val: formatPrice(stats.platformRevenue), pct: `${( (settings.commission_rate || COMMISSION_RATE) * 100 ).toFixed(0)}% retidos por reserva`, icon: ICONS.Percent },
+                { label: "Chefs registados", val: users.filter(u=>u.role===UserRole.COOK).length, pct: `${stats.activeCooks} ativos`, icon: ICONS.ChefHat },
+                { label: "Reservas", val: stats.totalBookings, pct: `${stats.completedBookings} concluídas`, icon: ICONS.Calendar },
               ].map((card, i) => (
-                <div key={i} className="bg-white border border-slate-200/80 p-6 rounded-2xl flex justify-between items-start shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5">
-                  <div className="space-y-2.5">
-                    <p className="text-[11px] text-slate-400 uppercase tracking-widest font-black">{card.label}</p>
-                    <p className={`text-2xl font-black italic tracking-tighter ${card.color}`}>{card.val}</p>
-                    <span className={`text-[11px] font-black uppercase tracking-wider px-2 py-0.5 rounded border ${card.bg} ${card.color} ${card.border}`}>
+                <div key={i} className="bg-white border border-slate-100 p-5 md:p-6 rounded-3xl shadow-[0_8px_30px_-16px_rgba(15,23,42,0.12)] flex justify-between items-start gap-3">
+                  <div className="space-y-2 min-w-0">
+                    <p className="text-[11px] text-slate-400 uppercase tracking-wide font-bold">{card.label}</p>
+                    <p className="text-3xl font-black tracking-tight text-slate-950 leading-none">{card.val}</p>
+                    <span className="inline-flex items-center h-6 px-2 rounded-lg bg-slate-50 border border-slate-100 text-[11px] font-bold uppercase tracking-wide text-slate-500 whitespace-nowrap">
                       {card.pct}
                     </span>
                   </div>
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${card.bg} border ${card.border}`}>
-                    <card.icon className={`${card.color}`} size={16} />
+                  <div className="w-9 h-9 shrink-0 rounded-xl bg-slate-950 text-white flex items-center justify-center [&>svg]:block">
+                    <card.icon size={15} />
                   </div>
                 </div>
               ))}
@@ -1707,7 +1671,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     <div className="w-8 h-8 rounded-lg bg-orange-50 flex items-center justify-center border border-orange-100">
                       <ICONS.TrendingUp className="text-orange-500" size={18} />
                     </div>
-                    <h3 className="text-lg font-black tracking-tight uppercase italic text-orange-500">
+                    <h3 className="text-lg font-black tracking-tight uppercase  text-orange-500">
                       Tendência de Procura & Análise de Crescimento
                     </h3>
                   </div>
@@ -1807,7 +1771,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                       <span className="text-slate-500">Transacionado (GMV):</span>
                                       <span className="font-black text-emerald-600 text-sm">€{data.gmv}</span>
                                     </div>
-                                    <div className="flex items-center justify-between gap-6 text-[11px] text-slate-400 italic">
+                                    <div className="flex items-center justify-between gap-6 text-[11px] text-slate-400 ">
                                       <span>Total Registadas:</span>
                                       <span>{data.total} rituais</span>
                                     </div>
@@ -1931,7 +1895,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                       <span className="text-slate-500 text-red-500 font-semibold">Cancelamentos:</span>
                                       <span className="font-black text-red-500 text-sm">{data.cancelled}</span>
                                     </div>
-                                    <div className="text-[11px] text-slate-400 italic font-bold border-t border-slate-50 pt-1.5 flex items-center justify-between">
+                                    <div className="text-[11px] text-slate-400  font-bold border-t border-slate-50 pt-1.5 flex items-center justify-between">
                                       <span>Taxa de Conversão:</span>
                                       <span className="text-slate-700">
                                         {data.total > 0 ? ((data.completed / data.total) * 100).toFixed(0) : 0}%
@@ -1980,7 +1944,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   <div className="w-8 h-8 rounded-lg bg-orange-50 flex items-center justify-center border border-orange-100">
                     <ICONS.Sparkles className="text-orange-500" size={18} />
                   </div>
-                  <h3 className="text-lg font-black tracking-tight uppercase italic text-orange-500">
+                  <h3 className="text-lg font-black tracking-tight uppercase  text-orange-500">
                     AI Insights & Fricção de Negócio
                   </h3>
                 </div>
@@ -2003,10 +1967,10 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         key={alert.id}
                         className={`p-4 rounded-2xl border flex items-start gap-3 justify-between ${
                           alert.type === "critical"
-                            ? "bg-red-50 border-red-150"
+                            ? "bg-red-50 border-red-100"
                             : alert.type === "warning"
                             ? "bg-orange-50 border-orange-100"
-                            : "bg-indigo-50 border-indigo-150"
+                            : "bg-slate-50 border-slate-100"
                         }`}
                       >
                         <div className="flex items-start gap-3">
@@ -2016,18 +1980,18 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                 ? "text-red-500"
                                 : alert.type === "warning"
                                 ? "text-orange-500"
-                                : "text-indigo-500"
+                                : "text-slate-500"
                             }
                             size={18}
                           />
                           <div>
                             <p
-                              className={`text-xs font-black uppercase italic ${
+                              className={`text-xs font-black uppercase  ${
                                 alert.type === "critical"
                                   ? "text-red-600"
                                   : alert.type === "warning"
                                   ? "text-orange-600"
-                                  : "text-indigo-600"
+                                  : "text-slate-600"
                               }`}
                             >
                               {alert.title}
@@ -2047,7 +2011,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   <div className="w-8 h-8 rounded-lg bg-orange-50 flex items-center justify-center border border-orange-100">
                     <ICONS.Target className="text-orange-500" size={18} />
                   </div>
-                  <h3 className="text-lg font-black tracking-tight uppercase italic text-orange-500">
+                  <h3 className="text-lg font-black tracking-tight uppercase  text-orange-500">
                     Plano de Ação Executivo
                   </h3>
                 </div>
@@ -2072,7 +2036,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 {/* Combined Tasks List */}
                 <div className="space-y-2 max-h-[220px] overflow-y-auto pr-2 custom-scrollbar">
                   {activeToDoList.length === 0 ? (
-                    <p className="text-xs text-slate-500 italic text-center py-8">Nenhuma tarefa operacional registada.</p>
+                    <p className="text-xs text-slate-500  text-center py-8">Nenhuma tarefa operacional registada.</p>
                   ) : (
                     activeToDoList.map((t) => (
                       <div
@@ -2121,7 +2085,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
             {/* Header with quick filters */}
             <div className="bg-white border border-slate-200/80 p-6 rounded-3xl space-y-4 shadow-sm">
               <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-                <h2 className="text-xl font-black italic uppercase text-orange-500 tracking-tight">
+                <h2 className="text-xl font-black  uppercase text-orange-500 tracking-tight">
                   Tabela Automática de Clientes, Chefs & Staff
                 </h2>
                 <div className="flex flex-wrap gap-2 w-full md:w-auto items-center">
@@ -2180,7 +2144,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   <tbody className="divide-y divide-slate-100">
                     {sortedAndFilteredUsers.length === 0 ? (
                       <tr>
-                        <td colSpan={5} className="py-20 text-center text-slate-400 italic text-xs">
+                        <td colSpan={5} className="py-20 text-center text-slate-400  text-xs">
                           Nenhum utilizador encontrado com esta filtragem.
                         </td>
                       </tr>
@@ -2204,7 +2168,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                   )}
                                 </div>
                                 <div>
-                                  <p className="text-xs font-black uppercase italic tracking-tight text-slate-800">{user.nome}</p>
+                                  <p className="text-xs font-black uppercase  tracking-tight text-slate-800">{user.nome}</p>
                                   <p className="text-[11px] text-slate-400">{user.email}</p>
                                 </div>
                               </div>
@@ -2217,8 +2181,8 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                   user.role === UserRole.COOK
                                     ? "bg-amber-50 text-amber-700 border-amber-100"
                                     : user.role === UserRole.ADMIN
-                                    ? "bg-purple-50 text-purple-700 border-purple-100"
-                                    : "bg-slate-100 text-slate-650 border-slate-200"
+                                    ? "bg-slate-50 text-slate-700 border-slate-100"
+                                    : "bg-slate-100 text-slate-600 border-slate-200"
                                 }`}
                               >
                                 {user.role}
@@ -2226,7 +2190,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             </td>
 
                             {/* Faturação do usuário */}
-                            <td className="px-6 py-4 font-mono text-xs font-bold text-slate-650">
+                            <td className="px-6 py-4 font-mono text-xs font-bold text-slate-600">
                               {formatPrice(volumeCalculated)}
                             </td>
 
@@ -2263,7 +2227,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => onImpersonateUser?.(user)}
-                                  className="relative p-1 px-2.5 bg-indigo-50 border border-indigo-200 hover:bg-indigo-600 hover:text-white rounded-lg text-[11px] uppercase font-bold text-indigo-700 transition-all flex items-center gap-1 shadow-2xs"
+                                  className="relative p-1 px-2.5 bg-slate-50 border border-slate-200 hover:bg-slate-600 hover:text-white rounded-lg text-[11px] uppercase font-bold text-slate-700 transition-all flex items-center gap-1 shadow-2xs"
                                   title="Ver aplicação como este utilizador"
                                 >
                                   <ICONS.Eye size={11} />
@@ -2323,7 +2287,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             setSelectedUser(null);
                             onImpersonateUser?.(u);
                           }}
-                          className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-[11px] font-black uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-md active:scale-95"
+                          className="px-3 py-1.5 bg-slate-600 hover:bg-slate-700 text-white rounded-xl text-[11px] font-black uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-md active:scale-95"
                           title="Entrar/Ver aplicação como este utilizador"
                         >
                           <ICONS.Eye size={12} />
@@ -2339,7 +2303,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     </div>
 
                     {/* Informação básica da conta */}
-                    <div className="grid grid-cols-2 gap-4 mb-6 text-[11px] bg-slate-50 p-4 rounded-xl border border-slate-150/60 font-mono">
+                    <div className="grid grid-cols-2 gap-4 mb-6 text-[11px] bg-slate-50 p-4 rounded-xl border border-slate-100/60 font-mono">
                       <div>
                         <span className="text-slate-400">Perfil:</span>{" "}
                         <span className="text-slate-700">{selectedUser.role}</span>
@@ -2359,8 +2323,8 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     </div>
 
                     {/* Módulo 1 Action panel - Ban Account, Change Roles, Inject Loyalty */}
-                    <div className="bg-slate-50/50 border border-slate-150 rounded-2xl p-6 mb-6 space-y-4">
-                      <h4 className="text-xs font-black uppercase text-orange-500 italic">Central de Super-Poderes</h4>
+                    <div className="bg-slate-50/50 border border-slate-100 rounded-2xl p-6 mb-6 space-y-4">
+                      <h4 className="text-xs font-black uppercase text-orange-500 ">Central de Super-Poderes</h4>
                       
                       <div className="space-y-4">
                         {/* Aprovação de candidatura de chef */}
@@ -2412,7 +2376,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                     approvedByAdmin: newBypass ? true : selectedUser.approvedByAdmin
                                   });
                                   await supabaseService.createAdminLog(
-                                    "ADMIN",
+                                   "ADMIN",
                                     newBypass ? "BYPASS_HACCP_ENABLED" : "BYPASS_HACCP_DISABLED",
                                     selectedUser.id,
                                     `Bypass de restrições HACCP/Docs ${newBypass ? "ativado" : "desativado"} para ${selectedUser.nome}`
@@ -2423,7 +2387,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                     newBypass
                                       ? "Bypass de HACCP & Documentação ATIVADO! Chef visível sem restrições."
                                       : "Bypass Desativado. Regras padrão de aprovação restabelecidas.",
-                                    "success"
+                                   "success"
                                   );
                                   onRefresh();
                                 } catch (err) {
@@ -2442,7 +2406,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           </div>
                         </div>
                         {/* Change state status */}
-                        <div className="space-y-1.5 border-b border-slate-105 pb-4">
+                        <div className="space-y-1.5 border-b border-slate-100 pb-4">
                           <label className="text-[11px] text-slate-500 uppercase font-black tracking-wider block">Estado da Conta & Suspensão</label>
                           
                           <div className="bg-white border border-slate-200 p-3 rounded-xl flex items-center justify-between gap-3 shadow-sm">
@@ -2456,13 +2420,13 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                     : "bg-emerald-500"
                                 }`}
                               />
-                              <span className="text-[11px] font-black uppercase italic tracking-tight text-slate-700">
+                              <span className="text-[11px] font-black uppercase  tracking-tight text-slate-700">
                                 {selectedUser.status === UserStatus.SUSPENDED ? "Conta Suspensa / Banida" : `Conta ${statusLabel(selectedUser.status)}`}
                               </span>
                             </div>
                             {selectedUser.admin_notes && (
-                              <span className="text-[11px] text-red-500 font-medium max-w-[180px] truncate italic" title={selectedUser.admin_notes}>
-                                "{selectedUser.admin_notes}"
+                              <span className="text-[11px] text-red-500 font-medium max-w-[180px] truncate " title={selectedUser.admin_notes}>
+                               "{selectedUser.admin_notes}"
                               </span>
                             )}
                           </div>
@@ -2540,7 +2504,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                 handleUpdateLoyaltyPoints(selectedUser.id, parseInt(inputEl.value) || 0);
                               }
                             }}
-                            className="relative px-3 py-1 bg-indigo-600 hover:bg-indigo-750 text-white font-bold rounded text-[11px] uppercase before:absolute before:inset-y-[-8px] before:inset-x-0 before:sm:hidden before:content-['']"
+                            className="relative px-3 py-1 bg-slate-600 hover:bg-slate-700 text-white font-bold rounded text-[11px] uppercase before:absolute before:inset-y-[-8px] before:inset-x-0 before:sm:hidden before:content-['']"
                           >
                             Atualizar Saldo
                           </button>
@@ -2549,10 +2513,10 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     </div>
 
                     {/* Módulo 3 - Edição Direta de Perfil */}
-                    <div className="bg-slate-50/50 border border-slate-150 rounded-2xl p-6 mb-6 space-y-4">
+                    <div className="bg-slate-50/50 border border-slate-100 rounded-2xl p-6 mb-6 space-y-4">
                       <div className="flex items-center gap-2">
                         <ICONS.Edit3 size={14} className="text-orange-500" />
-                        <h4 className="text-xs font-black uppercase text-orange-500 italic">Edição Direta de Perfil</h4>
+                        <h4 className="text-xs font-black uppercase text-orange-500 ">Edição Direta de Perfil</h4>
                       </div>
                       <p className="text-[11px] text-slate-500">
                         Corrige pequenos erros cadastrais a pedido do utilizador (ex: IBAN do chef, morada de entrega, telefone ou NIF).
@@ -2586,7 +2550,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               name="nome"
                               defaultValue={selectedUser.nome}
                               required
-                              className="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-705 outline-none focus:border-orange-500"
+                              className="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-700 outline-none focus:border-orange-500"
                             />
                           </div>
                           <div className="space-y-1">
@@ -2597,7 +2561,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               name="email"
                               defaultValue={selectedUser.email}
                               required
-                              className="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-705 outline-none focus:border-orange-500"
+                              className="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-700 outline-none focus:border-orange-500"
                             />
                           </div>
                         </div>
@@ -2609,7 +2573,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               type="text"
                               name="telefone"
                               defaultValue={selectedUser.telefone || ""}
-                              className="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-705 outline-none focus:border-orange-500"
+                              className="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-700 outline-none focus:border-orange-500"
                             />
                           </div>
                           <div className="space-y-1">
@@ -2618,7 +2582,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               type="text"
                               name="nif"
                               defaultValue={selectedUser.nif || ""}
-                              className="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-705 outline-none focus:border-orange-500"
+                              className="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-700 outline-none focus:border-orange-500"
                             />
                           </div>
                         </div>
@@ -2631,7 +2595,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               name="iban"
                               defaultValue={selectedUser.iban || ""}
                               placeholder="PT50 0007 0000 ..."
-                              className="w-full px-3 py-1.5 bg-amber-50/30 border border-amber-200 rounded-lg text-xs font-mono text-slate-705 outline-none focus:border-orange-500"
+                              className="w-full px-3 py-1.5 bg-amber-50/30 border border-amber-200 rounded-lg text-xs font-mono text-slate-700 outline-none focus:border-orange-500"
                             />
                           </div>
                         )}
@@ -2642,7 +2606,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             type="text"
                             name="morada"
                             defaultValue={selectedUser.morada || ""}
-                            className="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-705 outline-none focus:border-orange-500"
+                            className="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-700 outline-none focus:border-orange-500"
                           />
                         </div>
 
@@ -2657,80 +2621,51 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     </div>
 
                     {/* Módulo 3 - Segurança & Recuperação */}
-                    <div className="bg-slate-50/50 border border-slate-150 rounded-2xl p-6 mb-6 space-y-4">
+                    <div className="bg-slate-50/50 border border-slate-100 rounded-2xl p-6 mb-6 space-y-4">
                       <div className="flex items-center gap-2">
                         <ICONS.Lock size={14} className="text-orange-500" />
-                        <h4 className="text-xs font-black uppercase text-orange-500 italic">Segurança & Recuperação de Acesso</h4>
+                        <h4 className="text-xs font-black uppercase text-orange-500 ">Segurança & Recuperação de Acesso</h4>
                       </div>
                       <p className="text-[11px] text-slate-500">
-                        Ajuda o utilizador que perdeu o acesso à conta redefinindo a palavra-passe ou gerando um link direto de recuperação.
+                        Ajuda o utilizador que perdeu o acesso à conta.
                       </p>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-b border-slate-100 pb-4">
-                        {/* Reset password directly */}
-                        <form
-                          onSubmit={(e) => {
-                            e.preventDefault();
-                            const fd = new FormData(e.currentTarget);
-                            const newPass = fd.get("newPassword") as string;
-                            handleResetPasswordDirect(selectedUser.id, newPass);
-                            e.currentTarget.reset();
-                          }}
-                          className="space-y-2 text-left"
+                      <div className="border-b border-slate-100 pb-4">
+                        <button
+                          type="button"
+                          onClick={() => handleGenerateRecoveryLink(selectedUser)}
+                          disabled={isActionPending !== null}
+                          className="w-full h-11 bg-slate-950 hover:bg-orange-500 disabled:opacity-50 text-white rounded-xl text-[11px] font-black uppercase tracking-wider transition-colors flex items-center justify-center gap-2 active:scale-[0.98]"
                         >
-                          <label className="text-[11px] text-slate-500 uppercase font-bold block">Definir Nova Palavra-Passe</label>
-                          <div className="flex gap-2">
-                            <input
-                              type="text"
-                              name="newPassword"
-                              placeholder="Mínimo 6 caracteres..."
-                              required
-                              className="flex-1 px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-800 outline-none focus:border-orange-500"
-                            />
-                            <button
-                              type="submit"
-                              disabled={isActionPending !== null}
-                              className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-[11px] font-bold uppercase transition-all disabled:opacity-50"
-                            >
-                              Definir
-                            </button>
-                          </div>
-                        </form>
-
-                        {/* Send reset recovery link */}
-                        <div className="space-y-2 flex flex-col justify-end">
-                          <label className="text-[11px] text-slate-500 uppercase font-bold block">Recuperação de Acesso</label>
-                          <button
-                            type="button"
-                            onClick={() => handleGenerateRecoveryLink(selectedUser)}
-                            className="relative w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold rounded-xl text-[11px] uppercase shadow transition-all flex items-center justify-center gap-1.5"
-                          >
-                            <ICONS.Link size={12} />
-                            Enviar Email de Recuperação
-                          </button>
-                        </div>
+                          <ICONS.Link size={13} />
+                          Enviar email de recuperação
+                        </button>
+                        <p className="text-[11px] text-slate-400 mt-2 leading-snug">
+                          O utilizador recebe um link assinado pelo Supabase e escolhe a nova palavra-passe.
+                          Ninguém, nem tu, chega a ver a palavra-passe dele.
+                        </p>
                       </div>
 
                     </div>
 
                     {/* Historical direct bookings of user */}
-                    <div className="space-y-3 mb-6 bg-slate-50/50 border border-slate-150 p-6 rounded-2xl">
-                      <h4 className="text-xs font-black uppercase text-orange-500 italic">Histórico de Transações</h4>
+                    <div className="space-y-3 mb-6 bg-slate-50/50 border border-slate-100 p-6 rounded-2xl">
+                      <h4 className="text-xs font-black uppercase text-orange-500 ">Histórico de Transações</h4>
                       <div className="space-y-2 max-h-[150px] overflow-y-auto pr-2 custom-scrollbar text-[11px]">
                         {bookings.filter((b) => b.clientId === selectedUser.id || b.cookId === selectedUser.id).length === 0 ? (
-                          <p className="text-slate-400 italic">Nenhum serviço agendado ou efetuado por este utilizador.</p>
+                          <p className="text-slate-400 ">Nenhum serviço agendado ou efetuado por este utilizador.</p>
                         ) : (
                           bookings
                              .filter((b) => b.clientId === selectedUser.id || b.cookId === selectedUser.id)
                              .map((b) => (
-                               <div key={b.id} className="p-3 bg-white rounded-xl border border-slate-150/60 flex justify-between items-center shadow-inner">
+                               <div key={b.id} className="p-3 bg-white rounded-xl border border-slate-100/60 flex justify-between items-center shadow-inner">
                                  <div>
                                    <p className="font-bold text-slate-700">#{b.id.slice(0, 8)} - {b.menu_selected}</p>
                                    <p className="text-[11px] text-slate-400">{b.data} • {b.clientName} → {b.cookName}</p>
                                  </div>
                                  <div className="text-right">
                                    <p className="font-bold text-amber-600">{formatPrice(b.valorTotal)}</p>
-                                   <p className="text-[11px] uppercase font-mono text-indigo-600">{b.status}</p>
+                                   <p className="text-[11px] uppercase font-mono text-slate-600">{b.status}</p>
                                  </div>
                                </div>
                              ))
@@ -2741,10 +2676,10 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     {/* If CHEFE: Direct menu management block (Módulo 1 requirement) */}
                     {selectedUser.role === UserRole.COOK && (
                       <div className="space-y-4 border-t border-slate-200/80 pt-6">
-                        <h4 className="text-xs font-black uppercase text-orange-500 italic">Chef Menu Manager Direct</h4>
+                        <h4 className="text-xs font-black uppercase text-orange-500 ">Chef Menu Manager Direct</h4>
                         <div className="space-y-4">
                           {allMenus.filter((m) => m.cookId === selectedUser.id).length === 0 ? (
-                            <p className="text-xs text-slate-500 italic">Este chef não disponibiliza qualquer menu no momento.</p>
+                            <p className="text-xs text-slate-500 ">Este chef não disponibiliza qualquer menu no momento.</p>
                           ) : (
                             allMenus
                               .filter((m) => m.cookId === selectedUser.id)
@@ -2764,7 +2699,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                     };
                                     handleSaveChefMenuDirect(edited);
                                   }}
-                                  className="p-4 bg-slate-50 rounded-xl border border-slate-150 space-y-3"
+                                  className="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-3"
                                 >
                                   <div className="flex justify-between items-center border-b border-slate-100 pb-2">
                                     <span className="text-[11px] font-black uppercase text-orange-600">Menu: {menu.nome}</span>
@@ -2839,15 +2774,15 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     {/* If CHEFE: Ratings & Reviews Moderation Form (Módulo 3 requirement) */}
                     {selectedUser.role === UserRole.COOK && (
                       <div className="space-y-4 border-t border-slate-200/80 pt-6 mt-6 text-left animate-in fade-in duration-200">
-                        <span className="text-xs font-black uppercase text-orange-500 italic block">Moderação de Avaliações de Clientes</span>
+                        <span className="text-xs font-black uppercase text-orange-500  block">Moderação de Avaliações de Clientes</span>
                         <div className="space-y-3 max-h-[250px] overflow-y-auto pr-2 custom-scrollbar">
                           {isLoadingReviews ? (
-                            <p className="text-[11px] text-slate-400 italic font-sans block py-4 animate-pulse">A carregar registo de comentários...</p>
+                            <p className="text-[11px] text-slate-400  font-sans block py-4 animate-pulse">A carregar registo de comentários...</p>
                           ) : chefReviews.length === 0 ? (
-                            <p className="text-[11px] text-slate-500 italic font-sans py-2">Este chef não possui avaliações no momento.</p>
+                            <p className="text-[11px] text-slate-500  font-sans py-2">Este chef não possui avaliações no momento.</p>
                           ) : (
                             chefReviews.map((r) => (
-                              <div key={r.id} className="p-3 bg-slate-50 rounded-xl border border-slate-150 text-[11px] space-y-2 relative group text-left">
+                              <div key={r.id} className="p-3 bg-slate-50 rounded-xl border border-slate-100 text-[11px] space-y-2 relative group text-left">
                                 <div className="flex justify-between items-start gap-2">
                                   <div>
                                     <span className="font-extrabold text-slate-700 block text-[11px]">{r.clientName}</span>
@@ -2865,13 +2800,13 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                   <button
                                     onClick={() => handleDeleteReview(r.id)}
                                     disabled={isActionPending === r.id}
-                                    className="px-2 py-1 bg-red-50 text-red-650 hover:bg-red-500 hover:text-white rounded border border-red-100 transition-all uppercase text-[11px] font-bold shrink-0 self-start disabled:opacity-40"
+                                    className="px-2 py-1 bg-red-50 text-red-600 hover:bg-red-500 hover:text-white rounded border border-red-100 transition-all uppercase text-[11px] font-bold shrink-0 self-start disabled:opacity-40"
                                     title="Remover avaliação abusivamente injusta"
                                   >
                                     Eliminar
                                   </button>
                                 </div>
-                                <p className="text-slate-650 italic leading-relaxed whitespace-pre-wrap font-sans block py-0.5">{r.comment}</p>
+                                <p className="text-slate-600  leading-relaxed whitespace-pre-wrap font-sans block py-0.5">{r.comment}</p>
                                 {r.created_at && (
                                   <span className="text-[11px] text-slate-400 block text-right font-mono">
                                     {new Date(r.created_at).toLocaleString()}
@@ -2907,9 +2842,9 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
         {activeTab === "menus" && (
           <div className="space-y-6 animate-in fade-in duration-200">
             {/* Header Title with Scale Info */}
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-left border-b border-dashed border-slate-150 pb-4">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-left border-b border-dashed border-slate-100 pb-4">
               <div className="space-y-1">
-                <h2 className="text-xl font-black italic uppercase text-orange-500 tracking-tight">
+                <h2 className="text-xl font-black  uppercase text-orange-500 tracking-tight">
                   Hub de Moderação & Curadoria de Pratos (Big Data Scale)
                 </h2>
                 <p className="text-xs text-slate-500 mt-1">
@@ -2939,7 +2874,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 }`}
               >
                 <span>⚠️ Aguardar Revisão</span>
-                <span className={`px-2 py-0.5 rounded-full text-[11px] font-mono ${menusStatusTab === "pending" ? "bg-white text-orange-600" : "bg-slate-250 text-slate-700"}`}>
+                <span className={`px-2 py-0.5 rounded-full text-[11px] font-mono ${menusStatusTab === "pending" ? "bg-white text-orange-600" : "bg-slate-200 text-slate-700"}`}>
                   {filteredAndCategorizedMenus.pendingCount}
                 </span>
               </button>
@@ -2955,7 +2890,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 }`}
               >
                 <span>✓ Ativos</span>
-                <span className={`px-2 py-0.5 rounded-full text-[11px] font-mono ${menusStatusTab === "active" ? "bg-white text-orange-600" : "bg-slate-250 text-slate-700"}`}>
+                <span className={`px-2 py-0.5 rounded-full text-[11px] font-mono ${menusStatusTab === "active" ? "bg-white text-orange-600" : "bg-slate-200 text-slate-700"}`}>
                   {filteredAndCategorizedMenus.activeCount}
                 </span>
               </button>
@@ -2971,7 +2906,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 }`}
               >
                 <span>✕ Rejeitados/Arquivo</span>
-                <span className={`px-2 py-0.5 rounded-full text-[11px] font-mono ${menusStatusTab === "rejected" ? "bg-white text-orange-600" : "bg-slate-250 text-slate-700"}`}>
+                <span className={`px-2 py-0.5 rounded-full text-[11px] font-mono ${menusStatusTab === "rejected" ? "bg-white text-orange-600" : "bg-slate-200 text-slate-700"}`}>
                   {filteredAndCategorizedMenus.rejectedCount}
                 </span>
               </button>
@@ -3103,7 +3038,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   <tbody className="divide-y divide-slate-100">
                     {filteredAndCategorizedMenus.list.length === 0 ? (
                       <tr>
-                        <td colSpan={8} className="py-24 text-center text-slate-400 italic font-mono text-xs">
+                        <td colSpan={8} className="py-24 text-center text-slate-400  font-mono text-xs">
                           Nenhum prato corresponde aos critérios de revisão de dados.
                         </td>
                       </tr>
@@ -3174,8 +3109,8 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                 <td className="px-6 py-3">
                                   <span className={`px-2 py-0.5 rounded text-[11px] font-black uppercase tracking-wider inline-block ${
                                     menu.type === "experience" 
-                                      ? "bg-indigo-50 text-indigo-700 border border-indigo-150" 
-                                      : "bg-teal-50 text-teal-700 border border-teal-150"
+                                      ? "bg-slate-50 text-slate-700 border border-slate-100" 
+                                      : "bg-emerald-50 text-emerald-700 border border-emerald-100"
                                   }`}>
                                     {menu.type}
                                   </span>
@@ -3213,15 +3148,15 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                 {/* Active status badge representation */}
                                 <td className="px-6 py-3">
                                   {menu.isAvailable === true ? (
-                                    <span className="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-150 rounded text-[11px] font-bold uppercase inline-block">
+                                    <span className="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-100 rounded text-[11px] font-bold uppercase inline-block">
                                       ATIVO
                                     </span>
                                   ) : menu.isAvailable === false && (menu.adminNotes || menu.admin_notes) ? (
-                                    <span className="px-2 py-0.5 bg-red-50 text-red-700 border border-red-150 rounded text-[11px] font-bold uppercase inline-block">
+                                    <span className="px-2 py-0.5 bg-red-50 text-red-700 border border-red-100 rounded text-[11px] font-bold uppercase inline-block">
                                       REJEITADO
                                     </span>
                                   ) : (
-                                    <span className="px-2 py-0.5 bg-amber-50 text-amber-750 border border-amber-150 rounded text-[11px] font-bold uppercase inline-block animate-pulse">
+                                    <span className="px-2 py-0.5 bg-amber-50 text-amber-700 border border-amber-100 rounded text-[11px] font-bold uppercase inline-block animate-pulse">
                                       REVISÃO
                                     </span>
                                   )}
@@ -3258,7 +3193,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                       <div className="md:col-span-7 space-y-4">
                                         <div>
                                           <span className="text-[11px] font-black uppercase text-slate-400 block tracking-wider">Descrição Completa do Prato</span>
-                                          <p className="text-xs text-slate-700 mt-1.5 leading-relaxed bg-white p-3.5 rounded-xl border border-slate-150 font-bold">
+                                          <p className="text-xs text-slate-700 mt-1.5 leading-relaxed bg-white p-3.5 rounded-xl border border-slate-100 font-bold">
                                             {menu.descricao || "Sem descrição disponível."}
                                           </p>
                                         </div>
@@ -3298,13 +3233,13 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                         <div className="grid grid-cols-3 gap-2">
                                           <button
                                             onClick={() => handleModerateMenu(menu, "live")}
-                                            className="py-2 px-1 bg-emerald-50 hover:bg-emerald-500 border border-emerald-150 hover:border-emerald-500 text-emerald-700 hover:text-white rounded-lg text-[11px] font-black uppercase tracking-wider transition-all duration-150 cursor-pointer text-center"
+                                            className="py-2 px-1 bg-emerald-50 hover:bg-emerald-500 border border-emerald-100 hover:border-emerald-500 text-emerald-700 hover:text-white rounded-lg text-[11px] font-black uppercase tracking-wider transition-all duration-150 cursor-pointer text-center"
                                           >
                                             Aprovar
                                           </button>
                                           <button
                                             onClick={() => handleModerateMenu(menu, "rejected")}
-                                            className="py-2 px-1 bg-red-50 hover:bg-red-500 border border-red-150 hover:border-red-500 text-red-700 hover:text-white rounded-lg text-[11px] font-black uppercase tracking-wider transition-all duration-150 cursor-pointer text-center"
+                                            className="py-2 px-1 bg-red-50 hover:bg-red-500 border border-red-100 hover:border-red-500 text-red-700 hover:text-white rounded-lg text-[11px] font-black uppercase tracking-wider transition-all duration-150 cursor-pointer text-center"
                                           >
                                             Rejeitar
                                           </button>
@@ -3379,7 +3314,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
             {/* Header and description */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-left">
               <div>
-                <h2 className="text-xl font-black italic uppercase text-orange-500 tracking-tight">
+                <h2 className="text-xl font-black  uppercase text-orange-500 tracking-tight">
                   Moderação de Conteúdo & Avaliações
                 </h2>
                 <p className="text-xs text-slate-500 mt-1">
@@ -3477,7 +3412,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       if (list.length === 0) {
                         return (
                           <tr>
-                            <td colSpan={6} className="py-20 text-center text-slate-400 italic font-mono text-xs">
+                            <td colSpan={6} className="py-20 text-center text-slate-400  font-mono text-xs">
                               Nenhuma avaliação encontrada nesta categoria.
                             </td>
                           </tr>
@@ -3529,8 +3464,8 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
                             {/* Comment */}
                             <td className="px-6 py-4 max-w-xs text-left">
-                              <p className="text-xs text-slate-600 font-medium italic truncate" title={rev.comment}>
-                                "{rev.comment}"
+                              <p className="text-xs text-slate-600 font-medium  truncate" title={rev.comment}>
+                               "{rev.comment}"
                               </p>
                             </td>
 
@@ -3538,12 +3473,12 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             <td className="px-6 py-4 text-left">
                               {rev.isFlagged ? (
                                 <div className="flex flex-col gap-1 items-start">
-                                  <span className="px-2 py-0.5 bg-red-50 text-red-700 border border-red-150 rounded text-[11px] font-bold uppercase inline-block">
+                                  <span className="px-2 py-0.5 bg-red-50 text-red-700 border border-red-100 rounded text-[11px] font-bold uppercase inline-block">
                                     DENUNCIADA
                                   </span>
                                   {rev.flaggedReason && (
-                                    <span className="text-[11px] text-red-500 font-semibold italic max-w-[200px] truncate" title={rev.flaggedReason}>
-                                      "{rev.flaggedReason}"
+                                    <span className="text-[11px] text-red-500 font-semibold  max-w-[200px] truncate" title={rev.flaggedReason}>
+                                     "{rev.flaggedReason}"
                                     </span>
                                   )}
                                 </div>
@@ -3552,7 +3487,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                   OCULTADA
                                 </span>
                               ) : (
-                                <span className="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-150 rounded text-[11px] font-bold uppercase inline-block">
+                                <span className="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-100 rounded text-[11px] font-bold uppercase inline-block">
                                   APROVADA / ATIVA
                                 </span>
                               )}
@@ -3626,7 +3561,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
           <div className="space-y-8 animate-in fade-in duration-200">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h2 className="text-xl font-black italic uppercase text-orange-500 tracking-tight">
+                <h2 className="text-xl font-black  uppercase text-orange-500 tracking-tight">
                   Logística Reservas & Kanban Pipeline
                 </h2>
                 <p className="text-xs text-slate-500 mt-1">
@@ -3687,7 +3622,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
                     <div className="flex flex-col gap-3 max-h-[500px] overflow-y-auto pr-1 flex-1 custom-scrollbar">
                       {columnBookings.length === 0 ? (
-                        <div className="py-12 text-center text-slate-400 text-[11px] italic">Sem reservas nesta fase.</div>
+                        <div className="py-12 text-center text-slate-400 text-[11px] ">Sem reservas nesta fase.</div>
                       ) : (
                         columnBookings.map((b) => (
                           <div
@@ -3723,7 +3658,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
                             {/* Service Pin details if accepted */}
                             {b.service_pin && (
-                              <div className="p-1 px-2 bg-indigo-50 text-indigo-700 text-[11px] font-mono rounded border border-indigo-100 block shrink-0">
+                              <div className="p-1 px-2 bg-slate-50 text-slate-700 text-[11px] font-mono rounded border border-slate-100 block shrink-0">
                                 PIN: {b.service_pin}
                               </div>
                             )}
@@ -3739,7 +3674,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                 </button>
                                 <button
                                   onClick={() => handleUpdateBookingStatusAdmin(b.id, BookingStatus.COMPLETED)}
-                                  className="relative flex-1 py-1 bg-indigo-50 hover:bg-indigo-500 text-indigo-700 hover:text-white text-[11px] uppercase font-bold rounded border border-indigo-100 tracking-wider transition-all before:absolute before:inset-y-[-8px] before:inset-x-0 before:sm:hidden before:content-['']"
+                                  className="relative flex-1 py-1 bg-slate-50 hover:bg-slate-500 text-slate-700 hover:text-white text-[11px] uppercase font-bold rounded border border-slate-100 tracking-wider transition-all before:absolute before:inset-y-[-8px] before:inset-x-0 before:sm:hidden before:content-['']"
                                 >
                                   Concluir
                                 </button>
@@ -3766,7 +3701,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-in fade-in duration-200">
                 <div className="w-full max-w-lg bg-white border border-slate-200 rounded-2xl p-6 shadow-2xl space-y-6 text-slate-800">
                   <div className="flex justify-between items-center border-b border-slate-100 pb-3">
-                    <h3 className="text-sm font-black uppercase text-orange-500 italic">Resolução de Disputa e Operações</h3>
+                    <h3 className="text-sm font-black uppercase text-orange-500 ">Resolução de Disputa e Operações</h3>
                     <button
                       onClick={() => setSelectedBookingForDispute(null)}
                       className="relative p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-700 before:absolute before:-inset-2 before:sm:-inset-0 before:content-['']"
@@ -3828,7 +3763,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         handleRescheduleBooking(selectedBookingForDispute.id);
                         setSelectedBookingForDispute(null);
                       }}
-                      className="relative w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold uppercase text-xs rounded-xl shadow-md transition-all active:scale-97 before:absolute before:inset-y-[-8px] before:inset-x-0 before:sm:hidden before:content-['']"
+                      className="relative w-full py-3 bg-slate-600 hover:bg-slate-700 text-white font-extrabold uppercase text-xs rounded-xl shadow-md transition-all active:scale-97 before:absolute before:inset-y-[-8px] before:inset-x-0 before:sm:hidden before:content-['']"
                     >
                       Confirmar Reagendamento
                     </button>
@@ -3836,7 +3771,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
                   {/* Operational Chat audit history block */}
                   <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl space-y-3 text-left">
-                    <span className="text-[11px] font-black uppercase text-indigo-600 flex items-center gap-1.5">
+                    <span className="text-[11px] font-black uppercase text-slate-600 flex items-center gap-1.5">
                       <ICONS.MessageSquare size={14} /> Auditoria de Chat Interno
                     </span>
                     <p className="text-[11px] text-slate-500 leading-relaxed font-sans">
@@ -3844,15 +3779,15 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     </p>
                     <div className="bg-white border border-slate-200 rounded-lg p-3 max-h-[160px] overflow-y-auto space-y-2.5 custom-scrollbar text-[11px]">
                       {isLoadingDisputeMessages ? (
-                        <p className="text-center text-slate-400 italic font-sans block py-4 animate-pulse">A carregar registo do chat...</p>
+                        <p className="text-center text-slate-400  font-sans block py-4 animate-pulse">A carregar registo do chat...</p>
                       ) : disputeMessages.length === 0 ? (
-                        <p className="text-center text-slate-400 block py-4 italic font-sans animate-pulse">Sem mensagens trocadas entre estes perfis.</p>
+                        <p className="text-center text-slate-400 block py-4  font-sans animate-pulse">Sem mensagens trocadas entre estes perfis.</p>
                       ) : (
                         disputeMessages.map((m) => {
                           const isCookSender = m.sender_id === selectedBookingForDispute.cookId;
                           return (
                             <div key={m.id} className="space-y-0.5">
-                              <span className={`font-black text-[11px] uppercase tracking-wider block ${isCookSender ? 'text-amber-600' : 'text-slate-655'}`}>
+                              <span className={`font-black text-[11px] uppercase tracking-wider block ${isCookSender ? 'text-amber-600' : 'text-slate-600'}`}>
                                 {isCookSender ? `Chef (${selectedBookingForDispute.cookName})` : `Cliente (${selectedBookingForDispute.clientName})`}:
                               </span>
                               <div className="p-2 bg-slate-50 border border-slate-100 rounded-lg text-slate-700 leading-relaxed word-break whitespace-pre-wrap font-sans">
@@ -3923,9 +3858,9 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 <div className="md:col-span-1 border-r border-slate-100 pr-4 overflow-y-auto space-y-2 custom-scrollbar">
                   <span className="text-[11px] font-black uppercase text-slate-400 block tracking-widest mb-1">Conversas Ativas</span>
                   {isLoadingSupportConversations ? (
-                    <div className="text-center py-6 text-slate-400 text-[11px] animate-pulse italic">A carregar conversas...</div>
+                    <div className="text-center py-6 text-slate-400 text-[11px] animate-pulse ">A carregar conversas...</div>
                   ) : supportConversations.length === 0 ? (
-                    <div className="text-center py-8 text-slate-400 text-[11px] italic">Sem conversas de suporte ativas. Selecione um utilizador para iniciar.</div>
+                    <div className="text-center py-8 text-slate-400 text-[11px] ">Sem conversas de suporte ativas. Selecione um utilizador para iniciar.</div>
                   ) : (
                     supportConversations.map((conv) => {
                       const u = users.find((usr) => usr.id === conv.partnerId);
@@ -3937,7 +3872,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           className={`w-full p-2.5 rounded-xl border text-left transition-all relative flex flex-col gap-1 ${
                             isSelected
                               ? "bg-orange-50 border-orange-200 text-orange-950 shadow-xs"
-                              : "bg-slate-50 border-slate-150 hover:bg-slate-100/60 text-slate-700"
+                              : "bg-slate-50 border-slate-100 hover:bg-slate-100/60 text-slate-700"
                           }`}
                         >
                           <div className="flex justify-between items-center">
@@ -3989,9 +3924,9 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       {/* Chat Messages Log */}
                       <div className="flex-1 overflow-y-auto space-y-3 p-2 border border-slate-100 rounded-2xl bg-slate-50/50 mb-3 custom-scrollbar">
                         {isLoadingSupportMessages ? (
-                          <div className="text-center py-10 text-slate-400 text-[11px] animate-pulse italic">A carregar histórico do chat...</div>
+                          <div className="text-center py-10 text-slate-400 text-[11px] animate-pulse ">A carregar histórico do chat...</div>
                         ) : supportMessages.length === 0 ? (
-                          <div className="text-center py-12 text-slate-400 text-[11px] italic">Inicie a conversa enviando uma mensagem abaixo.</div>
+                          <div className="text-center py-12 text-slate-400 text-[11px] ">Inicie a conversa enviando uma mensagem abaixo.</div>
                         ) : (
                           supportMessages.map((m, idx) => {
                             const isMe = m.sender_id === "admin-support" || m.sender_id === ADMIN_SUPPORT_UUID;
@@ -4048,7 +3983,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
             {/* RIGHT COLUMN: ACTIVE SYSTEM CHAT AUDIT / INTERCEPTOR (5 cols) */}
             <div className="xl:col-span-5 bg-white rounded-3xl border border-slate-200 p-6 flex flex-col h-[650px] shadow-sm text-left">
               <div className="border-b border-slate-100 pb-4 mb-4">
-                <h3 className="text-sm font-black uppercase text-indigo-600 flex items-center gap-2">
+                <h3 className="text-sm font-black uppercase text-slate-600 flex items-center gap-2">
                   <ICONS.Eye size={16} /> Interceptador de Chats Ativos
                 </h3>
                 <p className="text-[11px] text-slate-400">Pesquise por qualquer reserva ativa ou disputa para analisar a conversa</p>
@@ -4062,7 +3997,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   placeholder="Filtrar por nome de Cliente ou Chef..."
                   value={interceptSearchText}
                   onChange={(e) => setInterceptSearchText(e.target.value)}
-                  className="w-full pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-[11px] text-slate-800 outline-none focus:border-indigo-500"
+                  className="w-full pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-[11px] text-slate-800 outline-none focus:border-slate-500"
                 />
               </div>
 
@@ -4078,7 +4013,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       b.menu_selected.toLowerCase().includes(searchLower)
                     );
                   }).length === 0 ? (
-                    <div className="text-center py-6 text-slate-400 text-[11px] italic">Nenhuma reserva encontrada.</div>
+                    <div className="text-center py-6 text-slate-400 text-[11px] ">Nenhuma reserva encontrada.</div>
                   ) : (
                     bookings
                       .filter((b) => {
@@ -4098,20 +4033,20 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             onClick={() => setSelectedInterceptBooking(b)}
                             className={`w-full p-2 rounded-lg border text-left transition-all flex justify-between items-center ${
                               isSelected
-                                ? "bg-indigo-50 border-indigo-200 text-indigo-950"
-                                : "bg-slate-50 border-slate-150 hover:bg-slate-100/60 text-slate-700"
+                                ? "bg-slate-50 border-slate-200 text-slate-950"
+                                : "bg-slate-50 border-slate-100 hover:bg-slate-100/60 text-slate-700"
                             }`}
                           >
                             <div>
                               <div className="flex items-center gap-1.5">
                                 <span className="font-extrabold text-[11px] truncate max-w-[120px]">{b.menu_selected}</span>
                                 {isDispute && (
-                                  <span className="px-1 py-0.2 bg-orange-100 text-orange-700 border border-orange-150 rounded text-[11px] font-bold uppercase">Disputa</span>
+                                  <span className="px-1 py-0.2 bg-orange-100 text-orange-700 border border-orange-100 rounded text-[11px] font-bold uppercase">Disputa</span>
                                 )}
                               </div>
                               <p className="text-[11px] text-slate-400">{b.clientName} → {b.cookName}</p>
                             </div>
-                            <span className="text-[11px] font-mono text-indigo-600 font-bold">{formatPrice(b.valorTotal)}</span>
+                            <span className="text-[11px] font-mono text-slate-600 font-bold">{formatPrice(b.valorTotal)}</span>
                           </button>
                         );
                       })
@@ -4156,15 +4091,15 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       {/* Intercept messages logger */}
                       <div className="flex-1 overflow-y-auto space-y-2.5 bg-slate-50 border border-slate-200 rounded-xl p-2.5 custom-scrollbar text-[11px]">
                         {isLoadingInterceptMessages ? (
-                          <div className="text-center py-8 text-slate-400 animate-pulse italic">A escutar base de dados...</div>
+                          <div className="text-center py-8 text-slate-400 animate-pulse ">A escutar base de dados...</div>
                         ) : interceptMessages.length === 0 ? (
-                          <div className="text-center py-10 text-slate-400 italic">Nenhuma mensagem trocada entre estes utilizadores para esta reserva.</div>
+                          <div className="text-center py-10 text-slate-400 ">Nenhuma mensagem trocada entre estes utilizadores para esta reserva.</div>
                         ) : (
                           interceptMessages.map((m, idx) => {
                             const isCookSender = m.sender_id === selectedInterceptBooking.cookId;
                             return (
                               <div key={idx} className="space-y-0.5 border-b border-slate-100/60 pb-1.5 text-left">
-                                <span className={`font-black text-[11px] uppercase tracking-wider block ${isCookSender ? 'text-amber-600' : 'text-slate-650'}`}>
+                                <span className={`font-black text-[11px] uppercase tracking-wider block ${isCookSender ? 'text-amber-600' : 'text-slate-600'}`}>
                                   {isCookSender ? `Chef (${selectedInterceptBooking.cookName})` : `Cliente (${selectedInterceptBooking.clientName})`}:
                                 </span>
                                 <p className="text-[11px] text-slate-700 font-sans leading-relaxed block py-0.5">{m.content}</p>
@@ -4199,7 +4134,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <div className="w-16 h-16 bg-orange-50 border border-orange-200 text-orange-500 rounded-full flex items-center justify-center mx-auto shadow-sm">
                 <ICONS.Megaphone size={28} />
               </div>
-              <h2 className="text-2xl font-black uppercase italic tracking-tighter text-slate-800 font-sans">Broadcast Global Bulletins</h2>
+              <h2 className="text-2xl font-black uppercase  tracking-tighter text-slate-800 font-sans">Broadcast Global Bulletins</h2>
               <p className="text-xs text-slate-500">
                 Dispara notificações push/chat instantâneas que aparecem na conta de todos os utilizadores (Chefs e Clientes).
               </p>
@@ -4234,15 +4169,15 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {/* Completed Extrato lists */}
               <div className="bg-white border border-slate-200 p-8 rounded-3xl text-left space-y-6 shadow-sm">
-                <h3 className="text-lg font-black uppercase italic text-orange-500 tracking-tight">Extrato das Últimas Reservas</h3>
+                <h3 className="text-lg font-black uppercase  text-orange-500 tracking-tight">Extrato das Últimas Reservas</h3>
                 <div className="space-y-3 max-h-[400px] overflow-y-auto pr-2 custom-scrollbar">
                   {bookings
                     .filter((b) => b.status === BookingStatus.COMPLETED || b.status === BookingStatus.ACCEPTED)
                     .map((item) => (
-                      <div key={item.id} className="p-4 bg-slate-50 rounded-xl border border-slate-150 flex flex-col sm:flex-row justify-between sm:items-center gap-2 shadow-sm">
+                      <div key={item.id} className="p-4 bg-slate-50 rounded-xl border border-slate-100 flex flex-col sm:flex-row justify-between sm:items-center gap-2 shadow-sm">
                         <div>
                           <p className="text-xs font-black uppercase text-slate-800">{item.menu_selected}</p>
-                          <p className="text-[11px] text-slate-550 mt-0.5">{item.data} • {item.clientName}</p>
+                          <p className="text-[11px] text-slate-500 mt-0.5">{item.data} • {item.clientName}</p>
                         </div>
                         <div className="text-right font-mono">
                           <p className="text-xs font-black text-slate-700">{formatPrice(item.valorTotal)}</p>
@@ -4257,34 +4192,34 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
               {/* Financial growth mock metrics */}
               <div className="bg-white border border-slate-200 p-8 rounded-3xl text-left space-y-6 shadow-sm">
-                <h3 className="text-lg font-black uppercase italic text-orange-500 tracking-tight">Resumo Financeiro</h3>
+                <h3 className="text-lg font-black uppercase  text-orange-500 tracking-tight">Resumo Financeiro</h3>
                 <div className="space-y-4">
-                  <div className="p-4 bg-slate-50 border border-slate-150 rounded-2xl flex justify-between items-center shadow-sm">
+                  <div className="p-4 bg-slate-50 border border-slate-100 rounded-2xl flex justify-between items-center shadow-sm">
                     <span className="text-[11px] font-black uppercase text-slate-500">Total Faturado Coletivo</span>
-                    <span className="font-black italic text-emerald-600 text-lg">{formatPrice(stats.totalVolume)}</span>
+                    <span className="font-black  text-emerald-600 text-lg">{formatPrice(stats.totalVolume)}</span>
                   </div>
-                  <div className="p-4 bg-slate-50 border border-slate-150 rounded-2xl flex justify-between items-center shadow-sm">
+                  <div className="p-4 bg-slate-50 border border-slate-100 rounded-2xl flex justify-between items-center shadow-sm">
                     <span className="text-[11px] font-black uppercase text-slate-500">Comissões Retidas Chef</span>
-                    <span className="font-black italic text-orange-600 text-lg">
+                    <span className="font-black  text-orange-600 text-lg">
                       {formatPrice(stats.totalVolume * (settings.commission_rate || COMMISSION_RATE))}
                     </span>
                   </div>
-                  <div className="p-4 bg-slate-50 border border-slate-150 rounded-2xl flex justify-between items-center shadow-sm">
+                  <div className="p-4 bg-slate-50 border border-slate-100 rounded-2xl flex justify-between items-center shadow-sm">
                     <span className="text-[11px] font-black uppercase text-slate-500">Adesão Total de Reservas</span>
-                    <span className="font-black italic text-indigo-650 text-lg">{stats.totalBookings} reservas</span>
+                    <span className="font-black  text-slate-600 text-lg">{stats.totalBookings} reservas</span>
                   </div>
                 </div>
               </div>
             </div>
             {/* Pagamentos Stripe */}
             <div className="bg-white border border-slate-200 p-8 rounded-3xl text-left space-y-4 shadow-sm">
-              <h3 className="text-lg font-black uppercase italic text-orange-500 tracking-tight">Pagamentos Stripe</h3>
+              <h3 className="text-lg font-black uppercase  text-orange-500 tracking-tight">Pagamentos Stripe</h3>
               {stripePayments.length === 0 ? (
                 <p className="text-xs text-slate-500">Ainda não há pagamentos registados.</p>
               ) : (
                 <div className="space-y-2 max-h-[320px] overflow-y-auto pr-2">
                   {stripePayments.map((pay) => (
-                    <div key={pay.booking_id} className="p-3 bg-slate-50 rounded-xl border border-slate-150 flex justify-between items-center gap-3 font-mono">
+                    <div key={pay.booking_id} className="p-3 bg-slate-50 rounded-xl border border-slate-100 flex justify-between items-center gap-3 font-mono">
                       <div>
                         <p className="text-[11px] font-black text-slate-700">#{String(pay.booking_id).slice(0, 8)}</p>
                         <p className="text-[11px] uppercase text-slate-500">{pay.status}</p>
@@ -4308,11 +4243,11 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
         {/* ---------------------------------------------------- */}
         {activeTab === "settings" && (
           <div className="max-w-xl mx-auto space-y-8 animate-in slide-in-from-bottom-6 duration-200 py-6">
-            <h2 className="text-xl font-black italic uppercase text-orange-500 tracking-tight text-center">Configurações Base de Infraestrutura</h2>
+            <h2 className="text-xl font-black  uppercase text-orange-500 tracking-tight text-center">Configurações Base de Infraestrutura</h2>
 
             <div className="bg-white p-8 border border-slate-200 rounded-3xl space-y-6 text-left shadow-sm">
               {/* Toggle platforms switches */}
-              <div className="flex items-center justify-between p-4 bg-slate-50 border border-slate-150 rounded-2xl">
+              <div className="flex items-center justify-between p-4 bg-slate-50 border border-slate-100 rounded-2xl">
                 <div>
                   <span className="text-[11px] font-black uppercase block text-slate-700">Plataforma em Manutenção</span>
                   <p className="text-[11px] text-slate-500 mt-1">Impede clientes de criar novas marcações gastronómicas.</p>
@@ -4332,7 +4267,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
               </div>
 
               {/* Toggle registrations */}
-              <div className="flex items-center justify-between p-4 bg-slate-50 border border-slate-150 rounded-2xl">
+              <div className="flex items-center justify-between p-4 bg-slate-50 border border-slate-100 rounded-2xl">
                 <div>
                   <span className="text-[11px] font-black uppercase block text-slate-700">Permitir Novos Registos</span>
                   <p className="text-[11px] text-slate-500 mt-1">Permite novas contas de Chefs ou clientes.</p>
@@ -4352,7 +4287,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
               </div>
 
               {/* Slider / commission modifier */}
-              <div className="p-4 bg-slate-50 border border-slate-150 rounded-2xl space-y-3">
+              <div className="p-4 bg-slate-50 border border-slate-100 rounded-2xl space-y-3">
                 <div>
                   <span className="text-[11px] font-black uppercase block text-slate-700">Taxa de Comissão Cookr</span>
                   <p className="text-[11px] text-slate-500 mt-1">Margem retida em cada transação de chef.</p>
@@ -4390,7 +4325,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     emailConfig?.resendConfigured
                       ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
                       : emailConfig?.configured
-                      ? "bg-blue-500/20 text-blue-400 border border-blue-500/30"
+                      ? "bg-slate-500/20 text-slate-400 border border-slate-500/30"
                       : "bg-amber-500/20 text-amber-400 border border-amber-500/30"
                   }`}>
                     <span className={`w-1.5 h-1.5 rounded-full ${emailConfig?.configured ? "bg-emerald-400 animate-pulse" : "bg-amber-400"}`} />
@@ -4514,7 +4449,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                   evt.status === "sent"
                                     ? "bg-emerald-500/20 text-emerald-400"
                                     : evt.status === "failed"
-                                    ? "bg-rose-500/20 text-rose-400"
+                                    ? "bg-red-500/20 text-red-400"
                                     : "bg-amber-500/20 text-amber-400"
                                 }`}
                               >
@@ -4542,7 +4477,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               <button
                                 onClick={() => handleRetryEmail(evt.id)}
                                 disabled={retryingEventId === evt.id}
-                                className="px-2 py-1 bg-rose-600 hover:bg-rose-500 disabled:opacity-50 text-white rounded text-[11px] font-bold flex items-center gap-1"
+                                className="px-2 py-1 bg-red-600 hover:bg-red-500 disabled:opacity-50 text-white rounded text-[11px] font-bold flex items-center gap-1"
                               >
                                 {retryingEventId === evt.id ? (
                                   <Loader2 className="w-3 h-3 animate-spin" />
@@ -4570,7 +4505,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
           <div className="space-y-6 animate-in fade-in duration-200">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
               <div>
-                <h2 className="text-xl font-black italic uppercase text-orange-500 tracking-tight">Audit Trail do Command Center</h2>
+                <h2 className="text-xl font-black  uppercase text-orange-500 tracking-tight">Audit Trail do Command Center</h2>
                 <p className="text-xs text-slate-500 mt-1">
                   Histórico cronológico completo de ações administrativas, overrides manuais, moderações e ajustes de configuração no ecossistema Cookr.
                 </p>
@@ -4578,7 +4513,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <button
                 onClick={handleExportLogs}
                 disabled={filteredLogs.length === 0}
-                className="relative flex items-center gap-2 px-4 py-2.5 bg-slate-900 text-white hover:bg-slate-850 disabled:bg-slate-100 disabled:text-slate-400 text-[11px] font-black uppercase tracking-widest rounded-xl transition-all shadow-xs cursor-pointer disabled:cursor-not-allowed before:absolute before:-inset-2 before:sm:-inset-0 before:content-['']"
+                className="relative flex items-center gap-2 px-4 py-2.5 bg-slate-900 text-white hover:bg-slate-800 disabled:bg-slate-100 disabled:text-slate-400 text-[11px] font-black uppercase tracking-widest rounded-xl transition-all shadow-xs cursor-pointer disabled:cursor-not-allowed before:absolute before:-inset-2 before:sm:-inset-0 before:content-['']"
               >
                 <ICONS.FileText size={13} />
                 <span>Exportar JSON</span>
@@ -4623,7 +4558,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs text-left">
                 <div className="flex justify-between items-start">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Ajustes de Sistema</div>
-                  <div className="p-1.5 bg-slate-50 border border-slate-100 rounded-lg text-slate-550">
+                  <div className="p-1.5 bg-slate-50 border border-slate-100 rounded-lg text-slate-500">
                     <ICONS.Settings size={14} />
                   </div>
                 </div>
@@ -4704,7 +4639,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   <tbody className="divide-y divide-slate-100 font-mono text-[11px] text-slate-600">
                     {filteredLogs.length === 0 ? (
                       <tr>
-                        <td colSpan={6} className="py-20 text-center text-slate-400 italic">
+                        <td colSpan={6} className="py-20 text-center text-slate-400 ">
                           Nenhum registo de auditoria corresponde aos filtros aplicados.
                         </td>
                       </tr>
@@ -4753,7 +4688,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             <td className="px-6 py-4 text-slate-500 font-semibold">
                               #{log.target_id?.slice(0, 8) || "N/A"}
                             </td>
-                            <td className="px-6 py-4 text-slate-550 truncate max-w-xs font-sans">
+                            <td className="px-6 py-4 text-slate-500 truncate max-w-xs font-sans">
                               {log.notes}
                             </td>
                           </tr>
@@ -4770,7 +4705,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <div className="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-in fade-in duration-200">
                 <div className="w-full max-w-lg bg-white border border-slate-200 rounded-3xl p-6 shadow-2xl space-y-6 text-slate-800 text-left">
                   <div className="flex justify-between items-center border-b border-slate-100 pb-3">
-                    <h3 className="text-xs font-black uppercase text-orange-500 italic flex items-center gap-2">
+                    <h3 className="text-xs font-black uppercase text-orange-500  flex items-center gap-2">
                       <ICONS.Lock size={14} />
                       <span>Rastreio de Auditoria Detalhado</span>
                     </h3>
@@ -4830,7 +4765,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   <div className="flex justify-end pt-2">
                     <button
                       onClick={() => setSelectedLog(null)}
-                      className="px-5 py-2.5 bg-slate-900 hover:bg-slate-850 text-white text-[11px] font-black uppercase tracking-widest rounded-xl transition-all shadow-sm cursor-pointer"
+                      className="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-black uppercase tracking-widest rounded-xl transition-all shadow-sm cursor-pointer"
                     >
                       Fechar Painel
                     </button>
@@ -4850,7 +4785,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <div className="w-16 h-16 bg-orange-50 border border-orange-200 text-orange-500 rounded-full flex items-center justify-center mx-auto shadow-sm">
                 <ICONS.Database size={28} />
               </div>
-              <h2 className="text-2xl font-black uppercase italic tracking-tighter text-slate-800">DevOps & Sandbox Seeder</h2>
+              <h2 className="text-2xl font-black uppercase  tracking-tighter text-slate-800">DevOps & Sandbox Seeder</h2>
               <p className="text-xs text-slate-500">
                 Lugar exclusivo para sementeira de dados e correções de banco. Evita poluição visual das operações de negócio cotidianas.
               </p>
@@ -4858,7 +4793,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
             {/* Sementeira de dados de teste: só em desenvolvimento (o separador está oculto em produção) */}
             <div className="bg-white p-8 border border-slate-200 rounded-3xl space-y-6 shadow-sm">
-              <h3 className="text-sm font-black uppercase text-orange-500 italic">Sementeira de dados de teste (só desenvolvimento)</h3>
+              <h3 className="text-sm font-black uppercase text-orange-500 ">Sementeira de dados de teste (só desenvolvimento)</h3>
               <p className="text-[11px] text-slate-500 leading-relaxed">
                 Injeta utilizadores, menus e reservas de demonstração. Nunca usar em produção.
               </p>
