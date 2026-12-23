@@ -6,20 +6,20 @@ import { GoogleGenAI, Type } from "@google/genai";
 import dotenv from "dotenv";
 import nodemailer from "nodemailer";
 import { createClient } from "@supabase/supabase-js";
-import { registerStripeWebhook, registerStripeRoutes } from "./serverlib/stripeRoutes";
+import { registerStripeWebhook, registerStripeRoutes } from "./serverlib/stripeRoutes.js";
 import {
   getBookingConfirmationTemplate,
   getBookingCancellationTemplate,
   getBookingReminderTemplate,
   type BookingEmailData
-} from "./src/templates/emailTemplates";
+} from "./src/templates/emailTemplates.js";
 import {
   dispatchTransactionalEmail,
   getEmailEvents,
   retryEmailEvent,
   sendTestEmail,
   getEmailConfigStatus,
-} from "./src/services/emailBackend";
+} from "./src/services/emailBackend.js";
 
 dotenv.config();
 
