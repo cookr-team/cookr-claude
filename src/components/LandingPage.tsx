@@ -506,6 +506,7 @@ const LandingPage: React.FC<LandingPageProps> = ({
           <div className="flex flex-col sm:flex-row gap-2.5 max-w-lg mx-auto">
             <input
               type="email"
+              autoComplete="email"
               placeholder={tx("email_gourmet")}
               className="flex-1 h-11 md:h-12 px-6 bg-slate-50 rounded-full font-bold text-xs md:text-sm outline-none border border-transparent focus:border-orange-500 transition-all"
             />

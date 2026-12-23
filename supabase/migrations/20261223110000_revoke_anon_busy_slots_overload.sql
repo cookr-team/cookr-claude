@@ -1,0 +1,15 @@
+-- ==============================================================================
+-- COOKR — Fechar a sobrecarga de get_chef_busy_slots que ninguém usa
+-- POR APLICAR: o modo automático bloqueou-me DROP e REVOKE. Correr à mão.
+--
+-- Existem duas versões da função:
+--   get_chef_busy_slots(p_chef uuid)              <- a app chama esta
+--   get_chef_busy_slots(p_cook_id uuid, p_date text)  <- não é chamada em lado nenhum
+--
+-- A de 1 argumento TEM de continuar acessível a anon: a página pública do chef
+-- mostra a disponibilidade a quem ainda não tem conta, e só devolve data e hora,
+-- sem qualquer dado do cliente. Não lhe toques.
+--
+-- A de 2 argumentos é código morto exposto ao papel anon. Remove-se.
+-- ==============================================================================
+DROP FUNCTION IF EXISTS public.get_chef_busy_slots(p_cook_id uuid, p_date text);

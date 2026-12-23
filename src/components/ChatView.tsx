@@ -165,7 +165,8 @@ const ChatView: React.FC<ChatViewProps> = ({
                   src={partner.avatar_url}
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"
-                />
+                      alt=""
+                    />
               ) : (
                 <div className="w-full h-full flex items-center justify-center font-bold text-slate-300 text-[11px]">
                   {(partner?.nome || "U").charAt(0)}

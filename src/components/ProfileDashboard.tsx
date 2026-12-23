@@ -2116,7 +2116,8 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                           src={editedUser.avatar_url}
                           className="w-full h-full object-cover"
                           referrerPolicy="no-referrer"
-                        />
+                      alt=""
+                    />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center text-slate-300">
                           <ICONS.User size={30} />
@@ -2475,6 +2476,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                 <div className="relative">
                   <input
                     type={showPasswords.current ? "text" : "password"}
+                    autoComplete="current-password"
                     value={securityData.currentPassword}
                     onChange={(e) =>
                       setSecurityData({
@@ -2510,6 +2512,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                 <div className="relative">
                   <input
                     type={showPasswords.new ? "text" : "password"}
+                    autoComplete="new-password"
                     value={securityData.newPassword}
                     onChange={(e) =>
                       setSecurityData({
@@ -2545,6 +2548,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                 <div className="relative">
                   <input
                     type={showPasswords.confirm ? "text" : "password"}
+                    autoComplete="new-password"
                     value={securityData.confirmPassword}
                     onChange={(e) =>
                       setSecurityData({
@@ -2727,7 +2731,8 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                             src={avatarUrl}
                             className="w-full h-full object-cover"
                             referrerPolicy="no-referrer"
-                          />
+                      alt=""
+                    />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center bg-slate-100">
                             <ICONS.Users size={18} className="text-slate-300" />

@@ -413,6 +413,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="relative">
                   <input
                     type="email"
+                    autoComplete="email"
                     value={user.email || ""}
                     disabled
                     className="w-full px-3.5 py-2.5 bg-slate-100/80 border border-slate-200 text-slate-500 rounded-xl text-xs font-medium cursor-not-allowed"
@@ -431,6 +432,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   </span>
                   <input
                     type="tel"
+                    autoComplete="tel"
+                    inputMode="tel"
                     value={telefone}
                     onChange={(e) => setTelefone(e.target.value)}
                     placeholder="+351 912 345 678"

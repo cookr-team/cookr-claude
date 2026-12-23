@@ -1587,6 +1587,7 @@ const ChefProfileView: React.FC<ChefProfileViewProps> = ({
                               <span className="text-[11px] font-bold text-white/40 uppercase w-14 shrink-0">{tr("E-mail")} {idx + 1}</span>
                               <input
                                 type="email"
+                  autoComplete="email"
                                 placeholder={tr("exemplo@cookr.pt")}
                                 value={email || ""}
                                 onChange={(e) => {
@@ -2166,7 +2167,8 @@ const ChefProfileView: React.FC<ChefProfileViewProps> = ({
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   referrerPolicy="no-referrer"
                   loading="lazy"
-                />
+                      alt=""
+                    />
                 {!chef.isAvailable && availableDates.length === 0 && (
                   <div className="absolute inset-0 bg-slate-950/40 backdrop-blur-[1px] flex items-center justify-center">
                     <span className="px-1.5 py-0.5 bg-white/90 text-slate-950 text-[11px] font-bold uppercase rounded tracking-wider shadow">
@@ -2652,7 +2654,8 @@ const ChefProfileView: React.FC<ChefProfileViewProps> = ({
                             className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-500" 
                             referrerPolicy="no-referrer"
                             loading="lazy"
-                          />
+                      alt=""
+                    />
                           {item.isPopular && (
                             <span className="absolute top-1 left-1 px-1.5 py-0.5 bg-orange-500 text-white text-[11px] font-bold rounded uppercase tracking-wider shadow">
                               {tr("Popular")}

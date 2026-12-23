@@ -1359,7 +1359,8 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                           className="w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-110"
                           referrerPolicy="no-referrer"
                           loading="lazy"
-                        />
+                      alt=""
+                    />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center bg-slate-100 font-black text-slate-300 text-xl md:text-2xl italic">
                           {(cook.nome || "U").charAt(0)}
@@ -1449,7 +1450,8 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                               className="w-full h-full object-cover"
                               referrerPolicy="no-referrer"
                               loading="lazy"
-                            />
+                      alt=""
+                    />
                           ) : (
                             <div className="w-full h-full flex items-center justify-center bg-slate-100 font-black text-slate-300 text-xl italic">
                               {(cook.nome || "U").charAt(0)}
@@ -1594,7 +1596,8 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                   src={col.image}
                   className="w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-110"
                   loading="lazy"
-                />
+                      alt=""
+                    />
               ) : (
                 <div className="w-full h-full bg-slate-100" />
               )}
@@ -1675,7 +1678,8 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                         src={plan.imageUrl}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[2s]"
                         loading="lazy"
-                      />
+                      alt=""
+                    />
                     ) : (
                       <div className="w-full h-full bg-slate-100 flex items-center justify-center">
                         <ICONS.Utensils size={18} className="text-slate-200" />
