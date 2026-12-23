@@ -4,8 +4,8 @@ import os from 'os';
 import { Resend } from 'resend';
 import nodemailer from 'nodemailer';
 import { createClient } from '@supabase/supabase-js';
-import { EmailEventType, EmailPayload, EmailEventRecord, SendEmailResult } from '../types/email';
-import { renderEmail, SupportedLanguage } from '../templates/transactionalEmails';
+import { EmailEventType, EmailPayload, EmailEventRecord, SendEmailResult } from '../types/email.js';
+import { renderEmail, SupportedLanguage } from '../templates/transactionalEmails.js';
 
 // -------------------------------------------------------------
 // CONFIGURATION & CLIENT INITIALIZATION
