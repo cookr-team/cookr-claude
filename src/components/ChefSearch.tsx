@@ -997,13 +997,13 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
       {/* 2. FILTERS */}
       <section className="space-y-6 md:space-y-10" id="chef-results-anchor">
         <div className="relative mt-4 md:mt-6 z-20 space-y-4 md:space-y-6">
-          <div className="bg-white rounded-2xl shadow-sm p-3 sm:p-4 flex flex-col gap-3 border border-slate-200 overflow-hidden">
+          <div className="bg-white rounded-3xl shadow-[0_8px_40px_-16px_rgba(15,23,42,0.18)] p-3 sm:p-4 flex flex-col gap-3 border border-slate-100 overflow-hidden">
             {/* LINHA 1: Bloco de Seletores Dinâmicos (Local, Data, Hora) */}
             <div className="w-full">
-              <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 w-full items-center rounded-xl border border-slate-200">
+              <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 w-full items-stretch rounded-xl border border-slate-200 overflow-hidden bg-white">
                 {/* 1. Seletor Local */}
-                <div className="flex items-center gap-2.5 sm:gap-3 px-3 sm:px-4 py-3 min-w-0 relative">
-                  <div className="w-5 h-5 flex items-center justify-center shrink-0 text-slate-400">
+                <div className="group/cell flex items-center gap-3 px-4 h-[60px] min-w-0 relative transition-colors hover:bg-slate-50/80 focus-within:bg-slate-50/80">
+                  <div className="w-5 h-5 flex items-center justify-center shrink-0 text-slate-400 transition-colors group-hover/cell:text-orange-500">
                     <ICONS.MapPin size={14} className="shrink-0" />
                   </div>
                   <div className="flex flex-col min-w-0 flex-1 text-left">
@@ -1041,7 +1041,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                           ))}
                         </optgroup>
                       </select>
-                    <ICONS.ChevronDown size={14} className="absolute right-3 bottom-[1.05rem] text-slate-400 pointer-events-none" />
+                    <ICONS.ChevronDown size={14} className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                       </>
                     ) : (
                       <>
@@ -1057,15 +1057,15 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                           </option>
                         ))}
                       </select>
-                    <ICONS.ChevronDown size={14} className="absolute right-3 bottom-[1.05rem] text-slate-400 pointer-events-none" />
+                    <ICONS.ChevronDown size={14} className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                       </>
                     )}
                   </div>
                 </div>
 
                 {/* 2. Seletor Data */}
-                <div className="flex items-center gap-2.5 sm:gap-3 px-3 sm:px-4 py-3 min-w-0 relative">
-                  <div className="w-5 h-5 flex items-center justify-center shrink-0 text-slate-400">
+                <div className="group/cell flex items-center gap-3 px-4 h-[60px] min-w-0 relative transition-colors hover:bg-slate-50/80 focus-within:bg-slate-50/80">
+                  <div className="w-5 h-5 flex items-center justify-center shrink-0 text-slate-400 transition-colors group-hover/cell:text-orange-500">
                     <ICONS.Calendar size={14} className="shrink-0" />
                   </div>
                   <div className="flex flex-col min-w-0 flex-1 text-left">
@@ -1073,7 +1073,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                       {t("date")}
                     </span>
                     <div className="relative h-5">
-                      <span className={`block text-sm font-semibold leading-5 ${selectedDate ? "text-slate-900" : "text-slate-400"}`}>
+                      <span className={`block text-sm font-semibold leading-5 truncate ${selectedDate ? "text-slate-900" : "text-slate-400"}`}>
                         {selectedDate
                           ? new Date(selectedDate + "T12:00:00").toLocaleDateString(trLocale(), { day: "2-digit", month: "short", year: "numeric" })
                           : tr("Qualquer data")}
@@ -1088,13 +1088,13 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                     onChange={(e) => onDateChange(e.target.value || null)}
                     onClick={(e) => { try { (e.currentTarget as any).showPicker?.(); } catch (_) {} }}
                     aria-label={t("date")}
-                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10 appearance-none"
+                    className="date-overlay inset-0 w-full h-full opacity-0 cursor-pointer z-10 appearance-none"
                   />
                 </div>
 
                 {/* 3. Seletor Hora */}
-                <div className="flex items-center gap-2.5 sm:gap-3 px-3 sm:px-4 py-3 min-w-0 relative">
-                  <div className="w-5 h-5 flex items-center justify-center shrink-0 text-slate-400">
+                <div className="group/cell flex items-center gap-3 px-4 h-[60px] min-w-0 relative transition-colors hover:bg-slate-50/80 focus-within:bg-slate-50/80">
+                  <div className="w-5 h-5 flex items-center justify-center shrink-0 text-slate-400 transition-colors group-hover/cell:text-orange-500">
                     <ICONS.Clock size={14} className="shrink-0" />
                   </div>
                   <div className="flex flex-col min-w-0 flex-1 text-left">
@@ -1113,7 +1113,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                         </option>
                       ))}
                     </select>
-                    <ICONS.ChevronDown size={14} className="absolute right-3 bottom-[1.05rem] text-slate-400 pointer-events-none" />
+                    <ICONS.ChevronDown size={14} className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                   </div>
                 </div>
               </div>

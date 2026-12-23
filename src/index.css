@@ -83,8 +83,12 @@ html {
 }
 
 /* Native calendar picker indicator overlays the input invisibly so clicking anywhere opens picker without consuming text width */
-input[type="date"] {
+input[type="date"]:not(.date-overlay) {
   position: relative;
+}
+/* Campo de data que cobre a célula inteira (barra de pesquisa): não entra no fluxo. */
+input[type="date"].date-overlay {
+  position: absolute;
 }
 input[type="date"]::-webkit-calendar-picker-indicator {
   position: absolute;
