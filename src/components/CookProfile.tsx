@@ -57,7 +57,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
   const [editedUser, setEditedUser] = useState(user);
   const [uploading, setUploading] = useState<"avatar" | "cover" | "portfolio" | null>(null);
   const [activeTab, setActiveTab] = useState<
-    "perfil" | "moradas" | "profissional" | "sustentabilidade" | "avaliacoes"
+   "perfil" | "moradas" | "profissional" | "sustentabilidade" | "avaliacoes"
   >("perfil");
   const [showAvailabilityModal, setShowAvailabilityModal] = useState(false);
 
@@ -570,7 +570,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
       onRefresh(updatedUser);
       onNotify?.(
         tr("{v0} removida com sucesso!", { v0: type === "avatar" ? "Foto de perfil" : "Foto de capa" }),
-        "success",
+       "success",
       );
     } catch (err: any) {
       onNotify?.(tr("Erro ao remover imagem."), "error");
@@ -618,7 +618,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
 
   const handleGoOnline = async (addressId?: string) => {
     console.log(
-      "[CookProfile] Iniciando processo para ficar Online. AddressId:",
+     "[CookProfile] Iniciando processo para ficar Online. AddressId:",
       addressId,
     );
     try {
@@ -657,12 +657,12 @@ const CookProfile: React.FC<CookProfileProps> = ({
       }
 
       console.log(
-        "[CookProfile] Enviando atualização para Supabase:",
+       "[CookProfile] Enviando atualização para Supabase:",
         updateData,
       );
       await supabaseService.updateUserProfile(user.id, updateData);
       console.log(
-        "[CookProfile] Atualização no Supabase concluída com sucesso.",
+       "[CookProfile] Atualização no Supabase concluída com sucesso.",
       );
 
       const updatedUser = { ...editedUser, ...updateData };
@@ -678,7 +678,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
 
   const toggleAvailability = async () => {
     console.log(
-      "[CookProfile] Toggling availability. Current status:",
+     "[CookProfile] Toggling availability. Current status:",
       editedUser.isAvailable,
     );
     if (!editedUser.isAvailable) {
@@ -820,7 +820,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                     <p className="font-bold text-xs uppercase tracking-wider">
                       {tr(addr.label as any) as any}
                     </p>
-                    <p className="text-[11px] font-semibold opacity-60 uppercase italic">
+                    <p className="text-[11px] font-semibold opacity-60 uppercase ">
                       {addr.address}, {addr.city}
                     </p>
                   </div>
@@ -911,7 +911,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                     referrerPolicy="no-referrer"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center font-bold text-slate-300 text-3xl italic uppercase bg-slate-900">
+                  <div className="w-full h-full flex items-center justify-center font-bold text-slate-300 text-3xl  uppercase bg-slate-900">
                     {(editedUser.nome || "U").charAt(0)}
                   </div>
                 )}
@@ -1449,7 +1449,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                                       if (!isEditing) setIsEditing(true);
                                       handleRemoveCertItem(cert.id);
                                     }}
-                                    className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-white rounded-lg transition-all"
+                                    className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-white rounded-lg transition-all"
                                     title={tr("Remover")}
                                   >
                                     <Trash2 size={13} />
@@ -1467,8 +1467,8 @@ const CookProfile: React.FC<CookProfileProps> = ({
                               </div>
 
                               {cert.description && (
-                                <p className="text-[11px] text-slate-600 leading-relaxed italic border-l-2 border-orange-400/60 pl-2">
-                                  "{tr(cert.description as any) as any}"
+                                <p className="text-[11px] text-slate-600 leading-relaxed  border-l-2 border-orange-400/60 pl-2">
+                                 "{tr(cert.description as any) as any}"
                                 </p>
                               )}
 
@@ -1610,8 +1610,8 @@ const CookProfile: React.FC<CookProfileProps> = ({
                       <div className="space-y-2.5">
                         {editedUser.faqs.map((faq) => {
                           const catMap = {
-                            alergias: { label: "Alergias & Restrições", bg: "bg-rose-50 text-rose-700 border-rose-200" },
-                            logistica: { label: "Logística & Cozinha", bg: "bg-blue-50 text-blue-700 border-blue-200" },
+                            alergias: { label: "Alergias & Restrições", bg: "bg-red-50 text-red-700 border-red-200" },
+                            logistica: { label: "Logística & Cozinha", bg: "bg-slate-50 text-slate-700 border-slate-200" },
                             ingredientes: { label: "Ingredientes & Qualidade", bg: "bg-emerald-50 text-emerald-700 border-emerald-200" },
                             geral: { label: "Serviço Geral", bg: "bg-slate-100 text-slate-700 border-slate-200" }
                           };
@@ -1650,7 +1650,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                                       if (!isEditing) setIsEditing(true);
                                       handleRemoveFaqItem(faq.id);
                                     }}
-                                    className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-slate-100 rounded-lg transition-all"
+                                    className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-slate-100 rounded-lg transition-all"
                                     title={tr("Remover")}
                                   >
                                     <Trash2 size={13} />
@@ -1694,7 +1694,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                       <span className="text-[11px] font-extrabold text-orange-500 uppercase tracking-widest block">
                         Logística & Localização
                       </span>
-                      <h2 className="text-xl md:text-2xl font-black text-slate-950 tracking-tight uppercase italic leading-none">
+                      <h2 className="text-xl md:text-2xl font-black text-slate-950 tracking-tight uppercase  leading-none">
                         {tr("Minhas")} <span className="text-orange-500">{tr("Moradas.")}</span>
                       </h2>
                     </div>
@@ -1770,7 +1770,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                                     onChange={(e) =>
                                       updateAddressField(
                                         addr.id!,
-                                        "label",
+                                       "label",
                                         e.target.value,
                                       )
                                     }
@@ -1821,7 +1821,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                                     onChange={(e) =>
                                       updateAddressField(
                                         addr.id!,
-                                        "address",
+                                       "address",
                                         e.target.value,
                                       )
                                     }
@@ -1842,7 +1842,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                                     onChange={(e) =>
                                       updateAddressField(
                                         addr.id!,
-                                        "door_number",
+                                       "door_number",
                                         e.target.value,
                                       )
                                     }
@@ -1863,7 +1863,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                                     onChange={(e) =>
                                       updateAddressField(
                                         addr.id!,
-                                        "floor",
+                                       "floor",
                                         e.target.value,
                                       )
                                     }
@@ -1884,7 +1884,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                                     onChange={(e) =>
                                       updateAddressField(
                                         addr.id!,
-                                        "zip_code",
+                                       "zip_code",
                                         formatZipCode(e.target.value),
                                       )
                                     }
@@ -1906,7 +1906,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                                     onChange={(e) =>
                                       updateAddressField(
                                         addr.id!,
-                                        "city",
+                                       "city",
                                         e.target.value,
                                       )
                                     }
@@ -2283,27 +2283,19 @@ const CookProfile: React.FC<CookProfileProps> = ({
                           <h5 className="text-[11px] font-bold text-white uppercase tracking-wider">
                             {tr("Certificação HACCP")}
                           </h5>
-                          <p className="text-[11px] text-slate-500 italic">
+                          <p className="text-[11px] text-slate-500 ">
                             {tr("Obrigatório para curadoria premium.")}
                           </p>
                         </div>
-                        <div className="flex bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20 items-center gap-1">
-                          <ICONS.ShieldCheck
-                            size={10}
-                            className="text-emerald-500"
-                          />
-                          <span className="text-[11px] font-bold uppercase text-emerald-500 tracking-wider italic">
-                            {tr("Válido")}
+                        <div className="flex bg-white/5 px-2 py-0.5 rounded border border-white/10 items-center gap-1">
+                          <span className="text-[11px] font-bold uppercase text-slate-400 tracking-wider">
+                            {tr("Por confirmar")}
                           </span>
                         </div>
                       </div>
-                      <button
-                        disabled={!isEditing}
-                        className="w-full h-10 border-2 border-dashed border-white/5 rounded-lg flex items-center justify-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-500 hover:border-orange-500 hover:text-white transition-all disabled:opacity-30"
-                      >
-                        <ICONS.Camera size={12} />
-                        {tr("Atualizar Certificado")}
-                      </button>
+                      <p className="text-[11px] text-slate-500 leading-snug">
+                        {tr("O envio do certificado ainda não está disponível aqui. Os teus registos diários de higiene ficam no separador Cozinha.")}
+                      </p>
                     </div>
                   </div>
 
@@ -2571,11 +2563,11 @@ const CookProfile: React.FC<CookProfileProps> = ({
                           </div>
 
                           {rev.comment ? (
-                            <p className="text-xs text-slate-600 font-medium leading-relaxed italic bg-slate-50/50 p-3 rounded-xl border border-slate-100">
-                              "{rev.comment}"
+                            <p className="text-xs text-slate-600 font-medium leading-relaxed  bg-slate-50/50 p-3 rounded-xl border border-slate-100">
+                             "{rev.comment}"
                             </p>
                           ) : (
-                            <p className="text-[11px] text-slate-400 italic font-semibold">{tr("Sem comentário adicional.")}</p>
+                            <p className="text-[11px] text-slate-400  font-semibold">{tr("Sem comentário adicional.")}</p>
                           )}
                         </div>
                       ))}
@@ -2906,7 +2898,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
                         onClick={() => handleApplyPresetFaq(preset)}
                         className="text-left px-2 py-1 bg-white hover:bg-amber-100/60 border border-amber-200 rounded-lg text-[11px] font-bold text-slate-800 transition-all shadow-2xs"
                       >
-                        "{tr(preset.question as any) as any}"
+                       "{tr(preset.question as any) as any}"
                       </button>
                     ))}
                   </div>

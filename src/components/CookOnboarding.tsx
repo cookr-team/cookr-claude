@@ -222,11 +222,11 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
               transition={{ delay: 0.3 }}
               className="space-y-4"
             >
-              <h2 className="text-4xl font-black text-slate-950 uppercase italic tracking-tighter leading-none">
+              <h2 className="text-4xl font-black text-slate-950 uppercase  tracking-tighter leading-none">
                 {tr("Estamos a criar a sua")} <br />
                 {tr("conta de")} <span className="text-orange-500">{tr("Chef Premium.")}</span>
               </h2>
-              <p className="text-xs font-medium text-slate-400 italic tracking-widest uppercase">
+              <p className="text-xs font-medium text-slate-400  tracking-widest uppercase">
                 {tr("A preparar o seu perfil profissional exclusivo...")}
               </p>
             </motion.div>
@@ -336,10 +336,10 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                   className="space-y-6"
                 >
                   <div className="space-y-2">
-                    <h2 className="text-3xl font-black text-slate-950 uppercase italic tracking-tighter leading-none">
+                    <h2 className="text-3xl font-black text-slate-950 uppercase  tracking-tighter leading-none">
                       {tr("Identidade")} <span className="text-orange-500">{tr("Chef.")}</span>
                     </h2>
-                    <p className="text-[11px] font-medium text-slate-400 italic">
+                    <p className="text-[11px] font-medium text-slate-400 ">
                       {tr("Como os clientes verão a sua marca.")}
                     </p>
                   </div>
@@ -463,11 +463,11 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                   className="space-y-6"
                 >
                   <div className="space-y-2">
-                    <h2 className="text-3xl font-black text-slate-950 uppercase italic tracking-tighter leading-none">
+                    <h2 className="text-3xl font-black text-slate-950 uppercase  tracking-tighter leading-none">
                       {tr("Métricas de")}{" "}
                       <span className="text-orange-500">{tr("Serviço.")}</span>
                     </h2>
-                    <p className="text-[11px] font-medium text-slate-400 italic">
+                    <p className="text-[11px] font-medium text-slate-400 ">
                       {tr("O seu rigor operacional e capacidade logística.")}
                     </p>
                   </div>
@@ -825,10 +825,10 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                   className="space-y-6"
                 >
                   <div className="space-y-2">
-                    <h2 className="text-3xl font-black text-slate-950 uppercase italic tracking-tighter leading-none">
+                    <h2 className="text-3xl font-black text-slate-950 uppercase  tracking-tighter leading-none">
                       {tr("Equipamento")} <span className="text-orange-500">{tr("Profissional.")}</span>
                     </h2>
-                    <p className="text-[11px] font-medium text-slate-400 italic">
+                    <p className="text-[11px] font-medium text-slate-400 ">
                       {tr("O que traz consigo para garantir a excelência.")}
                     </p>
                   </div>
@@ -928,10 +928,10 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                   className="space-y-6"
                 >
                   <div className="space-y-2">
-                    <h2 className="text-3xl font-black text-slate-950 uppercase italic tracking-tighter leading-none">
+                    <h2 className="text-3xl font-black text-slate-950 uppercase  tracking-tighter leading-none">
                       História & <span className="text-orange-500">{tr("Percurso.")}</span>
                     </h2>
-                    <p className="text-[11px] font-medium text-slate-400 italic">
+                    <p className="text-[11px] font-medium text-slate-400 ">
                       {tr("Apresente-se à comunidade Cookr.")}
                     </p>
                   </div>
@@ -960,14 +960,14 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                       </label>
                       <div className="flex flex-wrap gap-1.5">
                         {[
-                          "Portuguesa",
-                          "Mediterrânica",
-                          "Italiana",
-                          "Japonesa",
-                          "Vegana",
-                          "Marisco",
-                          "Fogo & Brasa",
-                          "Fine Dining",
+                         "Portuguesa",
+                         "Mediterrânica",
+                         "Italiana",
+                         "Japonesa",
+                         "Vegana",
+                         "Marisco",
+                         "Fogo & Brasa",
+                         "Fine Dining",
                         ].map((spec) => {
                           const isSelected =
                             formData.especialidades.includes(spec);
@@ -1068,10 +1068,10 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                       <ICONS.Briefcase size={22} />
                     </div>
                     <div className="space-y-1">
-                      <h2 className="text-3xl font-black text-slate-950 uppercase italic tracking-tighter leading-none">
+                      <h2 className="text-3xl font-black text-slate-950 uppercase  tracking-tighter leading-none">
                         Validação & <span className="text-orange-500">{tr("Cozinha Base.")}</span>
                       </h2>
-                      <p className="text-[11px] font-medium text-slate-400 italic">
+                      <p className="text-[11px] font-medium text-slate-400 ">
                         {tr("O rigor administrativo obrigatório da Cookr.")}
                       </p>
                     </div>
@@ -1198,7 +1198,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                         <h4 className="text-[11px] font-black text-slate-950 uppercase tracking-widest">
                           {tr("Certificação HACCP")}
                         </h4>
-                        <p className="text-[11px] text-slate-400 italic">
+                        <p className="text-[11px] text-slate-400 ">
                           {tr("O certificado de higiene e segurança é submetido no seu perfil, depois de criar a conta. A aprovação exige-o.")}
                         </p>
                       </div>
@@ -1275,7 +1275,7 @@ const CookOnboarding: React.FC<CookOnboardingProps> = ({
                 <div className="p-3 rounded-2xl bg-orange-50 text-orange-500">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-user-check"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
                 </div>
-                <h3 className="text-2xl font-black uppercase italic tracking-tighter text-slate-950">
+                <h3 className="text-2xl font-black uppercase  tracking-tighter text-slate-950">
                   {tr("Submeter Candidatura")}
                 </h3>
               </div>

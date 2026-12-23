@@ -1,0 +1,25 @@
+-- ==============================================================================
+-- COOKR — Remover duas políticas RLS que anulavam as corretas
+-- POR APLICAR: o modo automático bloqueou-me o DROP POLICY. Correr à mão.
+--
+-- As políticas PERMISSIVE do Postgres somam-se com OR: basta uma dizer "true"
+-- para todas as outras da mesma tabela e comando deixarem de contar. Havia duas
+-- assim, cada uma por cima de uma política correta escrita ao lado.
+--
+--   reviews.reviews_select_policy = true
+--     anulava "Reviews visíveis publicamente" (is_hidden = false OR dono).
+--     Consequência: ocultar uma review no painel de admin apenas a escondia na
+--     interface. Continuava legível por qualquer pessoa, mesmo sem sessão, em
+--     GET /rest/v1/reviews. A moderação não estava a moderar nada.
+--
+--   chefs."Chefs públicos para consulta" = true
+--     anulava chefs_select_policy (aprovado OU perfil ativo OU dono OU admin).
+--     Consequência: chefs ainda por aprovar ficavam públicos na API, furando
+--     o processo de aprovação.
+--
+-- Remover as duas repõe as políticas corretas, que já existem. A leitura
+-- pública legítima mantém-se: reviews não ocultadas e chefs aprovados/ativos
+-- continuam visíveis a quem não tem sessão.
+-- ==============================================================================
+DROP POLICY IF EXISTS reviews_select_policy ON public.reviews;
+DROP POLICY IF EXISTS "Chefs públicos para consulta" ON public.chefs;

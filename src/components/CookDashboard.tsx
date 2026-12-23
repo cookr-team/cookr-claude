@@ -23,7 +23,7 @@ import { useLanguage } from "../contexts/LanguageContext";
 import { todayLocal } from "../lib/dateUtils";
 
 import { tr, trLocale } from "../lib/tr";
-const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ chef, bookings }) => {
+const HaccpPanel: React.FC<{ chef: User; bookings: Booking[]; onNotify?: (msg: string, type: "success" | "error" | "info") => void }> = React.memo(({ chef, bookings, onNotify }) => {
   useLanguage();
   const [activeModule, setActiveModule] = useState<"checklist" | "service_log">("service_log"); // Default to service_log as requested
 
@@ -106,7 +106,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!signatureChecked) {
-      alert(tr("Por favor, declare sob compromisso de honra que as verificações foram efetuadas."));
+      onNotify?.(tr("Por favor, declare sob compromisso de honra que as verificações foram efetuadas."), "error");
       return;
     }
 
@@ -149,12 +149,12 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
       setObservations("");
       setSignatureChecked(false);
 
-      alert(tr("Registo HACCP Digital gravado com sucesso! Mantém-te seguro na cozinha."));
+      onNotify?.(tr("Registo HACCP Digital gravado com sucesso! Mantém-te seguro na cozinha."), "success");
       await loadChecklists();
       setHaccpTab("history");
     } catch (err) {
       console.error(err);
-      alert(tr("Erro ao gravar registo HACCP."));
+      onNotify?.(tr("Erro ao gravar registo HACCP."), "error");
     } finally {
       setIsSubmitting(false);
     }
@@ -163,7 +163,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
   const handleLogSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!logSignatureChecked) {
-      alert(tr("Por favor, declare sob compromisso de honra que as verificações foram efetuadas."));
+      onNotify?.(tr("Por favor, declare sob compromisso de honra que as verificações foram efetuadas."), "error");
       return;
     }
 
@@ -200,12 +200,12 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
       setLogObservations("");
       setLogSignatureChecked(false);
 
-      alert(tr("Diário de Higiene de Serviço gravado com sucesso!"));
+      onNotify?.(tr("Diário de Higiene de Serviço gravado com sucesso!"), "success");
       await loadServiceLogs();
       setServiceLogTab("history");
     } catch (err) {
       console.error(err);
-      alert(tr("Erro ao gravar diário de Higiene de Serviço."));
+      onNotify?.(tr("Erro ao gravar diário de Higiene de Serviço."), "error");
     } finally {
       setIsLogSubmitting(false);
     }
@@ -305,7 +305,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
                   ))}
                   <option value="avulso">{tr("-- Outro Serviço (Sem reserva direta no portal) --")}</option>
                 </select>
-                <p className="text-[11px] text-slate-400 italic font-medium ml-1">
+                <p className="text-[11px] text-slate-400  font-medium ml-1">
                   {tr("Associa este checklist ao cliente para criar um comprovativo legal partilhável.")}
                 </p>
               </div>
@@ -313,7 +313,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
               {/* Section 1: Chain of Cold / Transportation */}
               <div className="space-y-4 pt-2">
                 <div className="flex items-center gap-2 border-b border-slate-100 pb-1.5">
-                  <ICONS.Moon size={14} className="text-blue-500" />
+                  <ICONS.Moon size={14} className="text-slate-500" />
                   <h4 className="text-xs font-black uppercase tracking-wider text-slate-900">
                     1. Cadeia de Frio & Transporte de Alimentos
                   </h4>
@@ -341,14 +341,14 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
                       <button
                         type="button"
                         onClick={() => setTransportTemp(3.5)}
-                        className="px-2 py-1 bg-slate-100 hover:bg-blue-50 text-[11px] font-bold uppercase rounded-md text-slate-600 hover:text-blue-600 transition"
+                        className="px-2 py-1 bg-slate-100 hover:bg-slate-50 text-[11px] font-bold uppercase rounded-md text-slate-600 hover:text-slate-600 transition"
                       >
                         {tr("Fresco (3.5°C)")}
                       </button>
                       <button
                         type="button"
                         onClick={() => setTransportTemp(-18.5)}
-                        className="px-2 py-1 bg-slate-100 hover:bg-blue-50 text-[11px] font-bold uppercase rounded-md text-slate-600 hover:text-blue-600 transition"
+                        className="px-2 py-1 bg-slate-100 hover:bg-slate-50 text-[11px] font-bold uppercase rounded-md text-slate-600 hover:text-slate-600 transition"
                       >
                         {tr("Congelado (-18°C)")}
                       </button>
@@ -617,7 +617,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
                             {/* Temperature indicator badge */}
                             <div className={`px-3 py-1.5 rounded-xl border text-[11px] font-black uppercase flex items-center gap-1 shadow-sm ${
                               log.transportTemp <= 4
-                                ? "bg-blue-50 text-blue-700 border-blue-100"
+                                ? "bg-slate-50 text-slate-700 border-slate-100"
                                 : log.transportTemp >= 60
                                 ? "bg-orange-50 text-orange-700 border-orange-100"
                                 : "bg-amber-50 text-amber-700 border-amber-100"
@@ -678,7 +678,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
                                   <h5 className="text-[11px] font-black uppercase tracking-widest text-slate-400 mb-1">
                                     {tr("Observações do Chef")}
                                   </h5>
-                                  <p className="text-[11px] font-medium text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100 italic min-h-[60px]">
+                                  <p className="text-[11px] font-medium text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100  min-h-[60px]">
                                     {log.observations || tr("Sem observações extra registadas.")}
                                   </p>
                                 </div>
@@ -763,7 +763,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
                     onClick={() => setLogType("after_service")}
                     className={`px-3 py-1.5 rounded-lg text-[11px] font-black uppercase tracking-wider transition-all duration-200 ${
                       logType === "after_service"
-                        ? "bg-blue-600 text-white shadow-sm"
+                        ? "bg-slate-600 text-white shadow-sm"
                         : "text-slate-500 hover:text-slate-950"
                     }`}
                   >
@@ -1012,7 +1012,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
                                   {tr("Pré-Serviço")}
                                 </span>
                               ) : (
-                                <span className="px-2 py-0.5 rounded text-[11px] font-black uppercase bg-blue-100 text-blue-800">
+                                <span className="px-2 py-0.5 rounded text-[11px] font-black uppercase bg-slate-100 text-slate-800">
                                   {tr("Pós-Serviço")}
                                 </span>
                               )}
@@ -1082,7 +1082,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[] }> = React.memo(({ 
                                   <h5 className="text-[11px] font-black uppercase tracking-widest text-slate-400 mb-1">
                                     {tr("Observações Higiénico-Sanitárias")}
                                   </h5>
-                                  <p className="text-[11px] font-medium text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100 italic min-h-[60px]">
+                                  <p className="text-[11px] font-medium text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100  min-h-[60px]">
                                     {log.observations || tr("Sem anotações extra de higiene registadas.")}
                                   </p>
                                 </div>
@@ -1132,13 +1132,13 @@ const ProductEmptyState: React.FC<ProductEmptyStateProps> = ({
           badge: "Rituais de Assinatura",
           title: "Ainda não adicionou nenhum Ritual?",
           description:
-            "Este é o seu espaço para gerir os rituais gastronómicos e menus de degustação. Crie já a sua primeira experiência culinária completa (entrada, prato principal e sobremesa) para começar a receber reservas exclusivas!",
+           "Este é o seu espaço para gerir os rituais gastronómicos e menus de degustação. Crie já a sua primeira experiência culinária completa (entrada, prato principal e sobremesa) para começar a receber reservas exclusivas!",
           actionLabel: "Criar Primeiro Ritual",
           learnMoreLabel: "Saiba mais sobre Rituais",
           highlights: [
-            "Menus completos em várias fases",
-            "Preços personalizados por dimensão de grupo",
-            "Aprovação e destaque na montra da Cookr",
+           "Menus completos em várias fases",
+           "Preços personalizados por dimensão de grupo",
+           "Aprovação e destaque na montra da Cookr",
           ],
         };
       case "dish":
@@ -1147,13 +1147,13 @@ const ProductEmptyState: React.FC<ProductEmptyStateProps> = ({
           badge: "Carta Individual",
           title: "Ainda não adicionou nenhum Prato?",
           description:
-            "Adicione as suas especialidades gastronómicas individuais à carta da Cookr. Permite aos clientes encomendar pratos avulsos para o dia-a-dia ou desenhar menus personalizados para qualquer ocasião.",
+           "Adicione as suas especialidades gastronómicas individuais à carta da Cookr. Permite aos clientes encomendar pratos avulsos para o dia-a-dia ou desenhar menus personalizados para qualquer ocasião.",
           actionLabel: "Adicionar Primeiro Prato",
           learnMoreLabel: "Como estruturar Pratos",
           highlights: [
-            "Ideal para refeições pontuais e avulsas",
-            "Indicação clara de calorias e alergénios",
-            "Vitrine destacada no perfil público do Chef",
+           "Ideal para refeições pontuais e avulsas",
+           "Indicação clara de calorias e alergénios",
+           "Vitrine destacada no perfil público do Chef",
           ],
         };
       case "daily":
@@ -1162,13 +1162,13 @@ const ProductEmptyState: React.FC<ProductEmptyStateProps> = ({
           badge: "Packs Daily & Meal Prep",
           title: "Ainda não criou nenhum Pack Daily?",
           description:
-            "Ofereça packs semanais de refeições frescas e saudáveis preparadas com antecedência para o dia-a-dia. Os clientes recebem as doses programadas para a semana toda, garantindo-lhe receita recorrente e previsível.",
+           "Ofereça packs semanais de refeições frescas e saudáveis preparadas com antecedência para o dia-a-dia. Os clientes recebem as doses programadas para a semana toda, garantindo-lhe receita recorrente e previsível.",
           actionLabel: "Criar Pack Daily",
           learnMoreLabel: "Guia Meal Prep Daily",
           highlights: [
-            "Packs de 5, 8 ou 10 doses semanais",
-            "Entregas programadas ou recolha na cozinha",
-            "Fidelização e receitas previsíveis",
+           "Packs de 5, 8 ou 10 doses semanais",
+           "Entregas programadas ou recolha na cozinha",
+           "Fidelização e receitas previsíveis",
           ],
         };
       case "haccp":
@@ -1178,13 +1178,13 @@ const ProductEmptyState: React.FC<ProductEmptyStateProps> = ({
           badge: "Segurança Alimentar HACCP",
           title: "Ainda não tem Registos de Segurança HACCP?",
           description:
-            "Mantenha a conformidade higiossanitária com checklists de transporte e diários de higiene de bancada antes e após cada serviço. O rigor HACCP protege a sua atividade profissional e gera máxima confiança junto dos anfitriões.",
+           "Mantenha a conformidade higiossanitária com checklists de transporte e diários de higiene de bancada antes e após cada serviço. O rigor HACCP protege a sua atividade profissional e gera máxima confiança junto dos anfitriões.",
           actionLabel: "Iniciar Protocolo HACCP",
           learnMoreLabel: "Normas de Higiene HACCP",
           highlights: [
-            "Auditoria de temperatura da mala isotérmica (≤ 4°C)",
-            "Controlo de contaminação cruzada e desinfeção",
-            "Histórico transparente auditável em reservas",
+           "Auditoria de temperatura da mala isotérmica (≤ 4°C)",
+           "Controlo de contaminação cruzada e desinfeção",
+           "Histórico transparente auditável em reservas",
           ],
         };
     }
@@ -1432,6 +1432,7 @@ const KitchenGuideModal: React.FC<{
 interface KitchenManagerProps {
   chef: User;
   onRefresh: () => void;
+  onNotify?: (msg: string, type: "success" | "error" | "info") => void;
   onNavigate?: (view: "ops" | "agenda" | "kitchen") => void;
   bookings?: Booking[];
 }
@@ -1439,13 +1440,14 @@ interface KitchenManagerProps {
 const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
   chef,
   onRefresh,
+  onNotify,
   onNavigate,
   bookings = [],
 }) => {
   useLanguage();
   const [items, setItems] = useState<MenuItem[]>([]);
   const [activeSubTab, setActiveSubTab] = useState<
-    "experience" | "dish" | "daily" | "haccp"
+   "experience" | "dish" | "daily" | "haccp"
   >("experience");
   const [showAdd, setShowAdd] = useState(false);
   const [showHaccpForm, setShowHaccpForm] = useState(false);
@@ -1501,7 +1503,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
         };
         setNewItem((prev) => ({ ...prev, courses: updated }));
       } catch (err: any) {
-        alert(err.message || "Erro ao carregar imagem do prato.");
+        onNotify?.(err.message || "Erro ao carregar imagem do prato.", "error");
       } finally {
         setUploadingPhaseIdx(null);
       }
@@ -1586,7 +1588,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
           setNewItem((prev) => ({ ...prev, gallery: [...prev.gallery, url] }));
         }
       } catch (err: any) {
-        alert(err.message || "Erro ao carregar imagem.");
+        onNotify?.(err.message || "Erro ao carregar imagem.", "error");
       } finally {
         setUploadingImage(false);
       }
@@ -1628,11 +1630,11 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
         amigos: ["partilha", "tapas", "fingerfood", "amigos", "casual"],
         business: ["executivo", "rápido", "formal", "almoço"],
         familia: [
-          "tradicional",
-          "família",
-          "conforto",
-          "portuguesa",
-          "abundante",
+         "tradicional",
+         "família",
+         "conforto",
+         "portuguesa",
+         "abundante",
         ],
       };
 
@@ -1726,7 +1728,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
       if (onNavigate) onNavigate("ops");
     } catch (e: any) {
       console.error("Connection Error:", e);
-      alert(tr("Erro de ligação: {v0}", { v0: e.message || "Erro desconhecido" }));
+      onNotify?.(tr("Erro de ligação: {v0}", { v0: e.message || "Erro desconhecido" }), "error");
     } finally {
       setIsSaving(false);
     }
@@ -1747,10 +1749,10 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
       await loadMenu();
       onRefresh();
       setItemToDelete(null);
-      alert(tr("Item eliminado com sucesso."));
+      onNotify?.(tr("Item eliminado com sucesso."), "success");
     } catch (e: any) {
       console.error("[KitchenManager] Erro ao eliminar:", e);
-      alert(tr("Erro ao eliminar: {v0}", { v0: e.message || "Erro desconhecido" }));
+      onNotify?.(tr("Erro ao eliminar: {v0}", { v0: e.message || "Erro desconhecido" }), "error");
     }
   };
 
@@ -1769,7 +1771,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
             <div className="w-16 h-16 bg-red-50 rounded-2xl flex items-center justify-center mb-6 mx-auto">
               <ICONS.Trash2 className="text-red-500" size={32} />
             </div>
-            <h3 className="text-xl font-black text-slate-950 text-center mb-2 italic uppercase tracking-tighter">
+            <h3 className="text-xl font-black text-slate-950 text-center mb-2  uppercase tracking-tighter">
               {tr("Eliminar")} {itemToDelete.type}?
             </h3>
             <p className="text-slate-500 text-center text-[11px] font-black uppercase tracking-widest mb-8">
@@ -1797,7 +1799,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
 
       <header className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 px-1">
         <div className="space-y-0.5 text-left">
-          <h2 className="text-base font-extrabold italic uppercase tracking-tight">
+          <h2 className="text-base font-extrabold  uppercase tracking-tight">
             {tr("Gestão de")} <span className="text-orange-500">{tr("Produtos.")}</span>
           </h2>
           <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
@@ -2118,7 +2120,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
               {activeSubTab === "experience" && (
                 <div className="space-y-4 animate-in fade-in">
                   <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                    <h4 className="text-[11px] font-black uppercase text-slate-950 italic">
+                    <h4 className="text-[11px] font-black uppercase text-slate-950 ">
                       {tr("Fases do Ritual")}
                     </h4>
                     <button
@@ -2293,13 +2295,13 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
               <ICONS.CheckCircle size={40} />
             </div>
             <div className="space-y-3">
-              <h3 className="text-2xl font-black uppercase italic tracking-tighter text-slate-950 leading-none">
+              <h3 className="text-2xl font-black uppercase  tracking-tighter text-slate-950 leading-none">
                 {editingId ? tr("Confirmar Alterações?") : tr("Confirmar Publicação?")}
               </h3>
-              <p className="text-xs font-medium text-slate-500 italic leading-relaxed">
+              <p className="text-xs font-medium text-slate-500  leading-relaxed">
                 {tr("O item")}{" "}
                 <span className="text-slate-900 font-black">
-                  "{newItem.nome}"
+                 "{newItem.nome}"
                 </span>{" "}
                 {editingId
                   ? tr("ficará pendente de aprovação pela moderação antes de ser publicado.")
@@ -2349,7 +2351,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
             onLearnMore={() => setGuideModalTab("haccp")}
           />
         ) : (
-          <HaccpPanel chef={chef} bookings={bookings} />
+          <HaccpPanel chef={chef} bookings={bookings} onNotify={onNotify} />
         )
       ) : showAdd ? null : filteredItems.length === 0 ? (
         <ProductEmptyState
@@ -2613,18 +2615,18 @@ const BookingCalendarWidget: React.FC<{
 
   const weekdays = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
   const monthNamesInPortuguese = [
-    "Janeiro",
-    "Fevereiro",
-    "Março",
-    "Abril",
-    "Maio",
-    "Junho",
-    "Julho",
-    "Agosto",
-    "Setembro",
-    "Outubro",
-    "Novembro",
-    "Dezembro",
+   "Janeiro",
+   "Fevereiro",
+   "Março",
+   "Abril",
+   "Maio",
+   "Junho",
+   "Julho",
+   "Agosto",
+   "Setembro",
+   "Outubro",
+   "Novembro",
+   "Dezembro",
   ];
 
   const getBookingsForDate = (date: Date) => {
@@ -2784,7 +2786,7 @@ const BookingCalendarWidget: React.FC<{
                 {hasReschedule && (
                   <span
                     className={`w-1 h-1 rounded-full ${
-                      isSelected ? "bg-white" : isToday ? "bg-rose-400" : "bg-rose-500"
+                      isSelected ? "bg-white" : isToday ? "bg-red-400" : "bg-red-500"
                     }`}
                   />
                 )}
@@ -2816,7 +2818,7 @@ const BookingCalendarWidget: React.FC<{
               if (matched.length === 0) {
                 return (
                   <div className="p-4 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-100 text-center">
-                    <p className="text-[11px] text-slate-400 uppercase tracking-widest font-bold italic">
+                    <p className="text-[11px] text-slate-400 uppercase tracking-widest font-bold ">
                       {tr("Sem reservas para este dia.")}
                     </p>
                   </div>
@@ -2839,8 +2841,8 @@ const BookingCalendarWidget: React.FC<{
                             {b.hora}
                           </span>
                         </div>
-                        <p className="text-[11px] font-medium text-slate-400 truncate italic">
-                          "{b.menu_selected}"
+                        <p className="text-[11px] font-medium text-slate-400 truncate ">
+                         "{b.menu_selected}"
                         </p>
                       </div>
                       <span
@@ -2850,7 +2852,7 @@ const BookingCalendarWidget: React.FC<{
                             : b.status === BookingStatus.PENDING
                               ? "bg-amber-100 text-amber-800"
                               : b.status === BookingStatus.IN_PROGRESS
-                                ? "bg-indigo-100 text-indigo-800"
+                                ? "bg-slate-100 text-slate-800"
                                 : "bg-slate-100 text-slate-600"
                         }`}
                       >
@@ -2870,7 +2872,7 @@ const BookingCalendarWidget: React.FC<{
 
             {sortedUpcomingBookings.length === 0 ? (
               <div className="p-4 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-100 text-center">
-                <p className="text-[11px] text-slate-400 uppercase tracking-widest font-bold italic">
+                <p className="text-[11px] text-slate-400 uppercase tracking-widest font-bold ">
                   {tr("Sem reservas agendadas.")}
                 </p>
               </div>
@@ -2891,8 +2893,8 @@ const BookingCalendarWidget: React.FC<{
                           {b.data.substring(5).replace("-", "/")} {tr("às")} {b.hora}
                         </span>
                       </div>
-                      <p className="text-[11px] font-medium text-slate-400 truncate italic">
-                        "{b.menu_selected}"
+                      <p className="text-[11px] font-medium text-slate-400 truncate ">
+                       "{b.menu_selected}"
                       </p>
                     </div>
                     <ICONS.ChevronRight
@@ -2982,7 +2984,7 @@ const CookBookingCard: React.FC<CookBookingCardProps> = React.memo(({
           </div>
           <div className="flex flex-col">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-[11px] font-extrabold text-slate-950 uppercase italic leading-none">
+              <span className="text-[11px] font-extrabold text-slate-950 uppercase  leading-none">
                 {b.clientName}
               </span>
               {isMealPrep && (
@@ -3015,8 +3017,8 @@ const CookBookingCard: React.FC<CookBookingCardProps> = React.memo(({
           </div>
         </div>
         <div className="pl-0.5 space-y-0.5 mt-1">
-          <p className="text-[11px] font-bold text-slate-700 italic leading-tight">
-            "{b.menu_selected}"
+          <p className="text-[11px] font-bold text-slate-700  leading-tight">
+           "{b.menu_selected}"
           </p>
           <p className="text-[11px] font-semibold text-slate-400 truncate max-w-[200px] md:max-w-[300px]">
             {b.morada}
@@ -3089,7 +3091,7 @@ const CookBookingCard: React.FC<CookBookingCardProps> = React.memo(({
 
           {b.status === BookingStatus.PENDING && (
             isPastBooking(b) ? (
-              <span className="text-xs font-black text-slate-400 uppercase italic">
+              <span className="text-xs font-black text-slate-400 uppercase ">
                 {tr("Pedido Expirado")}
               </span>
             ) : (
@@ -3125,7 +3127,7 @@ const CookBookingCard: React.FC<CookBookingCardProps> = React.memo(({
             {b.is_finalizing ? (
               <div className="bg-slate-950 p-4 rounded-2xl border border-white/5 shadow-xl animate-in zoom-in-95 min-w-[260px] md:min-w-[320px] space-y-4 relative overflow-hidden">
                 <div className="space-y-1 text-center relative z-10">
-                  <p className="text-[11px] font-bold text-orange-500 uppercase tracking-widest italic">
+                  <p className="text-[11px] font-bold text-orange-500 uppercase tracking-widest ">
                     {tr("Procedimento Final")}
                   </p>
                   <p className="text-[11px] font-semibold text-white/80 leading-relaxed px-2">
@@ -3209,10 +3211,10 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
 }) => {
   useLanguage();
   const [activeTab, setActiveTab] = useState<BookingStatus | "waitlist" | "upcoming">(
-    "upcoming",
+   "upcoming",
   );
   const [activeType, setActiveType] = useState<"all" | "experience" | "dish" | "daily">(
-    "all",
+   "all",
   );
   const [pinInputs, setPinInputs] = useState<Record<string, string>>({});
   const [isUpdating, setIsUpdating] = useState<string | null>(null);
@@ -3367,7 +3369,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
       await supabaseService.updateBookingStatus(id, status);
       onRefresh();
     } catch (e: any) {
-      alert(e?.message || tr("Erro ao atualizar estado."));
+      onNotify?.(e?.message || tr("Erro ao atualizar estado."), "error");
     } finally {
       setIsUpdating(null);
     }
@@ -3379,7 +3381,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
       await supabaseService.requestPinValidation(id);
       onRefresh();
     } catch (e) {
-      alert(tr("Erro ao solicitar conclusão."));
+      onNotify?.(tr("Erro ao solicitar conclusão."), "error");
     } finally {
       setIsUpdating(null);
     }
@@ -3391,7 +3393,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
       await supabaseService.cancelPinValidation(id);
       onRefresh();
     } catch (e) {
-      alert(tr("Erro ao cancelar procedimento."));
+      onNotify?.(tr("Erro ao cancelar procedimento."), "error");
     } finally {
       setIsUpdating(null);
     }
@@ -3408,10 +3410,10 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
       if (success) {
         onRefresh();
       } else {
-        alert(tr("PIN inválido."));
+        onNotify?.(tr("PIN inválido."), "info");
       }
     } catch (e) {
-      alert(tr("Erro ao validar PIN."));
+      onNotify?.(tr("Erro ao validar PIN."), "error");
     } finally {
       setIsUpdating(null);
     }
@@ -3512,8 +3514,8 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
         label: "Por Confirmar",
         count: pc,
         icon: ICONS.Clock,
-        color: "text-indigo-500 bg-indigo-500/10",
-        activeBg: "bg-indigo-600 border-indigo-600",
+        color: "text-slate-500 bg-slate-500/10",
+        activeBg: "bg-slate-600 border-slate-600",
       },
       {
         id: BookingStatus.ACCEPTED,
@@ -3550,8 +3552,8 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                 {nextUpcomingBooking.data} {tr("às")} {nextUpcomingBooking.hora}
               </span>
             </div>
-            <h3 className="text-sm md:text-base font-extrabold italic text-white">
-              "{nextUpcomingBooking.menu_selected}" — <span className="not-italic text-slate-300 font-bold">{nextUpcomingBooking.clientName}</span>
+            <h3 className="text-sm md:text-base font-extrabold  text-white">
+             "{nextUpcomingBooking.menu_selected}" — <span className="not-italic text-slate-300 font-bold">{nextUpcomingBooking.clientName}</span>
             </h3>
             <p className="text-[11px] text-slate-400 font-medium truncate max-w-md">
               {nextUpcomingBooking.morada || tr("Morada a confirmar")}
@@ -3721,7 +3723,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                     className="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex items-center justify-between group"
                   >
                     <div className="text-left space-y-0.5">
-                      <p className="text-[11px] font-extrabold text-slate-950 uppercase italic">
+                      <p className="text-[11px] font-extrabold text-slate-950 uppercase ">
                         {w.users?.nome}
                       </p>
                       <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">
@@ -3738,7 +3740,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                 ))
               ) : (
                 <div className="py-12 text-center bg-slate-50/50 rounded-2xl border-2 border-dashed border-slate-100 opacity-40">
-                  <p className="text-[11px] font-bold uppercase tracking-wider italic">
+                  <p className="text-[11px] font-bold uppercase tracking-wider ">
                     {tr("Ninguém na lista de espera.")}
                   </p>
                 </div>
@@ -3827,10 +3829,10 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                   <span className="inline-block px-3 py-1 bg-slate-100 border border-slate-200 text-slate-600 text-[11px] font-black uppercase tracking-widest rounded-full">
                     {tr("No Bookings • Sem Reservas")}
                   </span>
-                  <h4 id="no-bookings-heading" className="text-sm md:text-base font-extrabold uppercase italic tracking-tight text-slate-900 leading-none">
+                  <h4 id="no-bookings-heading" className="text-sm md:text-base font-extrabold uppercase  tracking-tight text-slate-900 leading-none">
                     {tr("Cozinha em dia!")}
                   </h4>
-                  <p id="no-bookings-detail-desc" className="text-[11px] md:text-xs font-semibold text-slate-400 leading-relaxed italic">
+                  <p id="no-bookings-detail-desc" className="text-[11px] md:text-xs font-semibold text-slate-400 leading-relaxed ">
                     {activeTab === BookingStatus.QUOTE_REQUESTED ? (
                       tr("Não tem pedidos de orçamento pendentes. Os rituais concluídos ou aceites estarão nas secções correspondentes.")
                     ) : activeTab === BookingStatus.PENDING ? (
@@ -3874,7 +3876,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
           <div className="bg-white rounded-[3rem] p-8 md:p-12 max-w-md w-full shadow-3xl border border-slate-100 animate-in zoom-in-95 duration-300">
             <div className="space-y-8">
               <div className="space-y-2">
-                <h3 className="text-2xl font-black text-slate-950 italic uppercase tracking-tighter">
+                <h3 className="text-2xl font-black text-slate-950  uppercase tracking-tighter">
                   {tr("Enviar")} <span className="text-orange-500">{tr("Orçamento.")}</span>
                 </h3>
                 <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest leading-relaxed">
@@ -3985,7 +3987,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
                     <span
-                      className={`px-3 py-1 rounded-lg text-[11px] font-black uppercase tracking-widest italic ${
+                      className={`px-3 py-1 rounded-lg text-[11px] font-black uppercase tracking-widest  ${
                         viewingDetail.status === BookingStatus.ACCEPTED
                           ? "bg-emerald-500 text-white"
                           : viewingDetail.status === BookingStatus.PENDING
@@ -3996,12 +3998,12 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                       {viewingDetail.status}
                     </span>
                     {viewingDetail.is_meal_prep && (
-                      <span className="px-3 py-1 bg-blue-500 text-white rounded-lg text-[11px] font-black uppercase tracking-widest italic">
+                      <span className="px-3 py-1 bg-slate-500 text-white rounded-lg text-[11px] font-black uppercase tracking-widest ">
                         {tr("Meal Prep")}
                       </span>
                     )}
                   </div>
-                  <h3 className="text-3xl md:text-4xl font-black uppercase italic tracking-tighter text-slate-950 leading-none">
+                  <h3 className="text-3xl md:text-4xl font-black uppercase  tracking-tighter text-slate-950 leading-none">
                     {tr("Detalhes do")} <span className="text-orange-500">{tr("Ritual.")}</span>
                   </h3>
                 </div>
@@ -4039,10 +4041,10 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                       )}
                     </div>
                     <div className="text-left">
-                      <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-0.5 italic">
+                      <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-0.5 ">
                         {tr("Cliente")}
                       </p>
-                      <p className="text-sm font-black text-slate-950 uppercase italic">
+                      <p className="text-sm font-black text-slate-950 uppercase ">
                         {viewingDetail.clientName}
                       </p>
                       <button
@@ -4061,7 +4063,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                         <ICONS.Calendar size={13} />
                       </div>
                       <div className="text-left">
-                        <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-0.5 italic">
+                        <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-0.5 ">
                           {tr("Data e Hora")}
                         </p>
                         <p className="text-xs font-bold text-slate-950 leading-none">
@@ -4076,7 +4078,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                         <ICONS.MapPin size={13} />
                       </div>
                       <div className="text-left">
-                        <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-0.5 italic">
+                        <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-0.5 ">
                           {tr("Morada de Entrega/Serviço")}
                         </p>
                         <p className="text-xs font-bold text-slate-700 leading-normal">
@@ -4098,7 +4100,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                         <ICONS.Users size={13} />
                       </div>
                       <div className="text-left">
-                        <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-0.5 italic">
+                        <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-0.5 ">
                           {tr("Número de Pessoas")}
                         </p>
                         <p className="text-xs font-bold text-slate-950 leading-none">
@@ -4115,10 +4117,10 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                   <div className="p-6 bg-slate-950 rounded-[2.5rem] text-white space-y-4 shadow-xl relative overflow-hidden">
                     <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/10 rounded-full -mr-16 -mt-16 blur-3xl" />
                     <div className="relative z-10">
-                      <p className="text-[11px] font-black text-white/30 uppercase tracking-widest mb-2 italic">
+                      <p className="text-[11px] font-black text-white/30 uppercase tracking-widest mb-2 ">
                         {tr("O que vais cozinhar")}
                       </p>
-                      <h4 className="text-xl font-black uppercase italic tracking-tight leading-tight">
+                      <h4 className="text-xl font-black uppercase  tracking-tight leading-tight">
                         {viewingDetail.menu_selected}
                       </h4>
                       {viewingDetail.wine_pairing && (
@@ -4139,18 +4141,18 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                       )}
                       <div className="mt-4 pt-4 border-t border-white/10 flex justify-between items-end">
                         <div className="space-y-1">
-                          <p className="text-[11px] font-black text-white/30 uppercase tracking-widest italic">
+                          <p className="text-[11px] font-black text-white/30 uppercase tracking-widest ">
                             {tr("Valor Bruto")}
                           </p>
-                          <p className="text-lg font-black text-white italic">
+                          <p className="text-lg font-black text-white ">
                             {formatPrice(viewingDetail.valorTotal)}
                           </p>
                         </div>
                         <div className="text-right space-y-1">
-                          <p className="text-[11px] font-black text-orange-500 uppercase tracking-widest italic">
+                          <p className="text-[11px] font-black text-orange-500 uppercase tracking-widest ">
                             {tr("O Teu Ganho (80%)")}
                           </p>
-                          <p className="text-2xl font-black text-orange-500 italic">
+                          <p className="text-2xl font-black text-orange-500 ">
                             {formatPrice(
                               Number(viewingDetail.valorTotal) * 0.8,
                             )}
@@ -4164,7 +4166,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                   <div className="space-y-4">
                     <div className="flex items-center gap-2">
                       <ICONS.Utensils size={14} className="text-orange-500" />
-                      <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest italic">
+                      <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest ">
                         {tr("Pratos do Ritual")}
                       </p>
                     </div>
@@ -4194,7 +4196,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                       </div>
                     ) : (
                       <div className="p-5 bg-slate-50 border border-slate-100 rounded-3xl">
-                        <p className="text-xs font-medium text-slate-400 italic">
+                        <p className="text-xs font-medium text-slate-400 ">
                           {selectedMenu?.descricao ||
                             tr("Informação detalhada dos pratos não disponível.")}
                         </p>
@@ -4206,12 +4208,12 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                   <div className="space-y-3 text-left">
                     <div className="flex items-center gap-2">
                       <ICONS.Utensils size={14} className="text-orange-500" />
-                      <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest italic">
+                      <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest ">
                         {tr("Notas e Desejos do Cliente")}
                       </p>
                     </div>
                     <div className="p-5 bg-orange-50/50 border border-orange-100 rounded-3xl">
-                      <p className="text-xs font-medium text-slate-600 italic leading-relaxed">
+                      <p className="text-xs font-medium text-slate-600  leading-relaxed">
                         {viewingDetail.kitchenNotes ||
                           tr("O cliente não deixou notas adicionais para este ritual.")}
                       </p>
@@ -4226,7 +4228,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                           <ICONS.ShieldCheck size={16} />
                         </div>
                         <div className="space-y-1">
-                          <p className="text-[11px] font-black text-orange-600 uppercase tracking-widest italic leading-none">
+                          <p className="text-[11px] font-black text-orange-600 uppercase tracking-widest  leading-none">
                             {tr("Segurança e Confirmação")}
                           </p>
                           <h4 className="text-[11px] font-black text-slate-900 uppercase">
@@ -4302,7 +4304,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
             if (onNotify) {
               onNotify(msg, "success");
             } else {
-              alert(msg);
+              onNotify?.(msg, "info");
             }
             onRefresh();
           }}
@@ -4423,7 +4425,7 @@ const AvailabilityManager: React.FC<{
       if (removed.length > 0) {
         onNotify?.(
           tr("Alguns horários não ficaram livres porque já tem reservas nesse período (cada reserva ocupa 3 horas)."),
-          "info"
+         "info"
         );
       } else if (showFeedbackToast) {
         onNotify?.(t("agenda.toast_saved", { date: selectedDate }), "success");
@@ -4670,7 +4672,7 @@ const CookDashboard: React.FC<CookDashboardProps> = ({
       <header className="px-1 md:px-2 flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
         <div className="text-left space-y-2 w-full md:w-auto flex flex-col sm:flex-row sm:items-end sm:justify-between md:flex-col md:items-start md:justify-start gap-4">
           <div className="space-y-2">
-            <h1 className="text-2xl md:text-5xl font-black text-slate-950 tracking-tighter italic uppercase leading-none">
+            <h1 className="text-2xl md:text-5xl font-black text-slate-950 tracking-tighter  uppercase leading-none">
               {t("dashboard.chef_portal")}
             </h1>
             <p className="text-[11px] text-slate-500 uppercase tracking-widest font-bold">
@@ -4713,7 +4715,7 @@ const CookDashboard: React.FC<CookDashboardProps> = ({
                       nextState 
                         ? (t("dashboard.accepting_bookings") || "Ficou Disponível!") 
                         : (t("dashboard.paused_bookings") || "Ficou Indisponível."),
-                      "success"
+                     "success"
                     );
                   } catch (e) {
                     // Revert state if failed
@@ -4782,6 +4784,7 @@ const CookDashboard: React.FC<CookDashboardProps> = ({
           onRefresh={onRefreshData}
           onNavigate={setView}
           bookings={bookings}
+          onNotify={onNotify}
         />
       )}
       {view === "agenda" && (
