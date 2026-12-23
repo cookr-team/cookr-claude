@@ -46,6 +46,17 @@ interface AdminDashboardProps {
   onImpersonateUser?: (user: User) => void;
 }
 
+// Uma célula de CSV que comece por = + - @ (ou tab/CR) é interpretada como fórmula
+// pelo Excel, Google Sheets e LibreOffice. Como o nome de um chef, o título de um
+// menu ou a morada de um cliente entram aqui tal como foram escritos, bastava a
+// alguém registar-se com um nome começado por "=" para correr código na máquina de
+// quem abrisse a exportação. Prefixa-se uma plica, que o Excel não mostra.
+const csvCell = (value: unknown): string => {
+  const s = value === null || value === undefined ? "" : String(value);
+  const safe = /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
+  return '"' + safe.replace(/"/g, '""') + '"';
+};
+
 const AdminDashboard: React.FC<AdminDashboardProps> = ({
   users,
   bookings,
@@ -246,11 +257,20 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
     onNotify("Exportação de auditoria efetuada com sucesso!", "success");
   };
 
+  // Uma vez ao abrir o painel. Antes isto corria a cada clique num separador:
+  // quatro idas à base de dados só para mudar de ecrã.
   useEffect(() => {
     fetchLogs();
     fetchSettings();
-    fetchEmailConfig();
-    fetchEmailEvents();
+  }, []);
+
+  // E depois só o que cada separador precisa mesmo de ter fresco.
+  useEffect(() => {
+    if (activeTab === "logs") fetchLogs();
+    if (activeTab === "settings") {
+      fetchEmailConfig();
+      fetchEmailEvents();
+    }
   }, [activeTab]);
 
   // Persist customized tasks
@@ -1299,10 +1319,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
       ]
         .map((row) =>
           row
-            .map((val) => {
-              const cleaned = val.replace(/"/g, '""'); // Double escape quotes
-              return `"${cleaned}"`;
-            })
+            .map(csvCell)
             .join(",")
         )
         .join("\n");
@@ -1376,10 +1393,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
       const csvContent = [headers, ...rows]
         .map((row) =>
           row
-            .map((val) => {
-              const cleaned = String(val).replace(/"/g, '""');
-              return `"${cleaned}"`;
-            })
+            .map(csvCell)
             .join(",")
         )
         .join("\n");
@@ -1455,10 +1469,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
       const csvContent = [headers, ...rows]
         .map((row) =>
           row
-            .map((val) => {
-              const cleaned = String(val).replace(/"/g, '""');
-              return `"${cleaned}"`;
-            })
+            .map(csvCell)
             .join(",")
         )
         .join("\n");
@@ -1485,11 +1496,17 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
   // Broadcast System
   const handleBroadcast = async () => {
     if (!broadcastMsg.trim()) return;
+    // Chega a toda a gente e não se desfaz: vale a pena confirmar quantos recebem.
+    const destinatarios = users.length;
+    if (!window.confirm(
+      `Enviar esta mensagem a ${destinatarios} ${destinatarios === 1 ? "utilizador" : "utilizadores"}?\n\n` +
+      `"${broadcastMsg.trim()}"\n\nA notificação não pode ser retirada depois de enviada.`
+    )) return;
     setIsActionPending("broadcast");
     try {
       await supabaseService.broadcastNotification(broadcastMsg, "info");
       await supabaseService.createAdminLog("ADMIN", "BROADCAST", "SYSTEM", broadcastMsg);
-      onNotify("Mensagem enviada a toda a comunidade!", "success");
+      onNotify(`Mensagem enviada a ${destinatarios} ${destinatarios === 1 ? "utilizador" : "utilizadores"}.`, "success");
       setBroadcastMsg("");
     } catch (e) {
       onNotify("Erro ao enviar broadcast.", "error");
