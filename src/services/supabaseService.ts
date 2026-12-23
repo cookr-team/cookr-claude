@@ -2075,16 +2075,18 @@ export const supabaseService = {
   /**
    * Obter todos os menus e experiências ativas
    */
-  getAllMenusList: async (forceRefresh = false): Promise<MenuItem[]> => {
-    if (!forceRefresh && supabaseService._cacheStore.menus && Date.now() < supabaseService._cacheStore.menus.expiry) {
+  // includeInactive: só para o painel de admin. A fila de moderação precisa
+  // de ver os menus com is_active = false, que são justamente os que esperam
+  // aprovação. Sem isto a consulta filtrava-os e a fila só mostrava o que
+  // tivesse ficado em cache no browser — ou seja, nada, noutro computador.
+  getAllMenusList: async (forceRefresh = false, includeInactive = false): Promise<MenuItem[]> => {
+    if (!includeInactive && !forceRefresh && supabaseService._cacheStore.menus && Date.now() < supabaseService._cacheStore.menus.expiry) {
       return supabaseService._cacheStore.menus.data;
     }
     try {
-      const { data, error } = await supabase
-        .from('menus')
-        .select('*')
-        .eq('is_active', true)
-        .order('created_at', { ascending: false });
+      let query = supabase.from('menus').select('*');
+      if (!includeInactive) query = query.eq('is_active', true);
+      const { data, error } = await query.order('created_at', { ascending: false });
 
       let list: MenuItem[] = [];
       if (!error && data && data.length > 0) {

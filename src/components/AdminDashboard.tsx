@@ -41,7 +41,7 @@ interface AdminDashboardProps {
   bookings: Booking[];
   allMenus: MenuItem[];
   allReviews?: Review[];
-  onRefresh: () => void;
+  onRefresh: () => void | Promise<void>;
   onNotify: (msg: string, type?: "success" | "error" | "info") => void;
   onImpersonateUser?: (user: User) => void;
 }
@@ -1115,8 +1115,13 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
       }
 
       await supabaseService.createAdminLog("ADMIN", `MODERATE_MENU_${status.toUpperCase()}`, menu.id, notesText);
-      onNotify(`Menu atualizado: ${status.toUpperCase()}`, "success");
-      onRefresh();
+      // Esperar pelo refrescamento antes de dizer que correu bem: antes a
+      // mensagem de sucesso aparecia enquanto a lista ainda mostrava o estado
+      // antigo, e o menu ficava eternamente em "Revisão" no ecrã.
+      await onRefresh();
+      const rotulo =
+        status === "live" ? "publicado" : status === "rejected" ? "rejeitado" : "atualizado";
+      onNotify(`"${menu.nome}" ${rotulo}.`, "success");
     } catch (e) {
       onNotify("Erro ao moderar menu.", "error");
     } finally {

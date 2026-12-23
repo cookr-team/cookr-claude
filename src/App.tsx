@@ -726,7 +726,7 @@ const App: React.FC = () => {
         let [u, b, m, revs] = await Promise.all([
           usersPromise,
           bookingsPromise,
-          supabaseService.getAllMenusList().catch(() => []),
+          supabaseService.getAllMenusList(false, activeUser?.role === UserRole.ADMIN).catch(() => []),
           supabaseService.getAllReviews().catch(() => []),
         ]);
 
@@ -1043,7 +1043,7 @@ const App: React.FC = () => {
       async () => {
         if (!isSubscribed) return;
         try {
-          const menus = await supabaseService.getAllMenusList();
+          const menus = await supabaseService.getAllMenusList(true, currentUser?.role === UserRole.ADMIN);
           setAllMenus(menus);
         } catch (e) {
           console.warn("[Supabase Realtime] menus refresh warning:", e);
