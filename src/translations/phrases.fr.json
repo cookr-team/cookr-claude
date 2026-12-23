@@ -1917,5 +1917,16 @@
 "Notas sobre a cozinha": "Notes sur la cuisine",
 "Equipamento, acessos e tudo o que o chef deve saber à chegada.": "Équipement, accès et tout ce que le chef doit savoir en arrivant.",
 "Ex.: forno a gás, placa de indução de 4 zonas, elevador até ao 3.º andar, estacionamento à porta.": "Ex. : four à gaz, plaque à induction 4 zones, ascenseur jusqu'au 3e étage, stationnement devant.",
-"Alergia a Frutos Secos": "Allergie aux fruits à coque"
+"Alergia a Frutos Secos": "Allergie aux fruits à coque",
+"Tudo o que reservaste, com o estado e o recibo de cada serviço.": "Tout ce que vous avez réservé, avec le statut et le reçu de chaque service.",
+"reserva": "réservation",
+"reservas": "réservations",
+"Os chefs que guardaste para reservares mais depressa.": "Les chefs que vous avez enregistrés pour réserver plus vite.",
+"chef": "chef",
+"chefs": "chefs",
+"Onde o chef vai cozinhar. Podes ter várias e escolher a principal.": "Où le chef va cuisiner. Vous pouvez en avoir plusieurs et choisir la principale.",
+"Nova morada": "Nouvelle adresse",
+"Ganhas pontos em cada serviço concluído e descem a taxa de serviço.": "Vous gagnez des points à chaque service terminé, ce qui réduit les frais de service.",
+"pontos": "points",
+"Conta, notificações, faturação, privacidade e segurança.": "Compte, notifications, facturation, confidentialité et sécurité."
 }
