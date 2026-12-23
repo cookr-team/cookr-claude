@@ -1926,5 +1926,12 @@
 "Nova morada": "Nouvelle adresse",
 "Ganhas pontos em cada serviço concluído e descem a taxa de serviço.": "Vous gagnez des points à chaque service terminé, ce qui réduit les frais de service.",
 "pontos": "points",
-"Conta, notificações, faturação, privacidade e segurança.": "Compte, notifications, facturation, confidentialité et sécurité."
+"Conta, notificações, faturação, privacidade e segurança.": "Compte, notifications, facturation, confidentialité et sécurité.",
+"Enviar para aprovação": "Envoyer pour validation",
+"Sim, enviar": "Oui, envoyer",
+"Enviar para aprovação?": "Envoyer pour validation ?",
+"Enviado para aprovação. Avisamos-te assim que ficar visível no site.": "Envoyé pour validation. Nous vous préviendrons dès que ce sera visible sur le site.",
+"Alterações enviadas. Ficam pendentes de aprovação antes de voltarem a ficar visíveis.": "Modifications envoyées. Elles restent en attente de validation avant d'être à nouveau visibles.",
+"O envio do certificado ainda não está disponível aqui. Os teus registos diários de higiene ficam no separador Cozinha.": "L'envoi du certificat n'est pas encore disponible ici. Vos relevés d'hygiène quotidiens se trouvent dans l'onglet Cuisine.",
+"Por confirmar": "À confirmer"
 }

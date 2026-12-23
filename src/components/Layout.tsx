@@ -318,12 +318,9 @@ const Layout: React.FC<LayoutProps> = ({
                     setLanguage(next);
                   }}
                   title={`Idioma: ${language.toUpperCase()} (Clique para alternar)`}
-                  className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/10 hover:border-orange-500/50 hover:bg-white/[0.08] text-slate-300 hover:text-white flex flex-col items-center justify-center transition-all cursor-pointer active:scale-95 group shrink-0"
+                  className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/10 hover:bg-white/[0.08] flex items-center justify-center transition-colors cursor-pointer active:scale-95 group shrink-0"
                 >
-                  <span className="text-[11px] font-mono font-bold text-slate-400 group-hover:text-orange-400 uppercase leading-none">
-                    {tr("LANG")}
-                  </span>
-                  <span className="text-[11px] font-black text-orange-500 leading-tight">
+                  <span className="text-xs font-black text-slate-300 group-hover:text-white leading-none uppercase">
                     {language.toUpperCase()}
                   </span>
                 </button>

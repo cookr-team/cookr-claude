@@ -1724,7 +1724,12 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
       await loadMenu();
       onRefresh();
 
-      // Feedback visual de sucesso (opcional, mas recomendado)
+      onNotify?.(
+        editingId
+          ? tr("Alterações enviadas. Ficam pendentes de aprovação antes de voltarem a ficar visíveis.")
+          : tr("Enviado para aprovação. Avisamos-te assim que ficar visível no site."),
+        "success"
+      );
       if (onNavigate) onNavigate("ops");
     } catch (e: any) {
       console.error("Connection Error:", e);
@@ -2283,7 +2288,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
               ? tr("A PROCESSAR...")
               : editingId
                 ? tr("GUARDAR ALTERAÇÕES")
-                : `PUBLICAR ${activeSubTab.toUpperCase()}`}
+                : tr("Enviar para aprovação")}
           </button>
         </div>
       )}
@@ -2296,7 +2301,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
             </div>
             <div className="space-y-3">
               <h3 className="text-2xl font-black uppercase  tracking-tighter text-slate-950 leading-none">
-                {editingId ? tr("Confirmar Alterações?") : tr("Confirmar Publicação?")}
+                {editingId ? tr("Confirmar Alterações?") : tr("Enviar para aprovação?")}
               </h3>
               <p className="text-xs font-medium text-slate-500  leading-relaxed">
                 {tr("O item")}{" "}
@@ -2318,7 +2323,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
                 ) : editingId ? (
                   tr("Sim, Guardar Alterações")
                 ) : (
-                  tr("Sim, Publicar Agora")
+                  tr("Sim, enviar")
                 )}
               </button>
               <button

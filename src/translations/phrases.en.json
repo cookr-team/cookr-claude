@@ -1926,5 +1926,12 @@
 "Nova morada": "New address",
 "Ganhas pontos em cada serviço concluído e descem a taxa de serviço.": "You earn points on every completed service, which lowers the service fee.",
 "pontos": "points",
-"Conta, notificações, faturação, privacidade e segurança.": "Account, notifications, billing, privacy and security."
+"Conta, notificações, faturação, privacidade e segurança.": "Account, notifications, billing, privacy and security.",
+"Enviar para aprovação": "Submit for approval",
+"Sim, enviar": "Yes, submit",
+"Enviar para aprovação?": "Submit for approval?",
+"Enviado para aprovação. Avisamos-te assim que ficar visível no site.": "Submitted for approval. We'll let you know as soon as it's live on the site.",
+"Alterações enviadas. Ficam pendentes de aprovação antes de voltarem a ficar visíveis.": "Changes submitted. They stay pending approval before becoming visible again.",
+"O envio do certificado ainda não está disponível aqui. Os teus registos diários de higiene ficam no separador Cozinha.": "Certificate upload isn't available here yet. Your daily hygiene records are in the Kitchen tab.",
+"Por confirmar": "Unconfirmed"
 }
