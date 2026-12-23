@@ -43,6 +43,70 @@ interface ProfileDashboardProps {
     | "definicoes";
 }
 
+/* ---------- Primitivas de interface (perfil) ----------
+   Um só estilo de cartão, cabeçalho e etiqueta, para todos os ecrãs do perfil
+   terem o mesmo ritmo: 1 raio, 1 sombra, 1 escala de espaçamento. */
+
+export const PanelCard: React.FC<{
+  icon: React.ReactNode;
+  title: string;
+  subtitle?: string;
+  accent?: "dark" | "orange";
+  action?: React.ReactNode;
+  className?: string;
+  children: React.ReactNode;
+}> = ({ icon, title, subtitle, accent = "dark", action, className = "", children }) => (
+  <section
+    className={`bg-white rounded-3xl border border-slate-100 shadow-[0_8px_30px_-16px_rgba(15,23,42,0.12)] ${className}`}
+  >
+    <header className="flex items-start gap-3 px-5 md:px-6 pt-5 md:pt-6 pb-4">
+      <div
+        className={`w-9 h-9 shrink-0 rounded-xl flex items-center justify-center [&>svg]:block ${
+          accent === "orange" ? "bg-orange-50 text-orange-500" : "bg-slate-950 text-white"
+        }`}
+      >
+        {icon}
+      </div>
+      <div className="flex-1 min-w-0 pt-0.5">
+        <h4 className="text-[13px] font-black uppercase tracking-wide text-slate-950 leading-none">{title}</h4>
+        {subtitle && <p className="text-xs text-slate-500 leading-snug mt-1.5">{subtitle}</p>}
+      </div>
+      {action}
+    </header>
+    <div className="px-5 md:px-6 pb-5 md:pb-6">{children}</div>
+  </section>
+);
+
+export const FieldLabel: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">{children}</label>
+);
+
+export const ChoiceChip: React.FC<{
+  label: string;
+  selected: boolean;
+  disabled?: boolean;
+  tone?: "orange" | "dark";
+  onClick: () => void;
+}> = ({ label, selected, disabled, tone = "orange", onClick }) => (
+  <button
+    type="button"
+    disabled={disabled}
+    onClick={onClick}
+    aria-pressed={selected}
+    className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-xl border text-[11px] font-bold uppercase tracking-wide transition-all outline-none focus-visible:ring-2 focus-visible:ring-orange-500/50 ${
+      selected
+        ? tone === "orange"
+          ? "bg-orange-500 border-orange-500 text-white shadow-sm shadow-orange-500/25"
+          : "bg-slate-950 border-slate-950 text-white shadow-sm shadow-slate-950/20"
+        : "bg-white border-slate-200 text-slate-600 hover:border-slate-300 hover:text-slate-900"
+    } disabled:opacity-50 disabled:pointer-events-none`}
+  >
+    {selected && <Check size={12} className="shrink-0 block" />}
+    <span className="leading-none">{label}</span>
+  </button>
+);
+
+
 const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
   user,
   bookings,
@@ -1978,312 +2042,206 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
       )}
 
       {activeTab === "settings" && (
-        <div className="space-y-6 md:space-y-8 animate-in fade-in slide-in-from-bottom-6 duration-750">
-          <div className="bg-gradient-to-br from-white to-[#fbfbfa] p-6 md:p-14 rounded-[2.5rem] md:rounded-[4rem] border border-slate-200/55 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.02)] relative overflow-hidden">
-            {/* Elegant Luxury Accents */}
-            <div className="absolute top-0 right-0 w-80 h-80 bg-orange-500/[0.015] rounded-full -mr-40 -mt-40 blur-3xl pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-80 h-80 bg-slate-500/[0.01] rounded-full -ml-40 -mb-40 blur-3xl pointer-events-none" />
+        <div className="space-y-5 animate-in fade-in slide-in-from-bottom-4 duration-500">
+          {/* Cabeçalho da secção */}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-1.5 min-w-0">
+              <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tight text-slate-950 leading-none">
+                {tr("Informações de perfil")}
+              </h3>
+              <p className="text-sm text-slate-500 leading-snug">
+                {tr("Os teus dados e as preferências que o chef vê quando reservas.")}
+              </p>
+            </div>
+            <button
+              onClick={() => (isEditing ? handleSaveProfile() : setIsEditing(true))}
+              className={`shrink-0 inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl font-black text-[11px] uppercase tracking-wider transition-colors active:scale-[0.98] outline-none focus-visible:ring-2 focus-visible:ring-orange-500/50 ${
+                isEditing
+                  ? "bg-orange-500 text-white hover:bg-orange-600 shadow-sm shadow-orange-500/30"
+                  : "bg-slate-950 text-white hover:bg-orange-500"
+              }`}
+            >
+              {isEditing ? <ICONS.Check size={14} /> : <ICONS.Edit3 size={14} />}
+              {isEditing ? tr("Guardar alterações") : tr("Editar perfil")}
+            </button>
+          </div>
 
-            <div className="relative z-10 space-y-12">
-              <div className="flex flex-col md:flex-row justify-between items-center md:items-center gap-6 text-center md:text-left border-b border-slate-100 pb-8">
-                <div className="space-y-2">
-                  <span className="text-[11px] font-extrabold text-orange-500 uppercase tracking-[0.25em] block leading-none">
-                    {tr("Área de Cliente")}
-                  </span>
-                  <h3 className="text-3xl md:text-4xl font-black uppercase italic tracking-tighter text-slate-950 leading-none">
-                    {tr("Informações de")}{" "}
-                    <span className="text-orange-500">{tr("Perfil.")}</span>
-                  </h3>
-                  <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-widest italic">
-                    {tr("Gere as tuas informações e preferências gastronómicas.")}
-                  </p>
-                  <div className="flex items-center justify-center md:justify-start gap-2 mt-3">
-                    <span className="px-3 py-1 bg-slate-950 text-[#d4af37] border border-[#d4af37]/20 text-[11px] font-black uppercase rounded-full tracking-[0.2em] shadow-sm flex items-center gap-1.5">
-                      <ICONS.Sparkles size={9} className="text-[#d4af37]" />
-                      {tr("Cliente Cookr")}
-                    </span>
-                    <span className="px-3 py-1 bg-gradient-to-r from-orange-50 to-amber-50 text-orange-600 border border-orange-100/30 text-[11px] font-black uppercase rounded-full tracking-[0.15em] flex items-center gap-1 shadow-sm">
-                      <ICONS.Zap size={10} className="text-orange-500" />
-                      {user.loyalty_points || 0} {tr("Pontos acum.")}
-                    </span>
-                  </div>
-                </div>
-                <button
-                  onClick={() =>
-                    isEditing ? handleSaveProfile() : setIsEditing(true)
-                  }
-                  className={`w-full md:w-auto px-8 py-3.5 rounded-xl font-black text-[11px] uppercase tracking-[0.2em] transition-all duration-300 shadow-md active:scale-95 flex items-center justify-center gap-2.5 ${
-                    isEditing
-                      ? "bg-orange-500 text-white shadow-[0_10px_25px_-6px_rgba(249,115,22,0.45)] hover:bg-slate-950"
-                      : "bg-slate-950 text-white shadow-[0_10px_25px_-6px_rgba(15,23,42,0.3)] hover:bg-orange-500 hover:shadow-[0_10px_25px_-6px_rgba(249,115,22,0.3)]"
-                  }`}
-                >
-                  {isEditing ? (
-                    <>
-                      <ICONS.Check size={14} className="animate-bounce" />
-                      {tr("Guardar Alterações")}
-                    </>
-                  ) : (
-                    <>
-                      <ICONS.Edit3 size={14} />
-                      {tr("Editar Perfil")}
-                    </>
-                  )}
-                </button>
-              </div>
+          {isEditing && (
+            <div className="flex items-start gap-2.5 px-4 py-3 bg-orange-50 border border-orange-100 rounded-2xl">
+              <ICONS.Edit3 size={14} className="text-orange-500 shrink-0 mt-0.5" />
+              <p className="text-xs text-orange-700 leading-snug">
+                {tr("Estás em modo de edição. As alterações só ficam guardadas quando carregares em Guardar alterações.")}
+              </p>
+            </div>
+          )}
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-                {/* Profile Photo Section (New) */}
-                <div className="md:col-span-2 bg-[#fdfdfc] p-6 md:p-8 rounded-[2rem] border border-slate-200/50 flex flex-col md:flex-row items-center gap-6 md:gap-8 group hover:bg-white hover:border-orange-500/15 hover:shadow-[0_20px_50px_-15px_rgba(0,0,0,0.035)] transition-all duration-500">
-                  <div className="relative group/avatar shrink-0">
-                    <div className="w-24 h-24 md:w-32 md:h-32 rounded-[1.75rem] md:rounded-[2.25rem] bg-white border-4 border-white shadow-[0_15px_35px_-8px_rgba(0,0,0,0.07)] overflow-hidden relative">
-                      {editedUser.avatar_url && editedUser.avatar_url !== "" ? (
-                        <>
-                          <img
-                            src={editedUser.avatar_url}
-                            className="w-full h-full object-cover group-hover/avatar:scale-110 transition-transform duration-700"
-                            referrerPolicy="no-referrer"
-                            onError={(e) => {
-                              e.currentTarget.style.display = 'none';
-                              e.currentTarget.parentElement?.querySelector('.avatar-fallback')?.classList.remove('hidden');
-                            }}
-                          />
-                          <div className="avatar-fallback hidden absolute inset-0 flex items-center justify-center bg-gradient-to-br from-slate-50 to-orange-50/20 text-orange-500">
-                            <span className="text-xl font-black uppercase tracking-tight italic">
-                              {editedUser.nome ? editedUser.nome.substring(0, 2) : "C"}
-                            </span>
-                          </div>
-                        </>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            {/* Coluna esquerda */}
+            <div className="lg:col-span-5 space-y-5">
+              <PanelCard
+                icon={<ICONS.Camera size={15} />}
+                title={tr("Foto de perfil")}
+                subtitle={tr("Visível para os chefs. JPG ou PNG, até 2 MB.")}
+              >
+                <div className="flex items-center gap-5">
+                  <div className="relative shrink-0">
+                    <div className="w-24 h-24 rounded-2xl bg-slate-50 border border-slate-100 overflow-hidden relative">
+                      {editedUser.avatar_url ? (
+                        <img
+                          src={editedUser.avatar_url}
+                          className="w-full h-full object-cover"
+                          referrerPolicy="no-referrer"
+                        />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-50 to-orange-50/20">
-                          <ICONS.User size={36} className="text-slate-300" />
+                        <div className="w-full h-full flex items-center justify-center text-slate-300">
+                          <ICONS.User size={30} />
                         </div>
                       )}
                       {uploading && (
-                        <div className="absolute inset-0 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center">
-                          <div className="w-6 h-6 border-2 border-orange-500 border-t-transparent rounded-full animate-spin" />
+                        <div className="absolute inset-0 bg-slate-950/60 flex items-center justify-center">
+                          <div className="w-5 h-5 border-2 border-orange-500 border-t-transparent rounded-full animate-spin" />
                         </div>
                       )}
                     </div>
-                    {isEditing && (
-                      <div className="absolute -bottom-2 -right-2 flex gap-1">
+                  </div>
+                  <div className="min-w-0 space-y-2">
+                    {isEditing ? (
+                      <div className="flex flex-wrap gap-2">
                         <button
                           onClick={() => fileInputRef.current?.click()}
-                          className="w-9 h-9 bg-orange-500 text-white rounded-xl flex items-center justify-center shadow-lg hover:bg-slate-950 transition-all active:scale-90"
-                          title={tr("Carregar nova foto")}
+                          className="h-9 px-4 rounded-xl bg-slate-950 text-white text-[11px] font-bold uppercase tracking-wide hover:bg-orange-500 transition-colors"
                         >
-                          <ICONS.Camera size={14} />
+                          {tr("Carregar foto")}
                         </button>
                         {editedUser.avatar_url && (
                           <button
                             onClick={handleRemoveAvatar}
-                            className="w-9 h-9 bg-white text-slate-400 rounded-xl flex items-center justify-center shadow-md hover:text-red-500 hover:bg-red-50 transition-all active:scale-90 border border-slate-100"
-                            title={tr("Remover foto")}
+                            className="h-9 px-4 rounded-xl border border-slate-200 text-slate-600 text-[11px] font-bold uppercase tracking-wide hover:border-red-200 hover:text-red-600 transition-colors"
                           >
-                            <ICONS.Trash2 size={14} />
+                            {tr("Remover")}
                           </button>
                         )}
                       </div>
-                    )}
-                  </div>
-                  <div className="text-center md:text-left space-y-2">
-                    <span className="text-[11px] font-extrabold text-orange-500 uppercase tracking-widest block">
-                      {tr("Imagem de Apresentação")}
-                    </span>
-                    <h4 className="text-lg font-black uppercase italic tracking-tighter text-slate-950">
-                      {tr("Foto de Perfil")}
-                    </h4>
-                    <p className="text-[11px] font-bold text-slate-400 uppercase tracking-widest leading-relaxed max-w-sm">
-                      {tr("Esta foto será visível para os Chefs e outros utilizadores na plataforma. Formatos suportados: JPG, PNG. Máx 2MB.")}
-                    </p>
-                    {isEditing && (
-                      <button
-                        onClick={() => fileInputRef.current?.click()}
-                        className="mt-2 text-[11px] font-black text-orange-500 hover:text-slate-950 uppercase tracking-[0.2em] transition-colors border-b border-dashed border-orange-500/40 pb-0.5"
-                      >
-                        {tr("Alterar Imagem")}
-                      </button>
+                    ) : (
+                      <p className="text-xs text-slate-500 leading-snug">
+                        {tr("Carrega em Editar perfil para trocares a foto.")}
+                      </p>
                     )}
                   </div>
                 </div>
+              </PanelCard>
 
-                {/* Basic Info Section */}
-                <div className="space-y-8">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="w-9 h-9 bg-slate-950 rounded-xl flex items-center justify-center text-white shadow-xs">
-                      <ICONS.User size={15} />
+              <PanelCard
+                icon={<ICONS.User size={15} />}
+                title={tr("Informação base")}
+                subtitle={tr("O email identifica a conta e não pode ser alterado aqui.")}
+              >
+                <div className="space-y-4">
+                  <div>
+                    <FieldLabel>{tr("Nome completo")}</FieldLabel>
+                    <div className="relative">
+                      <ICONS.User size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                      <input
+                        disabled={!isEditing}
+                        className="w-full h-12 pl-11 pr-4 bg-white border border-slate-200 rounded-xl text-sm font-semibold text-slate-900 outline-none transition-colors focus:border-orange-400 focus:ring-2 focus:ring-orange-500/15 disabled:bg-slate-50 disabled:text-slate-500"
+                        value={editedUser.nome || ""}
+                        onChange={(e) => setEditedUser({ ...editedUser, nome: e.target.value })}
+                        placeholder={tr("Teu nome completo")}
+                      />
                     </div>
-                    <h4 className="text-[11px] font-black uppercase tracking-widest text-slate-950">
-                      {tr("Informação Base")}
-                    </h4>
                   </div>
 
-                  <div className="space-y-6">
-                    <div className="space-y-2 text-left group">
-                      <label className="text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] ml-1 group-focus-within:text-orange-500 transition-colors block">
-                        {tr("Nome Completo")}
-                      </label>
-                      <div className="relative flex items-center">
-                        <ICONS.User className="absolute left-5 text-slate-300 group-focus-within/input:text-orange-500 transition-colors" size={16} />
-                        <input
+                  <div>
+                    <FieldLabel>{tr("Email de contacto")}</FieldLabel>
+                    <div className="relative">
+                      <ICONS.Mail size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                      <input
+                        disabled
+                        className="w-full h-12 pl-11 pr-24 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-500 outline-none"
+                        value={editedUser.email || ""}
+                      />
+                      <span className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 h-6 px-2 rounded-lg bg-white border border-slate-200 text-[10px] font-bold uppercase tracking-wide text-slate-500">
+                        <ICONS.Lock size={10} />
+                        {tr("Fixo")}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </PanelCard>
+            </div>
+
+            {/* Coluna direita */}
+            <div className="lg:col-span-7 space-y-5">
+              <PanelCard
+                icon={<ICONS.Heart size={15} />}
+                accent="orange"
+                title={tr("Preferências")}
+                subtitle={tr("O chef usa isto para adaptar o menu antes do serviço.")}
+                action={
+                  <span className="shrink-0 h-6 px-2.5 rounded-lg bg-slate-50 border border-slate-100 text-[10px] font-bold uppercase tracking-wide text-slate-500 inline-flex items-center">
+                    {((editedUser.dietary_restrictions || []).length + (editedUser.cuisine_preferences || []).length)} {tr("ativas")}
+                  </span>
+                }
+              >
+                <div className="space-y-5">
+                  <div>
+                    <FieldLabel>{tr("Restrições alimentares")}</FieldLabel>
+                    <div className="flex flex-wrap gap-2">
+                      {["Vegetariano", "Vegan", "Keto", "Sem Glúten", "Sem Lactose", "Alergia a Frutos Secos"].map((pref) => (
+                        <ChoiceChip
+                          key={pref}
+                          label={tr(pref as any) as any}
+                          selected={!!editedUser.dietary_restrictions?.includes(pref)}
                           disabled={!isEditing}
-                          className="w-full h-13 md:h-14 pl-12 pr-6 bg-slate-50/40 hover:bg-slate-50/70 focus:bg-white rounded-2xl font-semibold text-xs md:text-sm outline-none border border-slate-200/60 focus:border-orange-500/60 focus:shadow-[0_12px_30px_-10px_rgba(249,115,22,0.12)] transition-all duration-300 disabled:opacity-75 disabled:bg-slate-50/30 disabled:border-slate-100/50 disabled:text-slate-500"
-                          value={editedUser.nome || ""}
-                          onChange={(e) =>
-                            setEditedUser({
-                              ...editedUser,
-                              nome: e.target.value,
-                            })
-                          }
-                          placeholder={tr("Teu nome completo")}
+                          tone="orange"
+                          onClick={() => togglePreference("dietary_restrictions", pref)}
                         />
-                        {!isEditing && (
-                          <div className="absolute right-5 flex items-center gap-1.5 px-2 py-1 bg-slate-100 border border-slate-200/20 rounded-md text-[11px] font-bold text-slate-400 uppercase tracking-widest shrink-0">
-                            <ICONS.Lock size={10} className="text-slate-350" />
-                            <span>{tr("Bloqueado")}</span>
-                          </div>
-                        )}
-                      </div>
+                      ))}
                     </div>
+                  </div>
 
-                    <div className="space-y-2 text-left group">
-                      <label className="text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] ml-1 block">
-                        {tr("Email de Contacto")}
-                      </label>
-                      <div className="relative flex items-center">
-                        <ICONS.Mail className="absolute left-5 text-slate-300" size={16} />
-                        <input
-                          disabled
-                          className="w-full h-13 md:h-14 pl-12 pr-6 bg-slate-50/30 rounded-2xl font-semibold text-xs md:text-sm outline-none border border-slate-200/40 text-slate-400 cursor-not-allowed italic"
-                          value={editedUser.email || ""}
+                  <div className="h-px bg-slate-100" />
+
+                  <div>
+                    <FieldLabel>{tr("Cozinhas favoritas")}</FieldLabel>
+                    <div className="flex flex-wrap gap-2">
+                      {["Portuguesa", "Italiana", "Japonesa", "Francesa", "Mexicana", "Indiana"].map((pref) => (
+                        <ChoiceChip
+                          key={pref}
+                          label={tr(pref as any) as any}
+                          selected={!!editedUser.cuisine_preferences?.includes(pref)}
+                          disabled={!isEditing}
+                          tone="dark"
+                          onClick={() => togglePreference("cuisine_preferences", pref)}
                         />
-                        <div className="absolute right-5 flex items-center gap-1.5 px-2 py-1 bg-slate-100/70 border border-slate-100 rounded-md text-[11px] font-bold text-slate-400 uppercase tracking-widest shrink-0">
-                          <ICONS.Lock size={10} className="text-slate-300" />
-                          <span>{tr("Primário")}</span>
-                        </div>
-                      </div>
+                      ))}
                     </div>
                   </div>
+
+                  {!isEditing &&
+                    (editedUser.dietary_restrictions || []).length === 0 &&
+                    (editedUser.cuisine_preferences || []).length === 0 && (
+                      <p className="text-xs text-slate-400 leading-snug">
+                        {tr("Ainda não escolheste nenhuma preferência.")}
+                      </p>
+                    )}
                 </div>
+              </PanelCard>
 
-                {/* Preferences Section */}
-                <div className="space-y-8">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 shrink-0 bg-orange-500 rounded-2xl flex items-center justify-center text-white shadow-sm shadow-orange-500/20 [&>svg]:block">
-                      <ICONS.Heart size={16} />
-                    </div>
-                    <h4 className="text-[11px] font-black uppercase tracking-widest text-slate-950">
-                      {tr("Preferências")}
-                    </h4>
-                  </div>
-
-                  <div className="space-y-8">
-                    <div className="space-y-4 text-left bg-slate-50/60 border border-slate-100 rounded-3xl p-5">
-                      <span className="text-[11px] font-extrabold text-orange-500 uppercase tracking-wider block">
-                        {tr("Estilo de Vida")}
-                      </span>
-                      <label className="text-[11px] font-black text-slate-950 uppercase tracking-widest ml-0.5 block leading-none">
-                        {tr("Restrições Alimentares")}
-                      </label>
-                      <div className="flex flex-wrap gap-2.5 pt-1">
-                        {[
-                          "Vegetariano",
-                          "Vegan",
-                          "Keto",
-                          "Sem Glúten",
-                          "Sem Lactose",
-                          "Alergia a Frutos Secos",
-                        ].map((pref) => (
-                          <button
-                            key={pref}
-                            disabled={!isEditing}
-                            onClick={() =>
-                              togglePreference("dietary_restrictions", pref)
-                            }
-                            className={`inline-flex items-center gap-1.5 h-10 px-4 rounded-full text-[11px] font-extrabold uppercase tracking-wider transition-all duration-300 border ${
-                              editedUser.dietary_restrictions?.includes(pref)
-                                ? "bg-orange-500 text-white border-orange-500 shadow-md shadow-orange-500/20"
-                                : "bg-white text-slate-500 border-slate-200 hover:border-orange-300 hover:text-slate-700"
-                            } disabled:opacity-60 disabled:pointer-events-none`}
-                          >
-                            {editedUser.dietary_restrictions?.includes(pref) && (
-                              <ICONS.Check size={12} className="shrink-0 block" />
-                            )}
-                            <span className="leading-none">{pref}</span>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="space-y-4 text-left bg-slate-50/60 border border-slate-100 rounded-3xl p-5">
-                      <span className="text-[11px] font-extrabold text-orange-500 uppercase tracking-wider block">
-                        Paladar & Cozinhas
-                      </span>
-                      <label className="text-[11px] font-black text-slate-950 uppercase tracking-widest ml-0.5 block leading-none">
-                        {tr("Cozinhas Favoritas")}
-                      </label>
-                      <div className="flex flex-wrap gap-2.5 pt-1">
-                        {[
-                          "Portuguesa",
-                          "Italiana",
-                          "Japonesa",
-                          "Francesa",
-                          "Mexicana",
-                          "Indiana",
-                        ].map((pref) => (
-                          <button
-                            key={pref}
-                            disabled={!isEditing}
-                            onClick={() =>
-                              togglePreference("cuisine_preferences", pref)
-                            }
-                            className={`inline-flex items-center gap-1.5 h-10 px-4 rounded-full text-[11px] font-extrabold uppercase tracking-wider transition-all duration-300 border ${
-                              editedUser.cuisine_preferences?.includes(pref)
-                                ? "bg-slate-950 text-white border-slate-950 shadow-md shadow-slate-950/25"
-                                : "bg-white text-slate-500 border-slate-200 hover:border-orange-300 hover:text-slate-700"
-                            } disabled:opacity-60 disabled:pointer-events-none`}
-                          >
-                            {editedUser.cuisine_preferences?.includes(pref) && (
-                              <ICONS.Check size={12} className="shrink-0 block" />
-                            )}
-                            <span className="leading-none">{pref}</span>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Kitchen Notes Section */}
-                <div className="md:col-span-2 space-y-6 pt-6 border-t border-slate-100">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 shrink-0 bg-slate-950 rounded-2xl flex items-center justify-center text-white shadow-sm shadow-slate-950/20 [&>svg]:block">
-                      <ICONS.Home size={16} />
-                    </div>
-                    <h4 className="text-[11px] font-black uppercase tracking-widest text-slate-950">
-                      {tr("Notas sobre a Cozinha")}
-                    </h4>
-                  </div>
-
-                  <div className="space-y-2 text-left group">
-                    <label className="text-[11px] font-extrabold text-orange-500 uppercase tracking-[0.25em] ml-1 block leading-none">
-                      {tr("Equipamento, Acessos e Detalhes Relevantes")}
-                    </label>
-                    <textarea
-                      disabled={!isEditing}
-                      className="w-full h-36 p-5 bg-slate-50/60 hover:bg-slate-50 focus:bg-white rounded-3xl font-medium text-sm leading-relaxed outline-none border border-slate-200 focus:border-orange-500/60 transition-all duration-300 disabled:opacity-75 resize-none placeholder:text-slate-400 placeholder:italic placeholder:font-normal"
-                      value={editedUser.kitchenNotes || ""}
-                      onChange={(e) =>
-                        setEditedUser({
-                          ...editedUser,
-                          kitchenNotes: e.target.value,
-                        })
-                      }
-                      placeholder={tr("Ex: Tenho forno a gás de alta performance, placa de indução de 4 zonas, batedeira profissional de bancada, excelente iluminação natural...")}
-                    />
-                  </div>
-                </div>
-              </div>
+              <PanelCard
+                icon={<ICONS.Home size={15} />}
+                title={tr("Notas sobre a cozinha")}
+                subtitle={tr("Equipamento, acessos e tudo o que o chef deve saber à chegada.")}
+              >
+                <textarea
+                  disabled={!isEditing}
+                  rows={5}
+                  className="w-full p-4 bg-white border border-slate-200 rounded-xl text-sm leading-relaxed text-slate-900 outline-none transition-colors resize-none focus:border-orange-400 focus:ring-2 focus:ring-orange-500/15 disabled:bg-slate-50 disabled:text-slate-500 placeholder:text-slate-400"
+                  value={editedUser.kitchenNotes || ""}
+                  onChange={(e) => setEditedUser({ ...editedUser, kitchenNotes: e.target.value })}
+                  placeholder={tr("Ex.: forno a gás, placa de indução de 4 zonas, elevador até ao 3.º andar, estacionamento à porta.")}
+                />
+              </PanelCard>
             </div>
           </div>
 
