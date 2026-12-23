@@ -1,4 +1,4 @@
-import { EmailEventType, EmailPayload } from '../types/email';
+import { EmailEventType, EmailPayload } from '../types/email.js';
 
 export type SupportedLanguage = 'pt' | 'en' | 'fr' | 'es';
 
