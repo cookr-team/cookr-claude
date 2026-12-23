@@ -477,13 +477,13 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
       const icsLines = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        "PRODID:-//Cookr//Kitchen Ritual//PT",
+        "PRODID:-//Cookr//Kitchen Experiência//PT",
         "CALSCALE:GREGORIAN",
         "BEGIN:VEVENT",
-        `SUMMARY:Ritual Cookr: ${menuName}`,
+        `SUMMARY:Experiência Cookr: ${menuName}`,
         `DTSTART:${startDateTime}`,
         `DTEND:${endDateTime}`,
-        `DESCRIPTION:Ritual gastronómico Cookr com o Chef ${chefName}.\\n\\nMenu: ${menuName}\\nMorada: ${address}\\nNum de Pessoas: ${numPessoas} PAX`,
+        `DESCRIPTION:Experiência gastronómico Cookr com o Chef ${chefName}.\\n\\nMenu: ${menuName}\\nMorada: ${address}\\nNum de Pessoas: ${numPessoas} PAX`,
         `LOCATION:${address.replace(/,/g, "\\,")}`,
         "STATUS:CONFIRMED",
         "END:VEVENT",
@@ -553,7 +553,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
       const isDaily = b.is_meal_prep || b.menu_type === 'daily' || b.menu_selected?.toLowerCase().includes('daily') || b.menu_selected?.toLowerCase().includes('pack');
       if (isDaily) return false;
 
-      const hasRitualKeyword = b.menu_selected?.toLowerCase().includes('menu') || b.menu_selected?.toLowerCase().includes('experiência') || b.menu_selected?.toLowerCase().includes('degustação') || b.menu_selected?.toLowerCase().includes('ritual');
+      const hasRitualKeyword = b.menu_selected?.toLowerCase().includes('menu') || b.menu_selected?.toLowerCase().includes('experiência') || b.menu_selected?.toLowerCase().includes('degustação') || b.menu_selected?.toLowerCase().includes('experiência');
       const isDish = b.menu_type === 'dish' || b.menu_selected?.toLowerCase().includes('prato') || !hasRitualKeyword;
 
       if (activeTab === "dish") {
@@ -798,7 +798,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                 {tr("Avaliar Experiência")}
               </h3>
               <p className="text-xs text-slate-400 font-medium">
-                {tr("Como foi o seu ritual com o Chef")} {reviewingBooking.cookName}?
+                {tr("Como foi o teu experiência com o Chef")} {reviewingBooking.cookName}?
               </p>
             </div>
 
@@ -865,7 +865,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
               className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all whitespace-nowrap flex items-center justify-center gap-1.5 ${activeTab === "experience" ? "bg-white text-slate-950 shadow-sm border border-slate-200/10" : "text-slate-500 hover:text-slate-700"}`}
             >
               <ICONS.Sparkles size={11} className="shrink-0" />
-              {tr("Rituais")}
+              {tr("Experiências")}
             </button>
             <button
               onClick={() => setActiveTab("dish")}
@@ -889,7 +889,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
               {activeTab === "all"
                 ? tr("Operações")
                 : activeTab === "experience"
-                  ? tr("Rituais")
+                  ? tr("Experiências")
                   : activeTab === "dish"
                     ? tr("Pratos")
                     : tr("Packs Daily")}
@@ -906,7 +906,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
             <h2 className="text-xs font-bold uppercase tracking-wider text-slate-900">
               {tr("Próximos")}{" "}
               {activeTab === "experience"
-                ? tr("Rituais")
+                ? tr("Experiências")
                 : activeTab === "dish"
                   ? tr("Pratos")
                   : activeTab === "daily"
@@ -1004,7 +1004,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
               <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400">
                 {tr("Histórico de")}{" "}
                 {activeTab === "experience"
-                  ? tr("Rituais")
+                  ? tr("Experiências")
                   : activeTab === "dish"
                     ? tr("Pratos")
                     : activeTab === "daily"
@@ -1309,7 +1309,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                     )}
                   </div>
                   <h3 className="text-3xl md:text-4xl font-black uppercase italic tracking-tighter text-slate-950 leading-none">
-                    {tr("Detalhes do")} <span className="text-orange-500">{tr("Ritual.")}</span>
+                    {tr("Detalhes do")} <span className="text-orange-500">{tr("Experiência.")}</span>
                   </h3>
                 </div>
                 <button
@@ -1430,7 +1430,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                     <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/10 rounded-full -mr-16 -mt-16 blur-3xl" />
                     <div className="relative z-10">
                       <p className="text-[11px] font-black text-white/30 uppercase tracking-widest mb-2 italic">
-                        {tr("Ritual Selecionado")}
+                        {tr("Experiência Selecionado")}
                       </p>
                       <h4 className="text-xl font-black uppercase italic tracking-tight leading-tight">
                         {viewingDetail.menu_selected}
@@ -1453,7 +1453,7 @@ const ClientAgenda: React.FC<ClientAgendaProps> = ({
                     <div className="flex items-center gap-2">
                       <ICONS.Utensils size={14} className="text-orange-500" />
                       <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest italic">
-                        {tr("Pratos do Ritual")}
+                        {tr("Pratos da Experiência")}
                       </p>
                     </div>
                     {isLoadingMenu ? (

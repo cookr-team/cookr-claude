@@ -213,7 +213,7 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
         desc: seasonalInfo.med.desc
       },
       {
-        title: "Rituais de Sushi",
+        title: "Experiências de Sushi",
         growth: fmtGrowth(sushiGrowth),
         count: trendCounts.sushi,
         icon: ICONS.ChefHat,
@@ -253,7 +253,7 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
       return {
         id: cook.id,
         nome: nameStr.toLowerCase().includes('chef') ? nameStr : `Chef ${nameStr}`,
-        bio: cook.especialidades && cook.especialidades.length > 0 ? cook.especialidades.join(", ") : "Especialista em rituais gastronómicos únicos.",
+        bio: cook.especialidades && cook.especialidades.length > 0 ? cook.especialidades.join(", ") : "Especialista em experiências gastronómicos únicos.",
         rating: fallbackRatings[index % fallbackRatings.length],
         orders: `${fallbackOrders[index % fallbackOrders.length]} Pedidos Concluídos`,
         avatar: cook.avatar_url || "",
@@ -397,7 +397,7 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
             {/* Content Paragraphs */}
             <div className="space-y-6 text-slate-300 text-left leading-relaxed text-sm md:text-base font-normal">
               <p className="first-letter:text-4xl first-letter:font-black first-letter:text-orange-500 first-letter:float-left first-letter:mr-2">
-                {tr("O verão altera radicalmente o comportamento dos consumidores. Os rituais em casa ganham uma energia mais descontraída, onde as ementas pesadas dão lugar a propostas frescas, leves e vibrantes. Para os chefs residentes na Cookr, esta transição sazonal não é apenas uma mudança estética — é a maior oportunidade do ano para otimizar a estrutura de custos, dinamizar a operação na cozinha e impulsionar a rentabilidade média de cada ritual.")}
+                {tr("O verão altera radicalmente o comportamento dos consumidores. Os experiências em casa ganham uma energia mais descontraída, onde as ementas pesadas dão lugar a propostas frescas, leves e vibrantes. Para os chefs residentes na Cookr, esta transição sazonal não é apenas uma mudança estética — é a maior oportunidade do ano para otimizar a estrutura de custos, dinamizar a operação na cozinha e impulsionar a rentabilidade média de cada experiência.")}
               </p>
 
               <div className="space-y-3 pt-4">
@@ -514,10 +514,10 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
               </div>
               <div className="space-y-4 text-xs text-slate-300 leading-relaxed max-h-[60vh] overflow-y-auto pr-2 scrollbar-hide">
                 <p>
-                  {tr("Na plataforma Cookr, todos os rituais gastronómicos são transacionados de forma segura. Enquanto prestador de serviços independente, importa garantir a conformidade com as regras fiscais de Portugal:")}
+                  {tr("Na plataforma Cookr, todos as experiências gastronómicos são transacionados de forma segura. Enquanto prestador de serviços independente, importa garantires a conformidade com as regras fiscais de Portugal:")}
                 </p>
                 <ul className="list-disc pl-4 space-y-2">
-                  <li><strong>{tr("Emissão de Fatura:")}</strong> {tr("O Chef é o responsável por emitir o documento fiscal legal (fatura, fatura-recibo ou recibo verde) ao cliente através do Portal das Finanças no prazo máximo de 5 dias após o ritual.")}</li>
+                  <li><strong>{tr("Emissão de Fatura:")}</strong> {tr("O Chef é o responsável por emitir o documento fiscal legal (fatura, fatura-recibo ou recibo verde) ao cliente através do Portal das Finanças no prazo máximo de 5 dias após a experiência.")}</li>
                   <li><strong>{tr("Isenção ao Abrigo do Artigo 53º:")}</strong> {tr("Caso a sua faturação anual acumulada seja inferior a 15.000€, poderá beneficiar da isenção de IVA ao abrigo do Artigo 53º do CIVA.")}</li>
                   <li><strong>{tr("Retenção na Fonte:")}</strong> {tr("Atente se a sua situação profissional requer retenção de IRS à taxa aplicável (geralmente dispensada para volumes inferiores a 12.500€).")}</li>
                   <li><strong>{tr("Comissionamento Cookr:")}</strong> {tr("A Cookr emite mensalmente uma fatura eletrónica de prestação de serviços tecnológicos referente à taxa de serviço / comissão retida. Esta fatura serve de registo de despesa profissional para a sua contabilidade.")}</li>
@@ -551,7 +551,7 @@ const ChefExplore: React.FC<ChefExploreProps> = ({
                 </div>
                 <div>
                   <h3 className="text-sm font-extrabold uppercase tracking-widest text-white">Segurança & HACCP</h3>
-                  <p className="text-[11px] uppercase font-black text-slate-500 tracking-wider">{tr("Protocolo Sanitário de Rituais")}</p>
+                  <p className="text-[11px] uppercase font-black text-slate-500 tracking-wider">{tr("Protocolo Sanitário de Experiências")}</p>
                 </div>
               </div>
               <div className="space-y-4 text-xs text-slate-300 leading-relaxed max-h-[60vh] overflow-y-auto pr-2 scrollbar-hide">

@@ -101,7 +101,7 @@ const BANNER_ITEMS = [
   {
     id: 1,
     tag: "Premium Selection",
-    title: "O Ritual da",
+    title: "A Experiência da",
     highlight: "Alta Cozinha.",
     image:
       "https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1600&auto=format&fit=crop",
@@ -194,31 +194,31 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
         const normalized = (data || []).map((item: any, idx: number) => {
           if (item && item.menu && item.chef) {
             return {
-              id: item.menu.id || `ritual-${idx}`,
+              id: item.menu.id || `experiência-${idx}`,
               nome: item.menu.nome,
               image_url: item.menu.imageUrl || item.menu.image_url,
               preco: item.menu.preco,
               cook_id: item.chef.id || item.menu.cookId || item.menu.cook_id,
               chef_name: item.chef.nome,
               dietary_tags: item.menu.dietary_tags || [],
-              tag: item.menu.tags?.[0] || "Ritual",
+              tag: item.menu.tags?.[0] || "Experiência",
             };
           }
           return {
             ...item,
-            id: item?.id || item?.menu?.id || `ritual-${idx}`,
+            id: item?.id || item?.menu?.id || `experiência-${idx}`,
             chef_name: item?.chef_name || item?.chef?.nome || "Chef",
             cook_id: item?.cook_id || item?.cookId || item?.chef?.id || item?.menu?.cookId,
             image_url: item?.image_url || item?.imageUrl || item?.menu?.imageUrl || item?.menu?.image_url,
-            nome: item?.nome || item?.menu?.nome || "Ritual",
+            nome: item?.nome || item?.menu?.nome || "Experiência",
             preco: item?.preco ?? item?.menu?.preco ?? 0,
             dietary_tags: item?.dietary_tags || item?.menu?.dietary_tags || [],
-            tag: item?.tag || item?.menu?.tags?.[0] || "Ritual",
+            tag: item?.tag || item?.menu?.tags?.[0] || "Experiência",
           };
         });
         setTrendingRituals(normalized);
       } catch (e) {
-        console.warn("Falha ao carregar ranking de rituais regional:", e);
+        console.warn("Falha ao carregar ranking de experiências regional:", e);
       } finally {
         setIsLoadingTrending(false);
       }
@@ -314,7 +314,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
         
         let highlight = tr("Seleção do Chef");
         let winePairingSuggestion = tr("Espumante Murganheira Vintage Bruto");
-        let explanation = tr("Um extraordinário menu de gastronomia {cuisine}, primorosamente selecionado pelo nosso chef para condizer com os seus gostos refinados. Uma experiência de 'Chef at Home' excecional no conforto da sua casa.", { cuisine: cuisineName.toLowerCase() });
+        let explanation = tr("Um extraordinário menu de gastronomia {cuisine}, primorosamente selecionado pelo nosso chef para condizer com os seus gostos refinados. Uma experiência de 'Chef at Home' excecional no conforto da casa de quem te contrata.", { cuisine: cuisineName.toLowerCase() });
         
         const cuisineLower = cuisineName.toLowerCase();
         if (cuisineLower.includes("itália") || cuisineLower.includes("italiana")) {
@@ -553,13 +553,13 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
 
     const bannerTrans: Record<string, Record<number, { tag: string; title: string; highlight: string; description?: string }>> = {
       es: {
-        1: { tag: "Selección Premium", title: "El Ritual de la", highlight: "Alta Cocina." },
+        1: { tag: "Selección Premium", title: "El Experiência de la", highlight: "Alta Cocina." },
         2: { tag: "Consejo del Chef", title: "El Sabor es", highlight: "Paciencia.", description: "Deje reposar las carnes tras cocinarlas para mantener la jugosidad." },
         3: { tag: "Sugerencia", title: "Menú de", highlight: "Degustación.", description: "Un viaje sensorial de 7 momentos exclusivos en su mesa." },
         4: { tag: "Inspiración", title: "El Alma de la", highlight: "Casa.", description: "Los mejores momentos ocurren alrededor de una mesa bien servida." },
       },
       en: {
-        1: { tag: "Premium Selection", title: "The Ritual of", highlight: "Haute Cuisine." },
+        1: { tag: "Premium Selection", title: "The Experiência of", highlight: "Haute Cuisine." },
         2: { tag: "Chef's Tip", title: "Flavor is", highlight: "Patience.", description: "Let meat rest after cooking to maintain juiciness." },
         3: { tag: "Suggestion", title: "Tasting", highlight: "Menu.", description: "A sensory journey through 7 exclusive moments at your table." },
         4: { tag: "Inspiration", title: "The Soul of the", highlight: "Home.", description: "The best moments happen around a well-served table." },
@@ -1791,7 +1791,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
           ) : trendingRituals.length > 0 ? (
             trendingRituals.map((rit, idx) => (
               <div
-                key={rit.id || `trending-ritual-${idx}`}
+                key={rit.id || `trending-experiência-${idx}`}
                 className="min-w-[220px] md:min-w-[380px] bg-white rounded-[1.5rem] md:rounded-[3rem] border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-700 group overflow-hidden snap-start"
               >
                 <div className="h-44 md:h-60 relative overflow-hidden">
@@ -1808,7 +1808,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                     </div>
                   )}
                   <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[11px] font-black uppercase text-slate-950 shadow-sm">
-                    #{rit.tag || tr("Ritual")}
+                    #{rit.tag || tr("Experiência")}
                   </div>
                   <div className="absolute top-4 right-4 bg-orange-500 text-white px-3 py-1 rounded-full text-[11px] font-black uppercase shadow-lg animate-in slide-in-from-right-2">
                     Nº {idx + 1} {language === "pt" ? "em" : language === "en" ? "in" : "à"} {cityLabel}
@@ -1833,7 +1833,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
                     onClick={() => handleRitualClick(rit.id, rit.cook_id)}
                     className="w-full py-3.5 md:py-5 bg-slate-950 text-white rounded-xl md:rounded-2xl text-[11px] md:text-[11px] font-black uppercase tracking-widest group-hover:bg-orange-500 transition-all active:scale-95 shadow-md"
                   >
-                    {language === "pt" ? tr("Explorar Ritual") : language === "en" ? tr("Explore Ritual") : tr("Explorer le Rituel")}
+                    {language === "pt" ? tr("Explorar Experiência") : language === "en" ? tr("Explore Experiência") : tr("Explorer le Rituel")}
                   </button>
                 </div>
               </div>
@@ -1842,7 +1842,7 @@ const ChefSearch: React.FC<ChefSearchProps> = ({
             <div className="w-full py-20 text-center border-2 border-dashed border-slate-100 rounded-[3rem] flex flex-col items-center justify-center space-y-4">
               <ICONS.Inbox size={40} className="text-slate-100" />
               <p className="text-slate-300 font-black uppercase text-[11px] tracking-widest italic max-w-xs leading-relaxed">
-                {language === "pt" ? `Ainda sem rituais em tendência em ${cityLabel}.` : language === "en" ? `No trending rituals yet in ${cityLabel}.` : `Pas encore de rituels tendance à ${cityLabel}.`}
+                {language === "pt" ? `Ainda sem experiências em tendência em ${cityLabel}.` : language === "en" ? `No trending rituals yet in ${cityLabel}.` : `Pas encore de rituels tendance à ${cityLabel}.`}
               </p>
             </div>
           )}

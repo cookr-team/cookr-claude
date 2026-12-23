@@ -159,7 +159,7 @@ const CookEarnings: React.FC<CookEarningsProps> = ({ bookings }) => {
     doc.text("Resumo de Performance", 14, 45);
 
     const statsData = [
-      ["Total de Rituais", stats.count.toString()],
+      ["Total de Experiências", stats.count.toString()],
       ["Ganhos concluidos (Liquido)", formatPrice(stats.net)],
       ["A Receber (Liquido)", formatPrice(stats.pending)],
     ];
@@ -339,7 +339,7 @@ const CookEarnings: React.FC<CookEarningsProps> = ({ bookings }) => {
         <div className="bg-white p-4 md:p-5 rounded-xl border border-slate-100 shadow-xs text-left min-h-[145px] flex flex-col justify-between">
           <div className="space-y-2">
             <p className="text-[11px] md:text-[11px] font-bold text-slate-400 uppercase tracking-wider max-w-full">
-              {tr("Total de Rituais")}
+              {tr("Total de Experiências")}
             </p>
             <p className="text-xl md:text-2xl font-extrabold text-slate-950 leading-none">
               {stats.count}

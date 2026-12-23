@@ -226,7 +226,7 @@ const ChatView: React.FC<ChatViewProps> = ({
         {isReadOnly ? (
           <div className="max-w-2xl mx-auto p-3 bg-slate-50 rounded-xl border border-dashed border-slate-200 text-center">
             <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider italic">
-              {tr("O Ritual terminou. Esta conversa está em modo de visualização.")}
+              {tr("A Experiência terminou. Esta conversa está em modo de visualização.")}
             </p>
           </div>
         ) : (

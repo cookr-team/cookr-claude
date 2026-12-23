@@ -10,9 +10,9 @@ const HaccpPolicy: React.FC<{ onBack: () => void }> = ({ onBack }) => {
     {
       title: getLangText(language, { pt: "1. Higiene Pessoal", es: "1. Higiene Personal", en: "1. Personal Hygiene", fr: "1. Hygiène Personnelle" }),
       content: getLangText(language, {
-        pt: "Uso obrigatório de fardamento imaculado, proteção capilar e lavagem cirúrgica das mãos. Os nossos Chefs são treinados para manter os mais elevados padrões de assepsia durante todo o ritual de preparação.",
-        es: "Uso obligatorio de uniforme impecable, protección capilar y lavado quirúrgico de manos. Nuestros Chefs están capacitados para mantener los más altos estándares de asepsia durante todo el ritual de preparación.",
-        en: "Mandatory spotless uniform, hair protection, and surgical handwashing. Our Chefs are trained to maintain the highest standards of asepsis throughout the entire preparation ritual.",
+        pt: "Uso obrigatório de fardamento imaculado, proteção capilar e lavagem cirúrgica das mãos. Os nossos Chefs são treinados para manter os mais elevados padrões de assepsia durante todo a experiência de preparação.",
+        es: "Uso obligatorio de uniforme impecable, protección capilar y lavado quirúrgico de manos. Nuestros Chefs están capacitados para mantener los más altos estándares de asepsia durante todo el experiência de preparación.",
+        en: "Mandatory spotless uniform, hair protection, and surgical handwashing. Our Chefs are trained to maintain the highest standards of asepsis throughout the entire preparation experiência.",
         fr: "Port obligatoire d'une tenue de travail rigoureusement propre, charlotte et lavage chirurgical des mains. Nos Chefs sont formés pour maintenir les plus hauts standards d'asepsie tout au long de la préparation."
       }),
     },

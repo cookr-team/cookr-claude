@@ -110,7 +110,7 @@ const ChefAvailabilityCalendar: React.FC<ChefAvailabilityCalendarProps> = ({
           </h3>
           <p className="text-[11px] font-medium text-slate-400 max-w-[180px] mx-auto leading-relaxed">
             {getLangText(language, {
-              pt: "Este chef ainda não definiu a sua agenda de rituais para os próximos tempos.",
+              pt: "Este chef ainda ainda não definiu a sua agenda de experiências para os próximos tempos.",
               en: "This chef has not yet scheduled experiences for the upcoming dates.",
               fr: "Ce chef n'a pas encore défini son calendrier d'expériences pour les prochains jours.",
               es: "Este chef aún no ha definido su agenda de experiencias para las próximas fechas."

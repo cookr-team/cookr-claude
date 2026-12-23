@@ -1520,7 +1520,7 @@ const CookProfile: React.FC<CookProfileProps> = ({
 
                     {!editedUser.portfolio_images || editedUser.portfolio_images.length === 0 ? (
                       <div className="text-center py-6 bg-slate-50/50 rounded-xl border border-slate-100 border-dashed">
-                        <p className="text-[11px] text-slate-400 font-medium">{tr("Ainda não adicionou fotografias ao seu portefólio.")}</p>
+                        <p className="text-[11px] text-slate-400 font-medium">{tr("Ainda não adicionaste fotografias ao seu portefólio.")}</p>
                       </div>
                     ) : (
                       <div className="grid grid-cols-2 md:grid-cols-3 gap-3">

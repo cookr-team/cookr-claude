@@ -24,7 +24,7 @@ const TermsConditions: React.FC<{ onBack: () => void }> = ({ onBack }) => {
     {
       title: "4. Propriedade Intelectual",
       content:
-        "Todos os menus, fotografias e conteúdos criados pelos Chefs na plataforma são propriedade intelectual protegida. A reprodução não autorizada de rituais gastronómicos Cookr é estritamente proibida.",
+        "Todos os menus, fotografias e conteúdos criados pelos Chefs na plataforma são propriedade intelectual protegida. A reprodução não autorizada de experiências gastronómicos Cookr é estritamente proibida.",
     },
   ];
 

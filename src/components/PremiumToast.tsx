@@ -51,7 +51,7 @@ const getToastMeta = (type: string, message: string) => {
   if (type === "new_order" || msgLower.includes("novo pedido")) {
     return {
       title: "Novo Pedido",
-      subTitle: "Ritual solicitado",
+      subTitle: "Experiência solicitado",
       colorClass: "from-orange-500 to-amber-600",
       accentColor: "border-orange-500/20",
       iconBg: "bg-orange-500/10 border border-orange-500/20",

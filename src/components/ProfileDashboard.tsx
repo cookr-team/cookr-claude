@@ -269,7 +269,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
   const [selectedDietCategory, setSelectedDietCategory] = useState<string>("all-healthy");
 
   // Filter states for client orders history
-  const [filterType, setFilterType] = useState<"all" | "ritual" | "dish" | "daily">("all");
+  const [filterType, setFilterType] = useState<"all" | "experiência" | "dish" | "daily">("all");
   const [filterPeriod, setFilterPeriod] = useState<"all" | "this_month" | "last_30" | "last_90" | "custom">("all");
   const [filterStartDate, setFilterStartDate] = useState<string>("");
   const [filterEndDate, setFilterEndDate] = useState<string>("");
@@ -277,16 +277,16 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
   const filteredBookingsList = useMemo(() => {
     let list = bookings || [];
 
-    // Filter by type (Ritual, Prato, Daily)
+    // Filter by type (Experiência, Prato, Daily)
     if (filterType !== "all") {
       list = list.filter((b) => {
         const isDaily = b.is_meal_prep || b.menu_type === 'daily' || b.menu_selected?.toLowerCase().includes('daily') || b.menu_selected?.toLowerCase().includes('pack');
-        const hasRitualKeyword = b.menu_selected?.toLowerCase().includes('menu') || b.menu_selected?.toLowerCase().includes('experiência') || b.menu_selected?.toLowerCase().includes('degustação') || b.menu_selected?.toLowerCase().includes('ritual');
+        const hasRitualKeyword = b.menu_selected?.toLowerCase().includes('menu') || b.menu_selected?.toLowerCase().includes('experiência') || b.menu_selected?.toLowerCase().includes('degustação') || b.menu_selected?.toLowerCase().includes('experiência');
         const isDish = b.menu_type === 'dish' || b.menu_selected?.toLowerCase().includes('prato') || (!isDaily && !hasRitualKeyword);
         
         if (filterType === "daily") return isDaily;
         if (filterType === "dish") return isDish && !isDaily;
-        if (filterType === "ritual") return !isDaily && !isDish;
+        if (filterType === "experiência") return !isDaily && !isDish;
         return true;
       });
     }
@@ -928,7 +928,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                 <div className="flex flex-wrap gap-1.5">
                   {[
                     { id: "all", label: "Todos", icon: null },
-                    { id: "ritual", label: "Rituais", icon: <ICONS.Sparkles size={11} className="shrink-0" /> },
+                    { id: "experiência", label: "Experiências", icon: <ICONS.Sparkles size={11} className="shrink-0" /> },
                     { id: "dish", label: "Pratos", icon: <ICONS.Utensils size={11} className="shrink-0" /> },
                     { id: "daily", label: "Daily (Meal prep)", icon: <ICONS.Calendar size={11} className="shrink-0" /> },
                   ].map((t) => (
@@ -2704,7 +2704,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                     )}
                   </div>
                   <h3 className="text-3xl md:text-4xl font-black uppercase italic tracking-tighter text-slate-950 leading-none">
-                    {tr("Detalhes do")} <span className="text-orange-500">{tr("Ritual.")}</span>
+                    {tr("Detalhes do")} <span className="text-orange-500">{tr("Experiência.")}</span>
                   </h3>
                 </div>
                 <button
@@ -2848,7 +2848,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                     <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/10 rounded-full -mr-16 -mt-16 blur-3xl" />
                     <div className="relative z-10">
                       <p className="text-[11px] font-black text-white/30 uppercase tracking-widest mb-2 italic">
-                        {tr("Ritual Selecionado")}
+                        {tr("Experiência Selecionado")}
                       </p>
                       <h4 className="text-xl font-black uppercase italic tracking-tight leading-tight">
                         {viewingDetail.menu_selected}
@@ -2904,7 +2904,7 @@ const ProfileDashboard: React.FC<ProfileDashboardProps> = ({
                     <div className="flex items-center gap-2">
                       <ICONS.Utensils size={14} className="text-orange-500" />
                       <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest italic">
-                        {tr("Pratos do Ritual")}
+                        {tr("Pratos da Experiência")}
                       </p>
                     </div>
                     {isLoadingMenu ? (

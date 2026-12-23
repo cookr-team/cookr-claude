@@ -64,7 +64,7 @@ const GALLERY_DATA: GalleryItem[] = [
       {
         url: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=800",
         title: "Mixologia de Boas-Vindas",
-        desc: "Damos início ao ritual com cocktails personalizados de assinatura, aromatizados com ervas frescas e infusões de autor."
+        desc: "Damos início à experiência com cocktails personalizados de assinatura, aromatizados com ervas frescas e infusões de autor."
       },
       {
         url: "https://images.unsplash.com/photo-1563227812-0ea4c22e6cc8?q=80&w=800",
@@ -106,7 +106,7 @@ const GALLERY_DATA: GalleryItem[] = [
       {
         url: "https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=800",
         title: "Texturas de Chocolate Fino",
-        desc: "O encerramento doce do ritual: um tributo ao cacau de origem, trabalhado em diferentes temperaturas e densidades."
+        desc: "O encerramento doce da experiência: um tributo ao cacau de origem, trabalhado em diferentes temperaturas e densidades."
       },
       {
         url: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=800",
@@ -187,7 +187,7 @@ export const PremiumInteractiveGallery: React.FC = () => {
           {tr("Inspiração")} <span className="text-orange-500">{tr("Visual.")}</span>
         </h2>
         <p className="text-[11px] font-black uppercase tracking-widest text-slate-400">
-          {tr("Momentos capturados nos nossos rituais gastronómicos reais.")}
+          {tr("Momentos capturados nos nossos experiências gastronómicos reais.")}
         </p>
       </div>
 
@@ -389,7 +389,7 @@ export const PremiumInteractiveGallery: React.FC = () => {
               <p className="text-[11px] md:text-[11px] font-black uppercase tracking-widest leading-tight">
                 {tr("Partilhe o Seu")}
                 <br />
-                {tr("Ritual")}
+                {tr("Experiência")}
               </p>
               <p className="text-[11px] font-black opacity-80 uppercase tracking-widest">
                 {tr("@cookr_pt")}

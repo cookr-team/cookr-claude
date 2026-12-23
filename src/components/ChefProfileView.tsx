@@ -195,7 +195,7 @@ const PublicMenuCard: React.FC<PublicMenuCardProps> = React.memo(({
                 ? "Daily"
                 : menu.type === "dish"
                   ? "Prato"
-                  : "Ritual";
+                  : "Experiência";
               onDeleteItem({
                 id: menu.id,
                 name: menu.nome,
@@ -931,7 +931,7 @@ const ChefProfileView: React.FC<ChefProfileViewProps> = ({
                       ? tr("Pack Daily")
                       : selectedMenu.type === "dish"
                       ? tr("Prato Gastronómico")
-                      : tr("Ritual Gastronómico")}
+                      : tr("Experiência Gastronómico")}
                   </span>
                 </div>
                 <h2 className="text-xl md:text-3xl font-extrabold text-slate-900 tracking-tight uppercase leading-tight">
@@ -1184,7 +1184,7 @@ const ChefProfileView: React.FC<ChefProfileViewProps> = ({
                     className="flex-1 h-10 bg-slate-950 hover:bg-orange-500 text-white rounded-lg flex items-center justify-center gap-2 group transition-all duration-200 shadow-sm"
                   >
                     <span className="text-[11px] font-bold uppercase tracking-wider">
-                      {selectedMenu?.is_meal_prep || selectedMenu?.type === "daily" ? tr("Agendar este Pack") : tr("Agendar este Ritual")}
+                      {selectedMenu?.is_meal_prep || selectedMenu?.type === "daily" ? tr("Agendar este Pack") : tr("Agendar esta Experiência")}
                     </span>
                     <ICONS.ArrowRight
                       size={14}
@@ -1215,7 +1215,7 @@ const ChefProfileView: React.FC<ChefProfileViewProps> = ({
                   {tr("Agendar.")}
                 </h2>
                 <p className="text-[11px] font-medium text-white/40 leading-relaxed">
-                  {tr("Inicie o ritual escolhendo uma das experiências ou pratos disponíveis na ementa.")}
+                  {tr("Começa a experiência escolhendo uma das experiências ou pratos disponíveis na ementa.")}
                 </p>
               </div>
 
@@ -1665,7 +1665,7 @@ const ChefProfileView: React.FC<ChefProfileViewProps> = ({
                     <div className="flex items-center gap-1.5 border-b border-white/5 pb-1.5">
                       <ICONS.HelpCircle size={12} className="text-orange-500" />
                       <span className="text-[11px] font-bold text-white uppercase tracking-wider">
-                        {tr("Políticas do Ritual Cookr")}
+                        {tr("Políticas da Experiência Cookr")}
                       </span>
                     </div>
                     <div className="space-y-2 text-[11px] text-white/70 leading-relaxed font-medium">
@@ -1674,7 +1674,7 @@ const ChefProfileView: React.FC<ChefProfileViewProps> = ({
                           Cancelamento & Reagendamento
                         </p>
                         <p>
-                          {tr("Reembolso total ou alteração gratuita até 48h antes do ritual. Cancelamentos com menos de 48h não são reembolsáveis para salvaguardar os custos logísticos e de aquisição do Chef.")}
+                          {tr("Reembolso total ou alteração gratuita até 48h antes da experiência. Cancelamentos com menos de 48h não são reembolsáveis para salvaguardar os custos logísticos e de aquisição do Chef.")}
                         </p>
                       </div>
                       <div>
@@ -2297,7 +2297,7 @@ const ChefProfileView: React.FC<ChefProfileViewProps> = ({
                     className={`px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider transition-all flex items-center gap-1.5 ${activeTab === "experience" ? "bg-orange-500 text-white shadow-sm" : "text-slate-500 hover:text-slate-800"}`}
                   >
                     <ICONS.Sparkles size={11} className="shrink-0" />
-                    {tr("Rituais")}
+                    {tr("Experiências")}
                   </button>
                   <button
                     onClick={() => setActiveTab("dish")}
@@ -2359,7 +2359,7 @@ const ChefProfileView: React.FC<ChefProfileViewProps> = ({
               </div>
               <p className="text-xs text-slate-500 font-medium leading-relaxed italic border-l-2 border-orange-500/50 pl-3">
                 {chef.biografia ||
-                  tr("Especialista em criar rituais gastronómicos únicos no conforto da sua casa, transformando ingredientes frescos em memórias inesquecíveis.")}
+                  tr("Especialista em criar experiências gastronómicos únicos no conforto da casa de quem te contrata, transformando ingredientes frescos em memórias inesquecíveis.")}
               </p>
             </div>
 

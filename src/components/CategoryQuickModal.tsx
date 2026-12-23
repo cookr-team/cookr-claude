@@ -37,9 +37,9 @@ export const CATEGORIES_DATA: Record<string, CategoryInfo> = {
     title: "Sushi de Autor",
     count: "28 Chefs Disponíveis",
     subtitle: "A arte do Omakase e da fusão contemporânea",
-    description: "Uma viagem sensorial baseada na frescura absoluta do peixe de época, cortado e preparado ao momento no balcão da sua cozinha com o ritual exclusivo de um Sushiman de topo.",
+    description: "Uma viagem sensorial baseada na frescura absoluta do peixe de época, cortado e preparado ao momento no balcão da sua cozinha com a experiência exclusivo de um Sushiman de topo.",
     img: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?q=80&w=800",
-    highlights: ["Corte & Preparação Ao Vivo", "Ritual Omakase Interativo", "Personalização Absoluta"],
+    highlights: ["Corte & Preparação Ao Vivo", "Experiência Omakase Interativo", "Personalização Absoluta"],
   },
   "fine-dining": {
     id: "fine-dining",

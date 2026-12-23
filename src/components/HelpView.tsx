@@ -112,7 +112,7 @@ const HelpView: React.FC<HelpViewProps> = ({ currentUser, onOpenChat, onBack }) 
             fr: "Ai-je besoin d'une assurance?"
           }),
           a: getLangText(language, {
-            pt: "A Cookr oferece uma cobertura de responsabilidade civil para todos os rituais realizados via plataforma.",
+            pt: "A Cookr oferece uma cobertura de responsabilidade civil para todos as experiências realizados via plataforma.",
             es: "Cookr ofrece cobertura de responsabilidad civil para todos los rituales realizados a través de la plataforma.",
             en: "Cookr offers liability coverage for all experiences hosted through the platform.",
             fr: "Cookr offre une couverture de responsabilité civile pour toutes les prestations réalisées sur la plateforme."

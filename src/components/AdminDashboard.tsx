@@ -1790,7 +1790,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                     </div>
                                     <div className="flex items-center justify-between gap-6 text-[11px] text-slate-400 ">
                                       <span>Total Registadas:</span>
-                                      <span>{data.total} rituais</span>
+                                      <span>{data.total} experiências</span>
                                     </div>
                                   </div>
                                 </div>
@@ -4021,7 +4021,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <div className="grid grid-cols-1 gap-4 flex-1 min-h-0 overflow-hidden">
                 {/* Bookings/Chats listing */}
                 <div className="max-h-[220px] overflow-y-auto space-y-2 border-b border-slate-100 pb-3 custom-scrollbar font-sans">
-                  <span className="text-[11px] font-black uppercase text-slate-400 block tracking-widest mb-1">Listagem de Rituais / Reservas</span>
+                  <span className="text-[11px] font-black uppercase text-slate-400 block tracking-widest mb-1">Listagem de Experiências / Reservas</span>
                   {bookings.filter((b) => {
                     const searchLower = interceptSearchText.toLowerCase();
                     return (

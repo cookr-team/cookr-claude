@@ -60,7 +60,7 @@ const AdminInsights: React.FC<AdminInsightsProps> = ({
     {
       id: 2,
       text: "Aprovar 2 menus gastronómicos premium",
-      desc: "Garante menus ativados para simulações e rituais.",
+      desc: "Garante menus ativados para simulações e experiências.",
       completed: true,
       category: "Catalog",
     },
@@ -92,7 +92,7 @@ const AdminInsights: React.FC<AdminInsightsProps> = ({
     target: "CLIENT",
     type: "PUSH",
     message:
-      "Descubra os melhores rituais de Sushi em Lisboa este fim de semana!",
+      "Descubra os melhores experiências de Sushi em Lisboa este fim de semana!",
     incentive: "10% de desconto",
     startDate: todayLocal(),
     duration: "3",
@@ -319,11 +319,11 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
 
 2. Desempenho do Funil de Conversão (Grau de Alerta: Crítico)
 • Registámos ${bookingCount} pedidos de reserva com uma taxa de conversão final de ${conversionRate}%.
-• A ausência de bookings ativos nas últimas 48 horas indica que os utilizadores criaram contas de teste mas não concluíram os rituais.
+• A ausência de bookings ativos nas últimas 48 horas indica que os utilizadores criaram contas de teste mas não concluíram as experiências.
 • Ação Executiva: Implementar a Campanha Inteligente sugerida no painel lateral para reativar utilizadores com descontos exclusivos.
 
 3. Ticket Médio e Comissionamento (Grau de Alerta: Nominal ✓)
-• O Ticket Médio projetado é de ${formatPrice(ticketMedio)} por ritual gastronómico executado.
+• O Ticket Médio projetado é de ${formatPrice(ticketMedio)} por experiência gastronómico executado.
 • O volume total potencial da base atual é de ${formatPrice(totalVolume)}.
 • O modelo de negócio Cookr garante sustentabilidade de intermediação com 20% de comissão direta por transação.`;
 
@@ -465,7 +465,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
               </div>
               <div className="pt-3 border-t border-slate-50">
                 <p className="text-[11px] font-medium text-slate-500 leading-relaxed italic">
-                  A oferta de catálogo está estada. Adicione novos rituais para alavancar buscas locais.
+                  A oferta de catálogo está estada. Adiciona novas experiências para alavancar buscas locais.
                 </p>
               </div>
             </div>
@@ -535,7 +535,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
               </div>
               <div className="pt-3 border-t border-slate-50">
                 <p className="text-[11px] font-medium text-slate-500 leading-relaxed italic">
-                  Estimativa média por ritual gastronómico contratado. Comissão da plataforma: 20%.
+                  Estimativa média por experiência gastronómico contratado. Comissão da plataforma: 20%.
                 </p>
               </div>
             </div>
@@ -629,7 +629,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                 <div className="flex flex-col items-center justify-center py-10 gap-3">
                   <div className="w-8 h-8 border-2 border-orange-500 border-t-transparent rounded-full animate-spin" />
                   <p className="text-[11px] font-black uppercase tracking-widest text-slate-400 animate-pulse">
-                    O Gemini está a ler as variáveis de rituais, comissões de faturamento e menus...
+                    O Gemini está a ler as variáveis de experiências, comissões de faturamento e menus...
                   </p>
                 </div>
               ) : (
@@ -657,7 +657,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                   </h3>
                 </div>
                 <p className="text-[11px] font-semibold text-slate-400 italic">
-                  Evolução do volume total de faturamento transacionado (em Euros) vs volume de pedidos de rituais.
+                  Evolução do volume total de faturamento transacionado (em Euros) vs volume de pedidos de experiências.
                 </p>
               </div>
               <div className="flex items-center gap-4 text-xs font-black uppercase tracking-widest">
@@ -761,7 +761,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                   Estilos de Cozinha mais Populares
                 </h4>
                 <p className="text-[11px] text-slate-400 italic">
-                  Detalhamento de rituais contratados subdivididos por sua especialidade culinária.
+                  Detalhamento de experiências contratados subdivididos por especialidade culinária.
                 </p>
               </div>
 
@@ -903,7 +903,7 @@ Nota: A ligação à Inteligência Artificial está temporariamente instável de
                         color: "#white"
                       }}
                     />
-                    <Bar dataKey="value" name="Volume de Rituais" fill="#6366f1" radius={[0, 6, 6, 0]} barSize={20}>
+                    <Bar dataKey="value" name="Volume de Experiências" fill="#6366f1" radius={[0, 6, 6, 0]} barSize={20}>
                       {serviceCategoryData.map((entry, index) => (
                         <Cell key={`cell-${index}`} fill={COLORS[(index + 4) % COLORS.length]} />
                       ))}

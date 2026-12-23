@@ -289,7 +289,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[]; onNotify?: (msg: s
               {/* Booking Selection */}
               <div className="space-y-1">
                 <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">
-                  {tr("Ritual / Reserva Associada")}
+                  {tr("Experiência / Reserva Associada")}
                 </label>
                 <select
                   required
@@ -789,7 +789,7 @@ const HaccpPanel: React.FC<{ chef: User; bookings: Booking[]; onNotify?: (msg: s
 
                 <div className="space-y-1">
                   <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest ml-1">
-                    {tr("Serviço / Ritual Associado")}
+                    {tr("Serviço / Experiência Associado")}
                   </label>
                   <select
                     className="w-full h-12 px-4 bg-slate-50 rounded-xl font-bold text-xs outline-none border border-transparent focus:border-orange-500 transition-all cursor-pointer text-slate-700"
@@ -1129,12 +1129,12 @@ const ProductEmptyState: React.FC<ProductEmptyStateProps> = ({
       case "experience":
         return {
           icon: <Sparkles className="w-10 h-10 md:w-12 md:h-12 text-orange-500" strokeWidth={1.5} />,
-          badge: "Rituais de Assinatura",
-          title: "Ainda não adicionou nenhum Ritual?",
+          badge: "Experiências de Assinatura",
+          title: "Ainda não adicionaste nenhuma Experiência?",
           description:
-           "Este é o seu espaço para gerir os rituais gastronómicos e menus de degustação. Crie já a sua primeira experiência culinária completa (entrada, prato principal e sobremesa) para começar a receber reservas exclusivas!",
-          actionLabel: "Criar Primeiro Ritual",
-          learnMoreLabel: "Saiba mais sobre Rituais",
+           "Este é o teu espaço para gerir as experiências gastronómicos e menus de degustação. Cria já a tua primeira experiência culinária completa (entrada, prato principal e sobremesa) para começar a receber reservas exclusivas!",
+          actionLabel: "Criar Primeira Experiência",
+          learnMoreLabel: "Saiba mais sobre Experiências",
           highlights: [
            "Menus completos em várias fases",
            "Preços personalizados por dimensão de grupo",
@@ -1145,7 +1145,7 @@ const ProductEmptyState: React.FC<ProductEmptyStateProps> = ({
         return {
           icon: <UtensilsCrossed className="w-10 h-10 md:w-12 md:h-12 text-orange-500" strokeWidth={1.5} />,
           badge: "Carta Individual",
-          title: "Ainda não adicionou nenhum Prato?",
+          title: "Ainda não adicionaste nenhum Prato?",
           description:
            "Adicione as suas especialidades gastronómicas individuais à carta da Cookr. Permite aos clientes encomendar pratos avulsos para o dia-a-dia ou desenhar menus personalizados para qualquer ocasião.",
           actionLabel: "Adicionar Primeiro Prato",
@@ -1274,13 +1274,13 @@ const KitchenGuideModal: React.FC<{
 
   const content = {
     experience: {
-      title: "Como Criar um Ritual Gastronómico de Sucesso",
+      title: "Como Criar uma Experiência Gastronómico de Sucesso",
       subtitle: "Experiências completas ao domicílio que encantam anfitriões e convidados",
       icon: Sparkles,
       tips: [
         {
           title: "Estruturação por Fases",
-          desc: "Um ritual clássico é composto por Entrada, Prato Principal e Sobremesa. Pode também adicionar Amuse-Bouche ou Digestivo.",
+          desc: "Um experiência clássico é composto por Entrada, Prato Principal e Sobremesa. Pode também adicionar Amuse-Bouche ou Digestivo.",
         },
         {
           title: "Fotografia e Apresentação",
@@ -1291,7 +1291,7 @@ const KitchenGuideModal: React.FC<{
           desc: "Defina o preço base por pessoa e utilize descontos para grupos maiores ou suplementos de fim de semana.",
         },
       ],
-      action: "Criar Ritual Agora",
+      action: "Criar Experiência Agora",
     },
     dish: {
       title: "Guia para Pratos da Carta Individual",
@@ -1470,7 +1470,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
     selectedMood: "" as string,
     imageUrl: "",
     gallery: [] as string[],
-    // Ritual Phases
+    // Experiência Phases
     courses: [
       { tipo: "Entrada", conteudo: "", imageUrl: "", preco_adicional: 0 },
       { tipo: "Prato Principal", conteudo: "", imageUrl: "", preco_adicional: 0 },
@@ -1803,7 +1803,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
             {tr("Gestão de")} <span className="text-orange-500">{tr("Produtos.")}</span>
           </h2>
           <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-            {tr("Rituais Gastronómicos e Packs Daily.")}
+            {tr("Experiências Gastronómicos e Packs Daily.")}
           </p>
         </div>
         <div className="flex bg-slate-100 p-0.5 rounded-lg border border-slate-200 shadow-inner overflow-x-auto scrollbar-hide w-full sm:w-auto">
@@ -1815,7 +1815,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
             className={`flex-1 sm:flex-none px-3.5 py-1.5 rounded-md text-[11px] font-extrabold uppercase tracking-wider transition-all duration-250 flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${activeSubTab === "experience" ? "bg-orange-500 text-white shadow-sm" : "text-slate-500 hover:text-slate-900"}`}
           >
             <ICONS.Sparkles size={11} className="shrink-0" />
-            {tr("Rituais")}
+            {tr("Experiências")}
           </button>
           <button
             onClick={() => {
@@ -1973,7 +1973,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
                       ? tr("Nome do Prato")
                       : activeSubTab === "daily"
                       ? tr("Nome do Pack Daily")
-                      : tr("Nome do Ritual")}
+                      : tr("Nome da Experiência")}
                   </label>
                   <input
                     className="w-full h-12 px-5 bg-slate-50 rounded-xl font-bold text-xs outline-none focus:border-orange-500 border border-transparent transition-all"
@@ -1986,7 +1986,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
                         ? tr("Ex: Robalo Selvagem com Risotto de Açafrão")
                         : activeSubTab === "daily"
                         ? tr("Ex: Pack Semanal Equilíbrio & Frescura (5 Refeições)")
-                        : tr("Ex: Ritual das Arribas")
+                        : tr("Ex: Experiência das Arribas")
                     }
                   />
                 </div>
@@ -2099,7 +2099,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
                     ? tr("Descrição do Prato")
                     : activeSubTab === "daily"
                     ? tr("Descrição do Pack Daily")
-                    : tr("Descrição do Ritual")}
+                    : tr("Descrição da Experiência")}
                 </label>
                 <textarea
                   className="w-full h-24 p-5 bg-slate-50 rounded-xl font-bold text-xs outline-none focus:border-orange-500 border border-transparent transition-all resize-none"
@@ -2112,7 +2112,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
                       ? tr("Descreve os ingredientes frescos, confeção e guarnições deste prato...")
                       : activeSubTab === "daily"
                       ? tr("Descreve a ementa semanal das doses, método de conservação e instruções de aquecimento...")
-                      : tr("Descreve os detalhes, ingredientes principais ou a inspiração deste ritual...")
+                      : tr("Descreve os detalhes, ingredientes principais ou a inspiração desta experiência...")
                   }
                 />
               </div>
@@ -2121,7 +2121,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
                 <div className="space-y-4 animate-in fade-in">
                   <div className="flex items-center justify-between border-b border-slate-100 pb-2">
                     <h4 className="text-[11px] font-black uppercase text-slate-950 ">
-                      {tr("Fases do Ritual")}
+                      {tr("Fases da Experiência")}
                     </h4>
                     <button
                       onClick={addPhase}
@@ -2463,7 +2463,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
                       ? "Daily"
                       : item.type === "dish"
                         ? "Prato"
-                        : "Ritual";
+                        : "Experiência";
                     setItemToDelete({
                       id: item.id,
                       name: item.nome,
@@ -2478,7 +2478,7 @@ const KitchenManager: React.FC<KitchenManagerProps> = React.memo(({
                   <span className="px-1.5 py-0.5 bg-orange-500 text-white text-[11px] md:text-[11px] font-black uppercase rounded-md tracking-wider shadow-sm">
                     {item.is_meal_prep
                       ? `Pack ${item.pack_size}`
-                      : `#${item.tags?.[0] || "Ritual"}`}
+                      : `#${item.tags?.[0] || "Experiência"}`}
                   </span>
                   <h4 className="font-black text-white text-[11px] md:text-sm uppercase tracking-tight mt-0.5 md:mt-1 truncate">
                     {item.nome}
@@ -3005,7 +3005,7 @@ const CookBookingCard: React.FC<CookBookingCardProps> = React.memo(({
               )}
             </div>
             <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">
-              {isMealPrep ? tr("Entrega em") : tr("Ritual em")}{" "}
+              {isMealPrep ? tr("Entrega em") : tr("Experiência em")}{" "}
               {b.status === BookingStatus.RESCHEDULE_REQUESTED ? (
                 <span className="text-orange-500 font-extrabold">
                   {tr("PROPOSTA:")} {b.proposed_date} {tr("às")} {b.proposed_time}
@@ -3328,7 +3328,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
       const isDaily = b.is_meal_prep || b.menu_type === 'daily' || b.menu_selected?.toLowerCase().includes('daily') || b.menu_selected?.toLowerCase().includes('pack');
       if (isDaily) return false;
 
-      const hasRitualKeyword = b.menu_selected?.toLowerCase().includes('menu') || b.menu_selected?.toLowerCase().includes('experiência') || b.menu_selected?.toLowerCase().includes('degustação') || b.menu_selected?.toLowerCase().includes('ritual');
+      const hasRitualKeyword = b.menu_selected?.toLowerCase().includes('menu') || b.menu_selected?.toLowerCase().includes('experiência') || b.menu_selected?.toLowerCase().includes('degustação') || b.menu_selected?.toLowerCase().includes('experiência');
       const isDish = b.menu_type === 'dish' || b.menu_selected?.toLowerCase().includes('prato') || (!hasRitualKeyword && b.menu_type !== 'experience');
 
       if (activeType === "dish") {
@@ -3685,7 +3685,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                   const isActive = activeType === type;
                   const labels: Record<string, string> = {
                     all: "Todos",
-                    experience: "Rituais",
+                    experience: "Experiências",
                     dish: "Pratos",
                     daily: "Daily",
                   };
@@ -3834,11 +3834,11 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                   </h4>
                   <p id="no-bookings-detail-desc" className="text-[11px] md:text-xs font-semibold text-slate-400 leading-relaxed ">
                     {activeTab === BookingStatus.QUOTE_REQUESTED ? (
-                      tr("Não tem pedidos de orçamento pendentes. Os rituais concluídos ou aceites estarão nas secções correspondentes.")
+                      tr("Não tem pedidos de orçamento pendentes. Os experiências concluídos ou aceites estarão nas secções correspondentes.")
                     ) : activeTab === BookingStatus.PENDING ? (
                       tr("Tudo limpo por aqui! Nenhuma reserva pendente de confirmação de momento.")
                     ) : [BookingStatus.ACCEPTED, BookingStatus.IN_PROGRESS].includes(activeTab as any) ? (
-                      tr("Nenhum ritual ativo de momento. Configure a sua agenda para receber novas reservas!")
+                      tr("Nenhum experiência ativo de momento. Configura a tua agenda para receber novas reservas!")
                     ) : activeTab === "waitlist" ? (
                       tr("Nenhum cliente na lista de espera atualmente.")
                     ) : (
@@ -4004,7 +4004,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                     )}
                   </div>
                   <h3 className="text-3xl md:text-4xl font-black uppercase  tracking-tighter text-slate-950 leading-none">
-                    {tr("Detalhes do")} <span className="text-orange-500">{tr("Ritual.")}</span>
+                    {tr("Detalhes do")} <span className="text-orange-500">{tr("Experiência.")}</span>
                   </h3>
                 </div>
                 <button
@@ -4167,7 +4167,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                     <div className="flex items-center gap-2">
                       <ICONS.Utensils size={14} className="text-orange-500" />
                       <p className="text-[11px] font-black text-slate-400 uppercase tracking-widest ">
-                        {tr("Pratos do Ritual")}
+                        {tr("Pratos da Experiência")}
                       </p>
                     </div>
                     {isLoadingMenu ? (
@@ -4215,7 +4215,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                     <div className="p-5 bg-orange-50/50 border border-orange-100 rounded-3xl">
                       <p className="text-xs font-medium text-slate-600  leading-relaxed">
                         {viewingDetail.kitchenNotes ||
-                          tr("O cliente não deixou notas adicionais para este ritual.")}
+                          tr("O cliente não deixou notas adicionais para esta experiência.")}
                       </p>
                     </div>
                   </div>
@@ -4235,7 +4235,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                             {tr("Validação via PIN do Cliente")}
                           </h4>
                           <p className="text-[11px] font-medium text-slate-500 leading-normal">
-                            {tr("Para garantir a segurança do serviço, o cliente possui um PIN exclusivo de 4 dígitos na sua agenda. Solicite este código ao cliente no final da experiência para validar e concluir o ritual na secção de Rituais Ativos.")}
+                            {tr("Para garantir a segurança do serviço, o cliente possui um PIN exclusivo de 4 dígitos na sua agenda. Solicite este código ao cliente no final da experiência para validar e concluir a experiência na secção de Experiências Ativos.")}
                           </p>
                         </div>
                       </div>
@@ -4262,7 +4262,7 @@ const OperationsManager: React.FC<OperationsManagerProps> = React.memo(({
                     }}
                     className="flex-1 min-h-[58px] py-4 px-6 bg-orange-500 hover:bg-orange-600 text-white rounded-full font-black text-xs md:text-sm uppercase tracking-widest transition-all active:scale-97 shadow-lg flex items-center justify-center shrink-0 cursor-pointer"
                   >
-                    {tr("Aceitar Ritual Agora")}
+                    {tr("Aceitar Experiência Agora")}
                   </button>
                 )}
                 {[

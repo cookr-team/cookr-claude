@@ -216,7 +216,7 @@ export const SushiDeAutorPage: React.FC<SushiDeAutorPageProps> = ({
               <div className="relative w-full h-36 rounded-2xl overflow-hidden border border-white/10">
                 <img
                   src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?q=80&w=600"
-                  alt={tr("Ritual Omakase")}
+                  alt={tr("Experiência Omakase")}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 filter brightness-90"
                   referrerPolicy="no-referrer"
                 />
@@ -230,7 +230,7 @@ export const SushiDeAutorPage: React.FC<SushiDeAutorPageProps> = ({
               {/* Card Content */}
               <div className="space-y-3">
                 <h3 className="text-lg sm:text-xl font-black text-white uppercase tracking-wider group-hover:text-[#FF5500] transition-colors">
-                  {tr("Ritual Omakase")}
+                  {tr("Experiência Omakase")}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-300 font-normal leading-relaxed">
                   {tr("Uma experiência interativa onde o Sushiman explica a origem de cada peixe e o conceito dos sabores.")}

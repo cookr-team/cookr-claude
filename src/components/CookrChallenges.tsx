@@ -117,7 +117,7 @@ const CHALLENGES_DATA: CookrChallenge[] = [
       "Desenha uma experiência intimista de alta gastronomia com emparelhamento de vinhos ou mocktails de autor.",
     prize: "Prémio: Selo 'Menu de Assinatura' + Menção Editorial VIP",
     prizeDetails:
-      "Destaque no filtro de 'Rituais Românticos & Comemorações' e convite para artigo de destaque na revista digital Cookr.",
+      "Destaque no filtro de 'Experiências Românticos & Comemorações' e convite para artigo de destaque na revista digital Cookr.",
     deadlineText: "Termina a 15 de Dezembro (Restam 27 dias)",
     categoryTag: "Alta Gastronomia",
     coverImage:
@@ -144,7 +144,7 @@ const CHALLENGES_DATA: CookrChallenge[] = [
         desc: "Evolução lógica e equilíbrio entre os momentos gastronómicos.",
       },
       {
-        label: "Apresentação & Rituais de Serviço",
+        label: "Apresentação & Experiências de Serviço",
         weight: 35,
         desc: "Atenção ao detalhe no empratamento e teatralidade moderada à mesa.",
       },

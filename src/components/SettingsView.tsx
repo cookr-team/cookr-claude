@@ -666,7 +666,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   <div className="space-y-0.5 min-w-0">
                     <h4 className="text-xs font-bold text-slate-900">{tr("Atualizações das reservas")}</h4>
                     <p className="text-[11px] text-slate-500">
-                      {tr("Receba avisos imediatos quando um Chef aceita o seu pedido ou atualiza os detalhes do ritual.")}
+                      {tr("Receba avisos imediatos quando um Chef aceita o seu pedido ou atualiza os detalhes da experiência.")}
                     </p>
                   </div>
                   <SettingToggle
